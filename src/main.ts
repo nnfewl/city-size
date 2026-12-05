@@ -7,10 +7,12 @@ import { createPane } from './pane';
 import { metersPerPixel, zoomFor } from './scale';
 import { bindUrl, parseHash, Store, type ViewState } from './state';
 import { DEFAULT_STYLE, isStyleId, resolveStyle, STYLES, styleMeta, type StyleId } from './styles';
+import { NominatimClient } from './search';
 import { fitScale, Sync } from './sync';
 import { Dock } from './ui/dock';
 import { Hinge } from './ui/hinge';
 import { LowResNote } from './ui/lowres-note';
+import { SearchBox } from './ui/search-box';
 import { StyleSwitcher } from './ui/style-switcher';
 import { toast } from './ui/toast';
 
@@ -56,6 +58,23 @@ const sync = new Sync(panes, store);
 const renderLabels = () => panes.forEach((p, i) => p.plate.setLabel(store.state.panes[i].label));
 store.subscribe((s, prev) => s.panes.some((p, i) => p.label !== prev.panes[i].label) && renderLabels());
 renderLabels();
+
+// Search: moves only that pane's centre; never the scale, never the other pane.
+const nominatim = new NominatimClient();
+const SEARCH_SHORTCUTS = ['/', '⇧/'];
+const searches = panes.map((p, i) => {
+  const box = new SearchBox({
+    paneLetter: String.fromCharCode(65 + i),
+    shortcut: SEARCH_SHORTCUTS[i],
+    client: nominatim,
+    onPick: (r) => {
+      store.update((s) => ({ panes: s.panes.map((ps, j) => (j === i ? { ...ps, label: r.label } : ps)) }));
+      sync.reposition([{ index: i, center: r.center }]);
+    },
+  });
+  p.plate.searchSlot.append(box.el);
+  return box;
+});
 
 // Low-res imagery notes (satellite above z14).
 const notes = panes.map((p) => {
@@ -127,7 +146,8 @@ window.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target instanceof Element && e.target.closest('input, textarea, [contenteditable]')) return;
   const n = Number(e.key);
-  if (e.key === 'l' || e.key === 'L') actions.toggleLink();
+  if (e.key === '/' || e.key === '?') searches[e.shiftKey || e.key === '?' ? 1 : 0].focus();
+  else if (e.key === 'l' || e.key === 'L') actions.toggleLink();
   else if (e.key === 'x' || e.key === 'X') actions.swap();
   else if (n >= 1 && n <= STYLES.length) void pickStyle(STYLES[n - 1].id);
   else return;
@@ -136,5 +156,5 @@ window.addEventListener('keydown', (e) => {
 
 if (import.meta.env.DEV) {
   // Debug handle for manual and scripted checks; stripped from production builds.
-  (window as unknown as { __cs: unknown }).__cs = { panes, store, sync };
+  (window as unknown as { __cs: unknown }).__cs = { panes, store, sync, searches };
 }
