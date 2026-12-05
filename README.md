@@ -1,0 +1,39 @@
+# City Size
+
+Compare any two places side by side at the same true scale. Both maps always show the
+same metres per pixel, corrected for latitude (Mercator enlarges high-latitude cities, so
+Vancouver sits ~0.35 zoom levels below Sydney to match it).
+
+Personal home-lab tool. No API keys, no backend. Spec: [`docs/SPEC.md`](docs/SPEC.md).
+
+## Run
+
+```sh
+npm install
+npm run dev      # http://localhost:5173
+npm test         # scale math, sync, URL state, search client
+npm run build    # static site in dist/
+```
+
+## Use
+
+- **Change city:** type in a pane's search box and press Enter, then pick a result.
+- **Zoom/pan** either map; the other follows at the same scale.
+- **Hinge** on the divider: link/unlink panning, swap panes.
+- **Dock** at the bottom: base map style and the shared scale.
+- The URL holds the whole view, so bookmark it to come back.
+
+| Key | Action |
+| --- | --- |
+| `/` · `⇧/` | Search map A · map B |
+| `L` | Link / unlink panning |
+| `X` | Swap panes |
+| `1`–`5` | Streets · Light · Dark · Satellite · Terrain |
+
+## Data
+
+OpenFreeMap / OpenStreetMap (vector maps), EOX Sentinel-2 cloudless 2025 (satellite,
+CC BY-NC-SA, non-commercial), Mapzen/AWS Terrain Tiles (hillshade), Nominatim (search).
+On-map credits are turned off for personal use. Credits stay on each source in
+`src/styles.ts`; turn the attribution control back on in `src/pane.ts` before hosting
+this publicly.
