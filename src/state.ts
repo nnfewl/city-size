@@ -45,3 +45,81 @@ export class Store {
     return () => this.listeners.delete(listener);
   }
 }
+
+/* ------------------------------------------------------------------
+   URL hash state (spec §11)
+   #v=1&s=streets&mpp=126.934&a=-33.86880,151.20930&b=49.28270,-123.12070&l=1
+   Optional extension: an / bn = "Name|Detail" for the pane cards.
+------------------------------------------------------------------- */
+
+const PANE_KEYS = ['a', 'b'] as const;
+const MPP_MIN = 0.01;
+const MPP_MAX = 1e6;
+
+function parseLatLng(v: string | null): LngLat | undefined {
+  if (!v) return undefined;
+  const parts = v.split(',');
+  if (parts.length !== 2) return undefined;
+  const [lat, lng] = parts.map(Number);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return undefined;
+  return [lng, lat];
+}
+
+function parseLabel(v: string | null): PlaceLabel | undefined {
+  if (!v) return undefined;
+  const [name, detail] = v.split('|');
+  return name ? { name: name.slice(0, 120), detail: detail?.slice(0, 160) || undefined } : undefined;
+}
+
+/** Read a hash into a full state, falling back to `defaults` field by field. */
+export function parseHash(hash: string, defaults: ViewState, isStyle: (v: unknown) => v is StyleId): ViewState {
+  const q = new URLSearchParams(hash.replace(/^#/, ''));
+  if (q.get('v') !== '1') return defaults;
+
+  const mpp = Number(q.get('mpp'));
+  const style = q.get('s');
+  const l = q.get('l');
+
+  return {
+    metersPerPixel: Number.isFinite(mpp) && mpp >= MPP_MIN && mpp <= MPP_MAX ? mpp : defaults.metersPerPixel,
+    styleId: isStyle(style) ? style : defaults.styleId,
+    linked: l === '1' ? true : l === '0' ? false : defaults.linked,
+    panes: defaults.panes.map((d, i) => {
+      const key = PANE_KEYS[i];
+      const center = parseLatLng(q.get(key));
+      if (!center) return d;
+      return { center, label: parseLabel(q.get(`${key}n`)) };
+    }),
+  };
+}
+
+const fmt = ([lng, lat]: LngLat) => `${lat.toFixed(5)},${lng.toFixed(5)}`;
+
+export function formatHash(s: ViewState): string {
+  const parts = [
+    'v=1',
+    `s=${s.styleId}`,
+    `mpp=${Number(s.metersPerPixel.toPrecision(6))}`,
+    ...s.panes.map((p, i) => `${PANE_KEYS[i]}=${fmt(p.center)}`),
+    `l=${s.linked ? 1 : 0}`,
+  ];
+  s.panes.forEach((p, i) => {
+    if (p.label) {
+      const text = p.label.detail ? `${p.label.name}|${p.label.detail}` : p.label.name;
+      parts.push(`${PANE_KEYS[i]}n=${encodeURIComponent(text)}`);
+    }
+  });
+  return '#' + parts.join('&');
+}
+
+/** Mirror the store into the URL with history.replaceState, debounced. */
+export function bindUrl(store: Store, delay = 300): void {
+  let timer = 0;
+  store.subscribe(() => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      const next = formatHash(store.state);
+      if (next !== location.hash) history.replaceState(null, '', next);
+    }, delay);
+  });
+}

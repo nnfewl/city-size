@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest';
+import { formatHash, parseHash, type ViewState } from '../src/state';
+import { isStyleId } from '../src/styles';
+
+const DEFAULTS: ViewState = {
+  metersPerPixel: 126.934,
+  linked: true,
+  styleId: 'streets',
+  panes: [
+    { center: [151.2093, -33.8688], label: { name: 'Sydney', detail: 'New South Wales, Australia' } },
+    { center: [-123.1207, 49.2827], label: { name: 'Vancouver' } },
+  ],
+};
+
+const parse = (h: string) => parseHash(h, DEFAULTS, isStyleId);
+
+describe('URL hash', () => {
+  it('parses the spec example', () => {
+    const s = parse('#v=1&s=streets&mpp=126.93&a=-33.86880,151.20930&b=49.28270,-123.12070&l=1');
+    expect(s.metersPerPixel).toBe(126.93);
+    expect(s.panes[0].center).toEqual([151.2093, -33.8688]);
+    expect(s.panes[1].center).toEqual([-123.1207, 49.2827]);
+    expect(s.linked).toBe(true);
+    expect(s.styleId).toBe('streets');
+  });
+
+  it('round-trips state, including labels with special characters', () => {
+    const state: ViewState = {
+      ...DEFAULTS,
+      metersPerPixel: 0.2345678,
+      linked: false,
+      panes: [
+        { center: [10.75222, 59.91387], label: { name: 'Oslo & Co', detail: 'Norway|ish' } },
+        { center: [-78.46784, -0.18065] },
+      ],
+    };
+    const back = parse(formatHash(state));
+    expect(back.metersPerPixel).toBeCloseTo(0.234568, 6);
+    expect(back.linked).toBe(false);
+    expect(back.panes[0].center).toEqual([10.75222, 59.91387]);
+    expect(back.panes[0].label?.name).toBe('Oslo & Co');
+    expect(back.panes[1].label).toBeUndefined();
+  });
+
+  it('falls back to defaults for invalid or missing values', () => {
+    const s = parse('#v=1&s=neon&mpp=-4&a=999,1&l=maybe');
+    expect(s.styleId).toBe('streets');
+    expect(s.metersPerPixel).toBe(126.934);
+    expect(s.panes[0]).toEqual(DEFAULTS.panes[0]);
+    expect(s.panes[1]).toEqual(DEFAULTS.panes[1]);
+    expect(s.linked).toBe(true);
+  });
+
+  it('ignores hashes without the version marker', () => {
+    expect(parse('#mpp=5')).toBe(DEFAULTS);
+    expect(parse('')).toBe(DEFAULTS);
+  });
+});

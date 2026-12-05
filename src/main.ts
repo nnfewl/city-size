@@ -5,9 +5,9 @@ import './style.css';
 import './maplibre-setup';
 import { createPane } from './pane';
 import { metersPerPixel, zoomFor } from './scale';
-import { Store, type ViewState } from './state';
-import { DEFAULT_STYLE, styleUrl } from './styles';
-import { Sync } from './sync';
+import { bindUrl, parseHash, Store, type ViewState } from './state';
+import { DEFAULT_STYLE, isStyleId, styleUrl } from './styles';
+import { fitScale, Sync } from './sync';
 import { Dock } from './ui/dock';
 import { Hinge } from './ui/hinge';
 import { toast } from './ui/toast';
@@ -22,7 +22,12 @@ const DEFAULT_STATE: ViewState = {
   ],
 };
 
-const store = new Store(DEFAULT_STATE);
+const parsed = parseHash(location.hash, DEFAULT_STATE, isStyleId);
+const store = new Store({
+  ...parsed,
+  metersPerPixel: fitScale(parsed.metersPerPixel, parsed.panes.map((p) => p.center[1])),
+});
+bindUrl(store);
 const appEl = document.getElementById('app')!;
 const panesEl = document.getElementById('panes')!;
 
