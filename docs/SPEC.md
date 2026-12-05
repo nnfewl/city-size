@@ -18,7 +18,7 @@ In scope:
 - **Metric scale bar** in each pane.
 - **Base map style switcher** shared by both panes: Streets, Light, Dark, Satellite. Terrain is a stretch goal.
 - **View state in the URL**, so a bookmark or refresh restores the view.
-- **Visible attribution** for every data source.
+- ~~Visible attribution for every data source.~~ Dropped for personal home-lab use (owner's call). Credits stay on the style sources in `styles.ts`; restore an on-map credit before any public hosting.
 - **No API keys anywhere.**
 
 Out of scope: see §14.
@@ -109,7 +109,7 @@ Maps stay north-up and flat, because rotation and tilt break the same-scale guar
 - Search box (top).
 - Place label showing the name of the last search result.
 - Metric scale bar (bottom-left; MapLibre `ScaleControl`, `unit: 'metric'`).
-- Attribution (bottom-right; always visible, never collapsed).
+- No on-map attribution (removed at the owner's request; see §2).
 
 **Global toolbar**
 - Style switcher: Streets / Light / Dark / Satellite (/ Terrain).
@@ -178,7 +178,7 @@ Hash format, written with `history.replaceState` (debounced 300 ms):
 6. Reloading restores the exact view from the URL.
 7. No jitter or feedback loop during a fast pinch or drag.
 8. Works in iOS Safari and Android Chrome in portrait (stacked layout).
-9. OpenStreetMap/OpenFreeMap and EOX attribution is visible whenever their data is on screen.
+9. ~~Attribution visible~~: dropped for personal use (see §2).
 10. No API keys in the code.
 
 ## 13. Suggested structure

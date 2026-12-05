@@ -6,10 +6,12 @@ import './maplibre-setup';
 import { createPane } from './pane';
 import { metersPerPixel, zoomFor } from './scale';
 import { bindUrl, parseHash, Store, type ViewState } from './state';
-import { DEFAULT_STYLE, isStyleId, styleUrl } from './styles';
+import { DEFAULT_STYLE, isStyleId, resolveStyle, STYLES, styleMeta, type StyleId } from './styles';
 import { fitScale, Sync } from './sync';
 import { Dock } from './ui/dock';
 import { Hinge } from './ui/hinge';
+import { LowResNote } from './ui/lowres-note';
+import { StyleSwitcher } from './ui/style-switcher';
 import { toast } from './ui/toast';
 
 const DEFAULT_STATE: ViewState = {
@@ -31,13 +33,21 @@ bindUrl(store);
 const appEl = document.getElementById('app')!;
 const panesEl = document.getElementById('panes')!;
 
+const applyTheme = (id: StyleId) => {
+  const theme = styleMeta(id).theme;
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#ffffff');
+};
+applyTheme(store.state.styleId);
+
+const initialStyle = await resolveStyle(store.state.styleId).catch(() => resolveStyle(DEFAULT_STYLE));
 const panes = store.state.panes.map(({ center }, index) =>
   createPane({
     index,
     parent: panesEl,
     center,
     zoom: zoomFor(store.state.metersPerPixel, center[1]),
-    style: styleUrl(store.state.styleId),
+    style: initialStyle,
   }),
 );
 const sync = new Sync(panes, store);
@@ -47,8 +57,50 @@ const renderLabels = () => panes.forEach((p, i) => p.plate.setLabel(store.state.
 store.subscribe((s, prev) => s.panes.some((p, i) => p.label !== prev.panes[i].label) && renderLabels());
 renderLabels();
 
-// Dock: shared scale readout.
+// Low-res imagery notes (satellite above z14).
+const notes = panes.map((p) => {
+  const note = new LowResNote(p.map);
+  p.overlay.append(note.el);
+  return note;
+});
+const renderNotes = () => notes.forEach((n) => n.setActive(store.state.styleId === 'satellite'));
+renderNotes();
+
+// Style switching: both panes, camera untouched.
+let styleRequest = 0;
+let pendingStyle: StyleId | null = null;
+async function pickStyle(id: StyleId) {
+  if (id === (pendingStyle ?? store.state.styleId)) return;
+  const req = ++styleRequest;
+  if (id === store.state.styleId) {
+    // Picking the current style again cancels a pending switch.
+    pendingStyle = null;
+    switcher.setBusy(null);
+    return;
+  }
+  pendingStyle = id;
+  switcher.setBusy(id);
+  try {
+    const style = await resolveStyle(id);
+    if (req !== styleRequest) return; // a newer pick won
+    panes.forEach((p) => p.map.setStyle(style, { diff: false }));
+    store.update({ styleId: id });
+    applyTheme(id);
+    renderNotes();
+  } catch {
+    if (req === styleRequest) toast(`Couldn't load ${styleMeta(id).label} style. Check your connection.`, 2600);
+  } finally {
+    if (req === styleRequest) {
+      pendingStyle = null;
+      switcher.setBusy(null);
+    }
+  }
+}
+
+// Dock: style switcher + shared scale readout.
 const dock = new Dock();
+const switcher = new StyleSwitcher(store, pickStyle);
+dock.styleSlot.append(switcher.el);
 dock.setScale(store.state.metersPerPixel);
 store.subscribe((s) => dock.setScale(s.metersPerPixel));
 
@@ -73,10 +125,11 @@ appEl.append(hinge.el, dock.el);
 // Keyboard shortcuts (ignored while typing).
 window.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  const t = e.target as HTMLElement;
-  if (t.closest('input, textarea, [contenteditable]')) return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, [contenteditable]')) return;
+  const n = Number(e.key);
   if (e.key === 'l' || e.key === 'L') actions.toggleLink();
   else if (e.key === 'x' || e.key === 'X') actions.swap();
+  else if (n >= 1 && n <= STYLES.length) void pickStyle(STYLES[n - 1].id);
   else return;
   e.preventDefault();
 });

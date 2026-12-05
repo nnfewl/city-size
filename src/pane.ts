@@ -1,5 +1,5 @@
 import { Plate } from './ui/plate';
-import { AttributionControl, Map as MlMap, NavigationControl, ScaleControl, type StyleSpecification } from 'maplibre-gl';
+import { Map as MlMap, NavigationControl, ScaleControl, type StyleSpecification } from 'maplibre-gl';
 
 export const MIN_ZOOM = 2;
 export const MAX_ZOOM = 19;
@@ -21,7 +21,7 @@ type PaneOptions = {
   style: StyleSpecification | string;
 };
 
-/** Create one map pane: north-up, flat, metric scale bar, expanded attribution. */
+/** Create one map pane: north-up, flat, metric scale bar. */
 export function createPane({ index, parent, center, zoom, style }: PaneOptions): Pane {
   const root = document.createElement('section');
   root.className = 'pane';
@@ -49,6 +49,9 @@ export function createPane({ index, parent, center, zoom, style }: PaneOptions):
     dragRotate: false,
     pitchWithRotate: false,
     touchPitch: false,
+    // No on-map credit: personal home-lab use, by the owner's choice. Source credits still
+    // live on each style source in styles.ts; if this is ever hosted publicly, add an
+    // AttributionControl back (OSM and EOX licences expect visible credit).
     attributionControl: false,
   });
   map.touchZoomRotate.disableRotation();
@@ -56,7 +59,6 @@ export function createPane({ index, parent, center, zoom, style }: PaneOptions):
 
   map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
   map.addControl(new ScaleControl({ unit: 'metric', maxWidth: 120 }), 'bottom-left');
-  map.addControl(new AttributionControl({ compact: false }), 'bottom-right');
 
   const plate = new Plate(String.fromCharCode(65 + index), map);
   overlay.append(plate.el);
