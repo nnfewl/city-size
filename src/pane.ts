@@ -1,5 +1,6 @@
 import { Plate } from './ui/plate';
-import { Map as MlMap, NavigationControl, ScaleControl, type StyleSpecification } from 'maplibre-gl';
+import { Map as MlMap, NavigationControl, type StyleSpecification } from 'maplibre-gl';
+import { Ruler } from './ui/ruler';
 
 export const MIN_ZOOM = 2;
 export const MAX_ZOOM = 19;
@@ -21,7 +22,7 @@ type PaneOptions = {
   style: StyleSpecification | string;
 };
 
-/** Create one map pane: north-up, flat, metric scale bar. */
+/** Create one map pane: north-up, flat, with a metric ruler. */
 export function createPane({ index, parent, center, zoom, style }: PaneOptions): Pane {
   const root = document.createElement('section');
   root.className = 'pane';
@@ -58,10 +59,10 @@ export function createPane({ index, parent, center, zoom, style }: PaneOptions):
   map.keyboard.disableRotation();
 
   map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
-  map.addControl(new ScaleControl({ unit: 'metric', maxWidth: 120 }), 'bottom-left');
 
   const plate = new Plate(String.fromCharCode(65 + index), map);
   overlay.append(plate.el);
+  root.append(new Ruler(map).el);
 
   return { index, root, overlay, map, plate };
 }

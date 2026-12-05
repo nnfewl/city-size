@@ -4,6 +4,7 @@ import {
   metersPerPixel,
   normaliseDeltaLng,
   offsetByMeters,
+  rulerFor,
   zoomFor,
   zoomOffset,
 } from '../src/scale';
@@ -86,5 +87,20 @@ describe('displacement round trip', () => {
     const atEquator = offsetByMeters([0, 0], dx, 0)[0];
     const atSixty = offsetByMeters([0, 60], dx, 0)[0];
     expect(atSixty / atEquator).toBeCloseTo(2, 3);
+  });
+});
+
+describe('rulerFor', () => {
+  it('picks round 1/2/3/5 distances that fit', () => {
+    expect(rulerFor(1, 120)).toEqual({ meters: 100, px: 100, label: '100 m' });
+    expect(rulerFor(10, 120)).toEqual({ meters: 1000, px: 100, label: '1 km' });
+    expect(rulerFor(126.934, 120).label).toBe('10 km');
+    expect(rulerFor(2.5, 120).label).toBe('300 m');
+  });
+
+  it('never exceeds the max width', () => {
+    for (const mpp of [0.31, 1.7, 12.8, 99, 640, 31000]) {
+      expect(rulerFor(mpp, 120).px).toBeLessThanOrEqual(120);
+    }
   });
 });

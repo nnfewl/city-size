@@ -64,3 +64,18 @@ export function offsetByMeters(
   const lat = clampLat(point[1] + toDeg(dy / EARTH_RADIUS));
   return [lng, lat];
 }
+
+/** Largest 1/2/3/5 × 10^n not above `n` (same steps as MapLibre's scale bar). */
+export function roundDistance(n: number): number {
+  const pow10 = 10 ** Math.floor(Math.log10(n));
+  const d = n / pow10;
+  const step = d >= 10 ? 10 : d >= 5 ? 5 : d >= 3 ? 3 : d >= 2 ? 2 : 1;
+  return step * pow10;
+}
+
+/** A ruler that fits in `maxPx`: a round ground distance and its pixel length. */
+export function rulerFor(mpp: number, maxPx: number): { meters: number; px: number; label: string } {
+  const meters = roundDistance(mpp * maxPx);
+  const label = meters >= 1000 ? `${meters / 1000} km` : `${meters} m`;
+  return { meters, px: meters / mpp, label };
+}

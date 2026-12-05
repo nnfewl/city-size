@@ -108,7 +108,7 @@ Maps stay north-up and flat, because rotation and tilt break the same-scale guar
 **Per pane**
 - Search box (top).
 - Place label showing the name of the last search result.
-- Metric scale bar (bottom-left; MapLibre `ScaleControl`, `unit: 'metric'`).
+- Metric ruler: a custom component matching the UI (replaces MapLibre's `ScaleControl`, same 1/2/3/5 rounding). On desktop it sits in each pane's outer bottom corner (A left, B right) so the centred dock never covers it.
 - No on-map attribution (removed at the owner's request; see §2).
 
 **Global toolbar**

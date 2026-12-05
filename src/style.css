@@ -322,9 +322,6 @@ input {
 }
 
 @media (max-width: 767px) {
-  .dock {
-    bottom: calc(40px + env(safe-area-inset-bottom));
-  }
   .brand-name {
     display: none;
   }
@@ -368,23 +365,9 @@ input {
   filter: invert(1);
 }
 
-.maplibregl-ctrl-scale {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-variant-numeric: tabular-nums;
-  color: var(--fg);
-  background: var(--surface);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1.5px solid var(--fg);
-  border-top: none;
-  padding: 1px 5px 0;
-  line-height: 1.5;
-}
 
-.maplibregl-ctrl-bottom-left .maplibregl-ctrl {
-  margin: 0 0 8px 8px;
-}
+
+
 
 
 /* ------------------------------------------------------------------
@@ -570,8 +553,8 @@ input {
 
 /* Phones: keep the hinge clear of pane A's bottom controls and pane B's card. */
 @media (max-width: 767px) {
-  .pane[data-pane='0'] .maplibregl-ctrl-bottom-left {
-    bottom: 22px;
+  .pane[data-pane='0'] .ruler {
+    bottom: 26px;
   }
   .pane[data-pane='1'] .pane-overlay {
     top: 28px;
@@ -916,5 +899,75 @@ input {
   from {
     opacity: 0;
     transform: translateY(-4px) scale(0.985);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Ruler
+------------------------------------------------------------------- */
+.ruler {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  padding: 0 10px 0 12px;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: rise 0.6s var(--ease) 0.2s both;
+}
+
+.ruler-bar {
+  position: relative;
+  height: 8px;
+  border-bottom: 1.5px solid var(--fg);
+  transition: width 0.12s linear;
+}
+
+.ruler-bar i {
+  position: absolute;
+  bottom: -1.5px;
+  width: 1.5px;
+  height: 8px;
+  background: var(--fg);
+}
+
+.ruler-bar i:nth-child(1) {
+  left: 0;
+}
+
+.ruler-bar i:nth-child(2) {
+  left: 50%;
+  height: 5px;
+  margin-left: -0.75px;
+  background: var(--muted);
+}
+
+.ruler-bar i:nth-child(3) {
+  right: 0;
+}
+
+.ruler-label {
+  min-width: 3.5em;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+/* Desktop: rulers sit in the outer corners so the centred dock never covers them. */
+@media (min-width: 768px) {
+  .pane[data-pane='1'] .ruler {
+    left: auto;
+    right: 12px;
+  }
+}
+
+/* Phones: the dock sits in pane B's bottom centre, so lift it above B's ruler. */
+@media (max-width: 767px) {
+  .dock {
+    bottom: calc(48px + env(safe-area-inset-bottom));
   }
 }
