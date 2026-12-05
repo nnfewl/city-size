@@ -8,6 +8,9 @@ const el = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, 
   return e;
 };
 
+/** Every pane's rings, so all panes can share one size limit and draw identical ring sets. */
+const instances = new Set<Rings>();
+
 /**
  * Distance rings around the pane centre, drawn in screen space. Both panes share one m/px,
  * so the rings come out the same pixel size in each (exact at the centre).
@@ -40,6 +43,7 @@ export class Rings {
     this.el.append(g);
     host.append(this.el);
 
+    instances.add(this);
     map.on('move', () => this.schedule());
     new ResizeObserver(() => this.schedule()).observe(host);
     this.render();
@@ -59,6 +63,21 @@ export class Rings {
     });
   }
 
+  /** Largest outer-ring radius this pane can show: ~1/3 of its short side, with the label kept below the card. */
+  maxRadiusPx(): number {
+    const w = this.host.clientWidth;
+    const hgt = this.host.clientHeight;
+    if (!w || !hgt) return 0;
+    let max = Math.min(w, hgt) * 0.34;
+    const card = this.host.querySelector('.plate');
+    if (card) {
+      const cardBottom = card.getBoundingClientRect().bottom - this.host.getBoundingClientRect().top;
+      const room = (hgt / 2 - cardBottom - 16) / Math.SQRT1_2;
+      if (room > 40) max = Math.min(max, room);
+    }
+    return max;
+  }
+
   private render(): void {
     const w = this.host.clientWidth;
     const hgt = this.host.clientHeight;
@@ -66,7 +85,9 @@ export class Rings {
     const cx = w / 2;
     const cy = hgt / 2;
     const mpp = metersPerPixel(this.map.getZoom(), this.map.getCenter().lat);
-    const steps = ringSteps(mpp, Math.min(w, hgt) * 0.34);
+    // Shared limit: identical ring sets in every pane (they share one m/px).
+    const limits = [...instances].map((r) => r.maxRadiusPx()).filter((v) => v > 0);
+    const steps = ringSteps(mpp, Math.min(...limits));
     this.el.setAttribute('viewBox', `0 0 ${w} ${hgt}`);
 
     steps.forEach((m, i) => {

@@ -1241,3 +1241,71 @@ input {
   width: 14px;
   height: 14px;
 }
+
+/* ------------------------------------------------------------------
+   Touch screens: 44px targets (Apple HIG) and 16px inputs, since iOS
+   Safari zooms the page when an input under 16px gets focus.
+------------------------------------------------------------------- */
+@media (pointer: coarse) {
+  .search-field {
+    height: 44px;
+  }
+  .search-input {
+    font-size: 16px;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .hinge-btn,
+  .dock-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .seg-btn {
+    height: 40px;
+    min-width: 42px;
+    justify-content: center;
+  }
+  .maplibregl-ctrl-group button {
+    width: 44px;
+    height: 44px;
+  }
+  .menu-item {
+    min-height: 44px;
+  }
+  .search-item {
+    min-height: 48px;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 767px) {
+  /* Fit the larger dock into a 390px phone: drop the logo and the "1 px =" prefix (the tooltip explains). */
+  .dock .brand,
+  .dock .brand + .sep,
+  .scale-label {
+    display: none;
+  }
+  .dock {
+    gap: 4px;
+    padding: 4px;
+  }
+  .scale-readout {
+    padding: 0 10px 0 6px;
+  }
+  /* Keep the card short so it doesn't cover the rings: coordinates and zoom stay on desktop. */
+  .plate-meta {
+    display: none;
+  }
+  /* Bigger hinge: keep pane A's ruler and pane B's card clear of it. */
+  .pane[data-pane='0'] .ruler {
+    bottom: 34px;
+  }
+  .pane[data-pane='1'] .pane-overlay {
+    top: 34px;
+  }
+  .pane[data-pane='1'] .maplibregl-ctrl-top-right {
+    top: 26px;
+  }
+}
