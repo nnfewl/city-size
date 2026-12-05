@@ -79,3 +79,11 @@ export function rulerFor(mpp: number, maxPx: number): { meters: number; px: numb
   const label = meters >= 1000 ? `${meters / 1000} km` : `${meters} m`;
   return { meters, px: meters / mpp, label };
 }
+
+/** Great-circle distance in metres between two [lng, lat] points (haversine, spherical). */
+export function distanceMeters(a: [number, number], b: [number, number]): number {
+  const dLat = toRad(b[1] - a[1]);
+  const dLng = toRad(normaliseDeltaLng(b[0] - a[0]));
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[1])) * Math.cos(toRad(b[1])) * Math.sin(dLng / 2) ** 2;
+  return 2 * EARTH_RADIUS * Math.asin(Math.min(1, Math.sqrt(h)));
+}

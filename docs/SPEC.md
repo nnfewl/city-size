@@ -107,7 +107,7 @@ Maps stay north-up and flat, because rotation and tilt break the same-scale guar
 
 **Per pane**
 - Search box (top).
-- Place label showing the name of the last search result.
+- Place label showing the name of the last search result. Once the centre is more than 15 km from where that place was found, the name dims, the detail line reads "32 km from Vancouver", and a recentre button jumps that pane back (moving only that pane, like search).
 - Metric ruler: a custom component matching the UI (replaces MapLibre's `ScaleControl`, same 1/2/3/5 rounding). On desktop it sits in each pane's outer bottom corner (A left, B right) so the centred dock never covers it.
 - No on-map attribution (removed at the owner's request; see §2).
 

@@ -32,7 +32,7 @@ describe('toResult', () => {
   it('builds a name + region/country label and a [lng, lat] centre', () => {
     const r = toResult(item(7, 'Paris'));
     expect(r.center).toEqual([2.3484, 48.8535]);
-    expect(r.label).toEqual({ name: 'Paris', detail: 'Île-de-France, France' });
+    expect(r.label).toEqual({ name: 'Paris', detail: 'Île-de-France, France', anchor: [2.3484, 48.8535] });
     expect(r.kind).toBe('city');
   });
 });

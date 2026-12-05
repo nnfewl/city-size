@@ -1,15 +1,31 @@
 import type { Map as MlMap } from 'maplibre-gl';
-import type { PlaceLabel } from '../state';
+import { distanceMeters } from '../scale';
+import type { LngLat, PlaceLabel } from '../state';
 import { formatLatLng } from './format';
-import { h } from './dom';
+import { h, svg } from './dom';
+import { icons } from './icons';
 
-/** Floating card in the top-left of a pane: badge, place name, coordinates and zoom. */
+/** Beyond this distance from where a name was searched, the name no longer describes the view. */
+export const STALE_AFTER_M = 15_000;
+
+export function formatDistance(m: number): string {
+  if (m < 10_000) return `${(m / 1000).toFixed(1)} km`;
+  return `${Math.round(m / 1000).toLocaleString('en')} km`;
+}
+
+/** Floating card in the top-left of a pane: badge, place name, search, coordinates and zoom. */
 export class Plate {
   readonly el: HTMLElement;
   /** Slot for the search box (filled by the search UI). */
   readonly searchSlot: HTMLElement;
+  /** Called with the label's anchor when the user asks to go back to the named place. */
+  onRecentre: (anchor: LngLat) => void = () => {};
+
+  private label: PlaceLabel | undefined;
+  private titleEl: HTMLElement;
   private nameEl: HTMLElement;
   private detailEl: HTMLElement;
+  private recentreBtn: HTMLButtonElement;
   private coordsEl: HTMLElement;
   private zoomEl: HTMLElement;
   private frame = 0;
@@ -20,6 +36,9 @@ export class Plate {
   ) {
     this.nameEl = h('div.plate-name');
     this.detailEl = h('div.plate-detail');
+    this.titleEl = h('div.plate-title', {}, this.nameEl, this.detailEl);
+    this.recentreBtn = h('button.icon-btn', { type: 'button', hidden: true }, svg(icons.recentre));
+    this.recentreBtn.addEventListener('click', () => this.label?.anchor && this.onRecentre(this.label.anchor));
     this.coordsEl = h('span.plate-coords.mono');
     this.zoomEl = h('span.chip.mono', {
       title: 'Latitude-corrected zoom: each pane zooms differently so both show the same metres per pixel',
@@ -28,12 +47,7 @@ export class Plate {
     this.el = h(
       'div.plate.glass',
       {},
-      h(
-        'div.plate-head',
-        {},
-        h('span.plate-badge', { 'aria-hidden': 'true' }, letter),
-        h('div.plate-title', {}, this.nameEl, this.detailEl),
-      ),
+      h('div.plate-head', {}, h('span.plate-badge', { 'aria-hidden': 'true' }, letter), this.titleEl, this.recentreBtn),
       this.searchSlot,
       h('div.plate-meta', {}, this.coordsEl, this.zoomEl),
     );
@@ -42,9 +56,12 @@ export class Plate {
   }
 
   setLabel(label: PlaceLabel | undefined): void {
+    this.label = label;
     this.nameEl.textContent = label?.name ?? 'Dropped pin';
-    this.detailEl.textContent = label?.detail ?? '';
-    this.detailEl.hidden = !label?.detail;
+    const back = `Back to ${label?.name ?? 'place'}`;
+    this.recentreBtn.setAttribute('aria-label', back);
+    this.recentreBtn.dataset.tip = back;
+    this.render();
   }
 
   private schedule(): void {
@@ -57,7 +74,18 @@ export class Plate {
 
   private render(): void {
     const c = this.map.getCenter();
-    this.coordsEl.textContent = formatLatLng([c.lng, c.lat]);
+    const center: LngLat = [c.lng, c.lat];
+    this.coordsEl.textContent = formatLatLng(center);
     this.zoomEl.textContent = `z ${this.map.getZoom().toFixed(3)}`;
+
+    const anchor = this.label?.anchor;
+    const away = anchor ? distanceMeters(anchor, center) : 0;
+    const stale = away > STALE_AFTER_M;
+    this.titleEl.classList.toggle('is-stale', stale);
+    this.recentreBtn.hidden = !stale;
+    const detail = stale ? `${formatDistance(away)} from ${this.label!.name}` : (this.label?.detail ?? '');
+    if (this.detailEl.textContent !== detail) this.detailEl.textContent = detail;
+    this.detailEl.hidden = !detail;
+    this.titleEl.title = stale ? `The map has moved ${formatDistance(away)} from ${this.label!.name}` : '';
   }
 }

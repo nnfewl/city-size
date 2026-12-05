@@ -21,8 +21,8 @@ const DEFAULT_STATE: ViewState = {
   linked: true,
   styleId: DEFAULT_STYLE,
   panes: [
-    { center: [151.2093, -33.8688], label: { name: 'Sydney', detail: 'New South Wales, Australia' } },
-    { center: [-123.1207, 49.2827], label: { name: 'Vancouver', detail: 'British Columbia, Canada' } },
+    { center: [151.2093, -33.8688], label: { name: 'Sydney', detail: 'New South Wales, Australia', anchor: [151.2093, -33.8688] } },
+    { center: [-123.1207, 49.2827], label: { name: 'Vancouver', detail: 'British Columbia, Canada', anchor: [-123.1207, 49.2827] } },
   ],
 };
 
@@ -54,7 +54,8 @@ const panes = store.state.panes.map(({ center }, index) =>
 );
 const sync = new Sync(panes, store);
 
-// Pane cards follow the store.
+// Pane cards follow the store. Recentre jumps a pane back to its named place (that pane only).
+panes.forEach((p, i) => (p.plate.onRecentre = (anchor) => sync.reposition([{ index: i, center: anchor }])));
 const renderLabels = () => panes.forEach((p, i) => p.plate.setLabel(store.state.panes[i].label));
 store.subscribe((s, prev) => s.panes.some((p, i) => p.label !== prev.panes[i].label) && renderLabels());
 renderLabels();

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   displacementMeters,
+  distanceMeters,
   metersPerPixel,
   normaliseDeltaLng,
   offsetByMeters,
@@ -102,5 +103,19 @@ describe('rulerFor', () => {
     for (const mpp of [0.31, 1.7, 12.8, 99, 640, 31000]) {
       expect(rulerFor(mpp, 120).px).toBeLessThanOrEqual(120);
     }
+  });
+});
+
+describe('distanceMeters', () => {
+  it('is zero for the same point', () => {
+    expect(distanceMeters([151.2, -33.8], [151.2, -33.8])).toBe(0);
+  });
+
+  it('measures Sydney to Melbourne at ≈714 km', () => {
+    expect(distanceMeters([151.2093, -33.8688], [144.9631, -37.8136]) / 1000).toBeCloseTo(714, -1);
+  });
+
+  it('takes the short way across the antimeridian', () => {
+    expect(distanceMeters([179.9, 0], [-179.9, 0])).toBeLessThan(25000);
   });
 });

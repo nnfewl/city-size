@@ -30,10 +30,11 @@ export function toResult(item: NominatimItem): SearchResult {
   const region = a.state ?? a.region ?? a.province ?? a.county;
   const detailParts = [region, a.country].filter((v): v is string => !!v && v !== name);
   const detail = detailParts.length ? detailParts.join(', ') : parts.filter((p) => p !== name).slice(-2).join(', ');
+  const center: LngLat = [Number(item.lon), Number(item.lat)];
   return {
     id: String(item.place_id),
-    center: [Number(item.lon), Number(item.lat)],
-    label: { name, detail: detail || undefined },
+    center,
+    label: { name, detail: detail || undefined, anchor: center },
     kind: (item.addresstype ?? item.type ?? 'place').replace(/_/g, ' '),
   };
 }

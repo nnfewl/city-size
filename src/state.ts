@@ -2,7 +2,12 @@ import type { StyleId } from './styles';
 
 export type LngLat = [number, number];
 
-export type PlaceLabel = { name: string; detail?: string };
+export type PlaceLabel = {
+  name: string;
+  detail?: string;
+  /** Where this name applies (the search result). The card flags the name once the map drifts away. */
+  anchor?: LngLat;
+};
 
 export type PaneState = {
   center: LngLat;
@@ -49,7 +54,7 @@ export class Store {
 /* ------------------------------------------------------------------
    URL hash state (spec §11)
    #v=1&s=streets&mpp=126.934&a=-33.86880,151.20930&b=49.28270,-123.12070&l=1
-   Optional extension: an / bn = "Name|Detail" for the pane cards.
+   Optional extension: an / bn = "Name|Detail|lat,lng" for the pane cards (detail and anchor optional).
 ------------------------------------------------------------------- */
 
 const PANE_KEYS = ['a', 'b'] as const;
@@ -67,8 +72,12 @@ function parseLatLng(v: string | null): LngLat | undefined {
 
 function parseLabel(v: string | null): PlaceLabel | undefined {
   if (!v) return undefined;
-  const [name, detail] = v.split('|');
-  return name ? { name: name.slice(0, 120), detail: detail?.slice(0, 160) || undefined } : undefined;
+  const [name, detail, anchor] = v.split('|');
+  if (!name) return undefined;
+  const label: PlaceLabel = { name: name.slice(0, 120), detail: detail?.slice(0, 160) || undefined };
+  const a = parseLatLng(anchor ?? null);
+  if (a) label.anchor = a;
+  return label;
 }
 
 /** Read a hash into a full state, falling back to `defaults` field by field. */
@@ -105,8 +114,10 @@ export function formatHash(s: ViewState): string {
   ];
   s.panes.forEach((p, i) => {
     if (p.label) {
-      const text = p.label.detail ? `${p.label.name}|${p.label.detail}` : p.label.name;
-      parts.push(`${PANE_KEYS[i]}n=${encodeURIComponent(text)}`);
+      const { name, detail, anchor } = p.label;
+      const fields = [name, detail ?? '', anchor ? fmt(anchor) : ''];
+      while (fields.length > 1 && !fields[fields.length - 1]) fields.pop();
+      parts.push(`${PANE_KEYS[i]}n=${encodeURIComponent(fields.join('|'))}`);
     }
   });
   return '#' + parts.join('&');
