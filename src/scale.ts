@@ -1,0 +1,63 @@
+/** Pure scale math. MapLibre uses 512 px tiles. */
+
+export const EARTH_CIRCUMFERENCE = 40075016.686; // metres, WGS84 equator
+export const EARTH_RADIUS = 6378137; // metres, WGS84 semi-major axis
+export const TILE_SIZE = 512;
+export const MAX_LAT = 85;
+
+const toRad = (deg: number) => (deg * Math.PI) / 180;
+const toDeg = (rad: number) => (rad * 180) / Math.PI;
+
+export const clampLat = (lat: number) => Math.max(-MAX_LAT, Math.min(MAX_LAT, lat));
+
+/** Ground metres per screen pixel at zoom `z` and latitude `lat` (degrees). */
+export function metersPerPixel(z: number, lat: number): number {
+  return (EARTH_CIRCUMFERENCE * Math.cos(toRad(lat))) / (TILE_SIZE * 2 ** z);
+}
+
+/** Zoom level that gives `mpp` metres per pixel at latitude `lat` (degrees). */
+export function zoomFor(mpp: number, lat: number): number {
+  return Math.log2((EARTH_CIRCUMFERENCE * Math.cos(toRad(lat))) / (TILE_SIZE * mpp));
+}
+
+/**
+ * zB − zA for pane B to match pane A's true scale.
+ * Equal m/px means cos φA / 2^zA = cos φB / 2^zB, so zB = zA + log2(cos φB / cos φA).
+ * Higher-latitude panes sit at a *lower* zoom (Mercator enlarges them).
+ */
+export function zoomOffset(latA: number, latB: number): number {
+  return Math.log2(Math.cos(toRad(latB)) / Math.cos(toRad(latA)));
+}
+
+/** Wrap a longitude difference into [-180, 180). */
+export function normaliseDeltaLng(dLng: number): number {
+  return ((((dLng + 180) % 360) + 360) % 360) - 180;
+}
+
+/** Wrap a longitude into [-180, 180). */
+export const wrapLng = normaliseDeltaLng;
+
+/** Ground displacement (metres east, north) between two [lng, lat] points at `from`'s latitude. */
+export function displacementMeters(
+  from: [number, number],
+  to: [number, number],
+): { dx: number; dy: number } {
+  const dLng = normaliseDeltaLng(to[0] - from[0]);
+  const dLat = to[1] - from[1];
+  return {
+    dx: toRad(dLng) * EARTH_RADIUS * Math.cos(toRad(from[1])),
+    dy: toRad(dLat) * EARTH_RADIUS,
+  };
+}
+
+/** Move a [lng, lat] point by (dx, dy) metres, using its own latitude for the east-west conversion. */
+export function offsetByMeters(
+  point: [number, number],
+  dx: number,
+  dy: number,
+): [number, number] {
+  const lat = clampLat(point[1] + toDeg(dy / EARTH_RADIUS));
+  const cos = Math.cos(toRad(lat));
+  const lng = wrapLng(point[0] + toDeg(dx / (EARTH_RADIUS * cos)));
+  return [lng, lat];
+}

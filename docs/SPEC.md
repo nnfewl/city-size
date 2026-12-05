@@ -1,0 +1,204 @@
+# City Size — v0.1 Spec
+
+> Compare any two places side by side at the same true scale.
+
+## 1. Why
+
+When you move to a new city, it takes a long time to get a feel for its distances. You already have that feel for your old city. City Size shows two places side by side at the same real-world scale, so you can measure the new city against the one you know.
+
+v0.1 is a personal tool. Later versions add home pins, more cities and playful features (see §14).
+
+## 2. v0.1 scope
+
+In scope:
+- Two map panes: side by side on desktop, stacked on phones.
+- **True-scale sync:** both panes always show the same metres per pixel, corrected for latitude.
+- **Linked panning** with a lock toggle.
+- **Search box** per pane to jump to a city or address.
+- **Metric scale bar** in each pane.
+- **Base map style switcher** shared by both panes: Streets, Light, Dark, Satellite. Terrain is a stretch goal.
+- **View state in the URL**, so a bookmark or refresh restores the view.
+- **Visible attribution** for every data source.
+- **No API keys anywhere.**
+
+Out of scope: see §14.
+
+## 3. Tech stack
+
+- Vite + TypeScript, no UI framework.
+- `maplibre-gl` (latest) for both maps.
+- Vitest for unit tests of the scale math.
+- Static hosting (GitHub Pages / Netlify / Cloudflare Pages). No backend.
+
+Why MapLibre: the latitude correction needs fractional zoom levels (e.g. 9.348), and MapLibre renders those smoothly.
+
+## 4. Core concept: shared view state
+
+The app keeps one shared state object, and every pane reads from it. Do not wire map A directly to map B. This makes N panes easy later.
+
+```ts
+type ViewState = {
+  metersPerPixel: number;          // the shared true scale
+  linked: boolean;                 // linked panning on/off
+  styleId: StyleId;                // shared base map style
+  panes: { center: [number, number] }[]; // [lng, lat]; length 2 in v0.1
+};
+```
+
+## 5. Scale math (`src/scale.ts`, pure functions, unit tested)
+
+MapLibre uses 512 px tiles. At zoom `z` and latitude `φ`:
+
+```
+EARTH_CIRCUMFERENCE = 40075016.686  // metres, WGS84 equator
+metersPerPixel(z, φ) = EARTH_CIRCUMFERENCE * cos(φ) / (512 * 2^z)
+zoomFor(mpp, φ)      = log2(EARTH_CIRCUMFERENCE * cos(φ) / (512 * mpp))
+```
+
+Zoom offset between two panes at the same scale:
+`zB = zA + log2(cos φB / cos φA)`
+
+> **Correction:** an earlier draft had `log2(cos φA / cos φB)`, which has the sign
+> backwards. Equal m/px means `cos φA / 2^zA = cos φB / 2^zB`. Higher-latitude panes
+> sit at a *lower* zoom, because Mercator enlarges them.
+
+Reference values for tests:
+- `metersPerPixel(0, 0)` ≈ 78271.517
+- Sydney (−33.8688) vs Vancouver (49.2827): Vancouver zoom = Sydney zoom − ≈0.348. Without the correction, Vancouver looks ≈27% wider (≈62% more area) than it really is.
+- Round trip: `zoomFor(metersPerPixel(z, φ), φ)` equals `z` within 1e-9.
+
+Note: the scale is exact at each pane's centre. At metro scale the error across the screen is negligible. At continent scale it isn't, which is acceptable for v0.1.
+
+## 6. Sync behaviour
+
+The driver is the pane the user is interacting with. On every `move` event of the driver:
+
+1. Compute the new `metersPerPixel` from the driver's zoom and centre latitude.
+2. Compute how far the driver's centre moved since the last frame, in metres east and north:
+   - `dx = Δlng · (π/180) · R · cos φ`, `dy = Δlat · (π/180) · R` (R = 6378137)
+   - Normalise Δlng across the ±180° antimeridian.
+3. For each follower pane:
+   - If `linked`, move its centre by the same (dx, dy) metres, converting back with the follower's own latitude.
+   - Set its zoom to `zoomFor(metersPerPixel, followerLat)`.
+   - Apply with `jumpTo` (no animation).
+4. Update the state, then the URL (debounced).
+
+Rules:
+- **Scale is always synced.** The lock toggle only controls panning.
+- **Loop guard:** set an `isSyncing` flag while applying `jumpTo` to followers, and ignore `move` events while it is set.
+- **Zoom around the cursor or pinch point:** this shifts the driver's centre. Passing that shift on through step 2 makes the follower zoom around the same screen point. This is intended.
+- **Repositioning doesn't propagate:** search results and "swap panes" move only the affected pane(s) and must not pan the other pane, even when linked.
+- **Re-linking** keeps both panes where they are. The offset between them is whatever it is at that moment.
+- **Zoom limits:** panes use minZoom 2 and maxZoom 19. If a follower's computed zoom falls outside that range, clamp the shared scale so every pane can show it (the driver stops too).
+- Clamp latitudes to ±85°.
+
+## 7. Interaction constraints
+
+Maps stay north-up and flat, because rotation and tilt break the same-scale guarantee:
+- `dragRotate: false`, `pitchWithRotate: false`, `touchPitch: false`, `maxPitch: 0`
+- `touchZoomRotate.disableRotation()`, `keyboard.disableRotation()`
+
+## 8. UI
+
+**Layout**
+- Viewport ≥ 768 px wide: panes side by side, 50/50.
+- Narrower: stacked top and bottom.
+- A thin divider between the panes.
+
+**Per pane**
+- Search box (top).
+- Place label showing the name of the last search result.
+- Metric scale bar (bottom-left; MapLibre `ScaleControl`, `unit: 'metric'`).
+- Attribution (bottom-right; always visible, never collapsed).
+
+**Global toolbar**
+- Style switcher: Streets / Light / Dark / Satellite (/ Terrain).
+- Link toggle (linked / unlinked).
+- Swap panes button (swaps the two centres).
+
+**Defaults (when the URL has no state)**
+- Pane A: Sydney CBD (151.2093, −33.8688).
+- Pane B: Vancouver downtown (−123.1207, 49.2827).
+- Scale: Sydney at zoom 9 (≈127 m/px).
+- Style: Streets. Linked: on.
+
+## 9. Base map styles (`src/styles.ts`: the only place style URLs live)
+
+All keyless.
+
+| id | label | source |
+|---|---|---|
+| streets | Streets | `https://tiles.openfreemap.org/styles/liberty` |
+| light | Light | `https://tiles.openfreemap.org/styles/positron` |
+| dark | Dark | `https://tiles.openfreemap.org/styles/dark` |
+| satellite | Satellite | EOX Sentinel-2 cloudless raster + Liberty labels |
+| terrain | Terrain (stretch) | Liberty + hillshade from AWS Terrain Tiles |
+
+**Switching:** call `setStyle()` on both panes. The camera must not move.
+
+**Satellite (hybrid)**
+- Raster source: `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-{YEAR}_3857/default/g/{z}/{y}/{x}.jpg`. Note the `{y}/{x}` order. `tileSize: 256`, `maxzoom: 14`.
+- `YEAR` is a config constant. 2025 is the newest mosaic available (checked 2026-12-05; 2026 returns 404).
+- Labels: fetch the Liberty style JSON and keep only its `symbol` layers (plus the sources, glyphs and sprite they need), with the raster layer underneath.
+- When a pane's zoom is above 14, show a small "Low-res imagery at this zoom" note in that pane.
+- Attribution (exact wording required): `Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data {YEAR})`
+- Licence: the 2018+ mosaics are non-commercial (CC BY-NC-SA), which is fine for personal use. If this ever goes commercial, switch to the 2016 mosaic (CC BY) or paid imagery.
+
+**Terrain (stretch)**
+- `raster-dem` source with `encoding: 'terrarium'` and tiles `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`, plus a `hillshade` layer below Liberty's roads and labels. Verify the URL and attribution before shipping.
+
+OpenFreeMap is a free, as-is service and may change, so keep its URLs in this config file only.
+
+## 10. Search
+
+- Nominatim: `https://nominatim.openstreetmap.org/search?q={query}&format=jsonv2&limit=5`
+- **Search runs on Enter only.** The public Nominatim server does not allow search-as-you-type.
+- Max 1 request per second; cache results in memory.
+- Show up to 5 results. Picking one moves that pane's centre there.
+- **Searching never changes the scale**, only the centre, and it never moves the other pane (see §6).
+
+## 11. URL state
+
+Hash format, written with `history.replaceState` (debounced 300 ms):
+
+```
+#v=1&s=streets&mpp=126.93&a=-33.86880,151.20930&b=49.28270,-123.12070&l=1
+```
+
+- `a` and `b` are lat,lng with 5 decimals.
+- Invalid or missing values fall back to the defaults.
+
+## 12. Acceptance criteria
+
+1. **Scale bar test:** both panes' scale bars show the same distance label at the same pixel length (±2 px), at zooms 5–17, for: Sydney vs Vancouver, Singapore vs Reykjavik (≈1.2 zoom offset), and Quito vs Oslo.
+2. Zooming either pane by wheel, pinch, +/− buttons, double-click or keyboard updates both panes.
+3. Linked: dragging either pane moves both by the same ground distance. Unlinked: only the dragged pane moves, and scale still syncs.
+4. Rotation and tilt are impossible by mouse, touch or keyboard.
+5. Switching style leaves both cameras exactly where they were.
+6. Reloading restores the exact view from the URL.
+7. No jitter or feedback loop during a fast pinch or drag.
+8. Works in iOS Safari and Android Chrome in portrait (stacked layout).
+9. OpenStreetMap/OpenFreeMap and EOX attribution is visible whenever their data is on screen.
+10. No API keys in the code.
+
+## 13. Suggested structure
+
+```
+src/
+  main.ts     // bootstraps panes and toolbar
+  state.ts    // ViewState + URL read/write
+  scale.ts    // pure math (unit tested)
+  sync.ts     // driver/follower logic
+  styles.ts   // style ids, URLs, satellite builder
+  search.ts   // Nominatim client
+  ui/         // toolbar, search box, notes
+tests/
+  scale.test.ts
+```
+
+## 14. Roadmap (not in v0.1)
+
+- **v0.2: Overlays.** City/metro boundaries (with a note that official boundaries can mislead), transit lines, parks, building footprints. Per-pane style override.
+- **v0.3: Personal anchors.** Home pins that centre each pane on "my place", distance rings (5/10/20 km), and a ghost outline of one city laid over another.
+- **v0.4: More cities.** More than two panes and a "my cities" tray to drag cities onto panes.
+- **Later:** life layer (draw a commute or run in one city and replay it in another), guess game, "where would it land?", postcard export, live local time with day/night shading and weather, live transit.
