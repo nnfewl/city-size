@@ -7,12 +7,15 @@ import { createPane } from './pane';
 import { metersPerPixel, zoomFor } from './scale';
 import { bindUrl, parseHash, Store, type ViewState } from './state';
 import { DEFAULT_STYLE, isStyleId, resolveStyle, STYLES, styleMeta, type StyleId } from './styles';
+import { assignHomes, HomeStore } from './homes';
 import { NominatimClient } from './search';
 import { fitScale, Sync } from './sync';
 import { Dock } from './ui/dock';
 import { h, svg } from './ui/dom';
 import { icons } from './ui/icons';
 import { Hinge } from './ui/hinge';
+import { HomeMenu } from './ui/home-menu';
+import { bindHomeMarkers } from './ui/home-markers';
 import { LowResNote } from './ui/lowres-note';
 import { SearchBox } from './ui/search-box';
 import { StyleSwitcher } from './ui/style-switcher';
@@ -79,6 +82,33 @@ const searches = panes.map((p, i) => {
   p.plate.searchSlot.append(box.el);
   return box;
 });
+
+// Home pins: personal, saved in localStorage; markers on both maps.
+const homes = new HomeStore();
+const homeLabel = (home: { place: string; center: [number, number] }) => ({ name: 'Home', detail: home.place, anchor: home.center });
+const sendHome = (moves: { index: number; home: { place: string; center: [number, number] } }[]) => {
+  if (!moves.length) return;
+  store.update((s) => ({
+    panes: s.panes.map((ps, j) => {
+      const m = moves.find((x) => x.index === j);
+      return m ? { ...ps, label: homeLabel(m.home) } : ps;
+    }),
+  }));
+  sync.reposition(moves.map((m) => ({ index: m.index, center: m.home.center })));
+};
+panes.forEach((p, i) => {
+  bindHomeMarkers(p.map, homes);
+  const menu = new HomeMenu(p.map, homes, {
+    placeName: () => p.plate.currentPlaceName ?? 'Home',
+    goHome: (home) => sendHome([{ index: i, home }]),
+  });
+  p.plate.actionsSlot.append(menu.el);
+});
+const goHomeAll = () => {
+  if (!homes.all.length) return toast('No home set yet. Use the house button on a card.', 2400);
+  const assigned = assignHomes(store.state.panes.map((p) => p.center), homes.all);
+  sendHome(assigned.flatMap((home, index) => (home ? [{ index, home }] : [])));
+};
 
 // Low-res imagery notes (satellite above z14).
 const notes = panes.map((p) => {
@@ -168,6 +198,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'l' || e.key === 'L') actions.toggleLink();
   else if (e.key === 'x' || e.key === 'X') actions.swap();
   else if (e.key === 'r' || e.key === 'R') toggleRings();
+  else if (e.key === 'h' || e.key === 'H') goHomeAll();
   else if (n >= 1 && n <= STYLES.length) void pickStyle(STYLES[n - 1].id);
   else return;
   e.preventDefault();
@@ -175,5 +206,5 @@ window.addEventListener('keydown', (e) => {
 
 if (import.meta.env.DEV) {
   // Debug handle for manual and scripted checks; stripped from production builds.
-  (window as unknown as { __cs: unknown }).__cs = { panes, store, sync, searches };
+  (window as unknown as { __cs: unknown }).__cs = { panes, store, sync, searches, homes };
 }

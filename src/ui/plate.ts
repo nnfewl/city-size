@@ -18,6 +18,8 @@ export class Plate {
   readonly el: HTMLElement;
   /** Slot for the search box (filled by the search UI). */
   readonly searchSlot: HTMLElement;
+  /** Slot for card actions next to the title (home menu). */
+  readonly actionsSlot: HTMLElement;
   /** Called with the label's anchor when the user asks to go back to the named place. */
   onRecentre: (anchor: LngLat) => void = () => {};
 
@@ -44,15 +46,24 @@ export class Plate {
       title: 'Latitude-corrected zoom: each pane zooms differently so both show the same metres per pixel',
     });
     this.searchSlot = h('div.plate-search');
+    this.actionsSlot = h('div.plate-actions');
     this.el = h(
       'div.plate.glass',
       {},
-      h('div.plate-head', {}, h('span.plate-badge', { 'aria-hidden': 'true' }, letter), this.titleEl, this.recentreBtn),
+      h('div.plate-head', {}, h('span.plate-badge', { 'aria-hidden': 'true' }, letter), this.titleEl, h('div.plate-actions', {}, this.recentreBtn), this.actionsSlot),
       this.searchSlot,
       h('div.plate-meta', {}, this.coordsEl, this.zoomEl),
     );
     map.on('move', () => this.schedule());
     this.render();
+  }
+
+  /** The label's name if the map is still at that place, else undefined. */
+  get currentPlaceName(): string | undefined {
+    if (!this.label) return undefined;
+    const c = this.map.getCenter();
+    const a = this.label.anchor;
+    return !a || distanceMeters(a, [c.lng, c.lat]) <= STALE_AFTER_M ? this.label.name : undefined;
   }
 
   setLabel(label: PlaceLabel | undefined): void {

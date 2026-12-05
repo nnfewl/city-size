@@ -201,6 +201,6 @@ tests/
 ## 14. Roadmap (not in v0.1)
 
 - **v0.2: Overlays.** City/metro boundaries (with a note that official boundaries can mislead), transit lines, parks, building footprints. Per-pane style override.
-- **v0.3: Personal anchors.** Home pins that centre each pane on "my place", distance rings (done: an adaptive 1-2-5 km set, giving 5/10/20 km at metro scale, toggled with R), and a ghost outline of one city laid over another.
+- **v0.3: Personal anchors.** Home pins that centre each pane on "my place" (done: saved in localStorage, house menu on each card, H sends both panes home), distance rings (done: an adaptive 1-2-5 km set, giving 5/10/20 km at metro scale, toggled with R), and a ghost outline of one city laid over another.
 - **v0.4: More cities.** More than two panes and a "my cities" tray to drag cities onto panes.
 - **Later:** life layer (draw a commute or run in one city and replay it in another), guess game, "where would it land?", postcard export, live local time with day/night shading and weather, live transit.

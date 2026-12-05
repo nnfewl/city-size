@@ -21,6 +21,7 @@ npm run build    # static site in dist/
 - **Zoom/pan** either map; the other follows at the same scale.
 - **Hinge** on the divider: link/unlink panning, swap panes.
 - **Dock** at the bottom: base map style, distance rings, and the shared scale.
+- **Home pins:** use the house button on a card to set home at the centre dot. `H` sends each pane to its home. Homes are saved only in this browser.
 - **Distance rings** around each centre: 5/10/20 km at city scale, adapting as you zoom.
 - The URL holds the whole view, so bookmark it to come back.
 
@@ -30,6 +31,7 @@ npm run build    # static site in dist/
 | `L` | Link / unlink panning |
 | `X` | Swap panes |
 | `R` | Distance rings on / off |
+| `H` | Send both panes home |
 | `1`–`5` | Streets · Light · Dark · Satellite · Terrain |
 
 ## Data
