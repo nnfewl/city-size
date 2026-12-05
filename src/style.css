@@ -1,16 +1,64 @@
+/* ------------------------------------------------------------------
+   Design tokens. Light chrome by default; [data-theme='dark'] follows
+   dark map styles.
+------------------------------------------------------------------- */
 :root {
-  --bg: #f4f2ee;
-  --fg: #1d1d1f;
-  --muted: #6b6b70;
-  --accent: #2f6fd6;
-  --divider: #1d1d1f;
-  --panel: rgba(255, 255, 255, 0.94);
-  --shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
-  --radius: 8px;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --accent: #ff7a1a;
+  --accent-soft: color-mix(in oklab, var(--accent) 16%, transparent);
+  --accent-ring: color-mix(in oklab, var(--accent) 45%, transparent);
+
+  --fg: #0a0a0a;
+  --fg-2: #4d4d4d;
+  --muted: #8a8a8a;
+  --surface: rgb(255 255 255 / 0.82);
+  --surface-solid: #ffffff;
+  --surface-2: rgb(0 0 0 / 0.04);
+  --surface-hover: rgb(0 0 0 / 0.06);
+  --border: rgb(0 0 0 / 0.08);
+  --border-strong: rgb(0 0 0 / 0.14);
+  --divider: #0a0a0a;
+  --shadow:
+    0 0 0 1px var(--border),
+    0 1px 1px rgb(0 0 0 / 0.03),
+    0 4px 10px -2px rgb(0 0 0 / 0.08),
+    0 16px 32px -12px rgb(0 0 0 / 0.18);
+  --glass-blur: blur(18px) saturate(180%);
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  color-scheme: light;
+  font-family: var(--font-sans);
   font-size: 14px;
+  line-height: 1.4;
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
   color: var(--fg);
-  background: var(--bg);
+}
+
+[data-theme='dark'] {
+  --fg: #ededed;
+  --fg-2: #b4b4b4;
+  --muted: #7d7d7d;
+  --surface: rgb(12 12 12 / 0.72);
+  --surface-solid: #111111;
+  --surface-2: rgb(255 255 255 / 0.05);
+  --surface-hover: rgb(255 255 255 / 0.08);
+  --border: rgb(255 255 255 / 0.09);
+  --border-strong: rgb(255 255 255 / 0.16);
+  --divider: #000000;
+  --shadow:
+    0 0 0 1px var(--border),
+    0 1px 0 0 rgb(255 255 255 / 0.04) inset,
+    0 8px 24px -6px rgb(0 0 0 / 0.6),
+    0 24px 48px -16px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
 }
 
 * {
@@ -22,39 +70,50 @@ body {
   margin: 0;
   height: 100%;
   overflow: hidden;
+  background: #0a0a0a;
+  overscroll-behavior: none;
 }
 
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.glass {
+  background: var(--surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow);
+}
+
+.icon {
+  flex: none;
+  display: block;
+}
+
+/* ------------------------------------------------------------------
+   Layout: stacked on phones, side by side at >= 768px.
+------------------------------------------------------------------- */
 #app {
-  display: flex;
-  flex-direction: column;
+  position: relative;
   height: 100vh;
   height: 100dvh;
 }
 
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  padding: 6px 12px;
-  padding-top: max(6px, env(safe-area-inset-top));
-  background: var(--panel);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-  z-index: 3;
-}
-
-.toolbar:empty {
-  display: none;
-}
-
-/* Stacked by default (phones); side by side at ≥ 768 px. */
 .panes {
-  flex: 1;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   display: grid;
   grid-template-rows: 1fr 1fr;
   grid-template-columns: 1fr;
-  gap: 2px;
+  gap: 1px;
   background: var(--divider);
 }
 
@@ -70,7 +129,7 @@ body {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background: var(--bg);
+  background: #e9e7e2;
 }
 
 .pane-map {
@@ -80,13 +139,13 @@ body {
 
 .pane-overlay {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 56px;
+  top: 12px;
+  left: 12px;
+  right: 60px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 8px;
   pointer-events: none;
   z-index: 2;
 }
@@ -95,12 +154,304 @@ body {
   pointer-events: auto;
 }
 
-.maplibregl-ctrl-attrib {
+/* ------------------------------------------------------------------
+   Pane card
+------------------------------------------------------------------- */
+.plate {
+  width: min(320px, 100%);
+  border-radius: var(--r-lg);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  animation: rise 0.6s var(--ease) both;
+}
+
+.pane[data-pane='1'] .plate {
+  animation-delay: 0.08s;
+}
+
+.plate-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.plate-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--surface-solid);
+  background: var(--fg);
+}
+
+.pane[data-pane='0'] .plate-badge {
+  background: var(--accent);
+  color: #160a00;
+}
+
+.plate-title {
+  min-width: 0;
+}
+
+.plate-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plate-detail {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plate-search:empty {
+  display: none;
+}
+
+.plate-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--fg-2);
+}
+
+.plate-coords {
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
   font-size: 11px;
+  color: var(--fg-2);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border);
+  cursor: help;
+}
+
+/* ------------------------------------------------------------------
+   Dock
+------------------------------------------------------------------- */
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: calc(44px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  animation: dock-in 0.7s var(--ease) 0.15s both;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 6px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand .logo {
+  color: var(--accent);
+}
+
+.sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border-strong);
+}
+
+.dock-slot:empty,
+.dock-slot:empty + .sep {
+  display: none;
+}
+
+.scale-readout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 0 8px;
+  font-size: 12.5px;
+  cursor: help;
+}
+
+.scale-label {
+  color: var(--muted);
+}
+
+.pulse {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  animation: pulse 2.4s var(--ease) infinite;
 }
 
 @media (max-width: 767px) {
-  .maplibregl-ctrl-attrib {
-    font-size: 10px;
+  .dock {
+    bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+  .brand-name {
+    display: none;
+  }
+  .brand {
+    padding: 0 4px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   MapLibre controls, restyled to match.
+------------------------------------------------------------------- */
+.maplibregl-ctrl-top-right {
+  top: 4px;
+  right: 4px;
+}
+
+.maplibregl-ctrl-group:not(:empty) {
+  background: var(--surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-group button {
+  width: 32px;
+  height: 32px;
+  transition: background 0.15s var(--ease);
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--border);
+}
+
+.maplibregl-ctrl-group button:not(:disabled):hover {
+  background: var(--surface-hover);
+}
+
+[data-theme='dark'] .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+
+.maplibregl-ctrl-scale {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  background: var(--surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1.5px solid var(--fg);
+  border-top: none;
+  padding: 1px 5px 0;
+  line-height: 1.5;
+}
+
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+  margin: 0 6px 6px 0;
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  font-size: 10.5px;
+  color: var(--fg-2);
+  background: var(--surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+
+.maplibregl-ctrl-attrib a:hover {
+  color: var(--fg);
+}
+
+.maplibregl-ctrl-bottom-left .maplibregl-ctrl {
+  margin: 0 0 8px 8px;
+}
+
+@media (max-width: 767px) {
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+    font-size: 9.5px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Focus + motion
+------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+@keyframes dock-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.96);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

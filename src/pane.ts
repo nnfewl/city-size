@@ -1,3 +1,4 @@
+import { Plate } from './ui/plate';
 import { AttributionControl, Map as MlMap, NavigationControl, ScaleControl, type StyleSpecification } from 'maplibre-gl';
 
 export const MIN_ZOOM = 2;
@@ -9,6 +10,7 @@ export type Pane = {
   /** Overlay slot for per-pane UI (search, labels, notes). */
   overlay: HTMLElement;
   map: MlMap;
+  plate: Plate;
 };
 
 type PaneOptions = {
@@ -56,5 +58,8 @@ export function createPane({ index, parent, center, zoom, style }: PaneOptions):
   map.addControl(new ScaleControl({ unit: 'metric', maxWidth: 120 }), 'bottom-left');
   map.addControl(new AttributionControl({ compact: false }), 'bottom-right');
 
-  return { index, root, overlay, map };
+  const plate = new Plate(String.fromCharCode(65 + index), map);
+  overlay.append(plate.el);
+
+  return { index, root, overlay, map, plate };
 }
