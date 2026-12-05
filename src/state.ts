@@ -22,6 +22,8 @@ export type ViewState = {
   linked: boolean;
   /** Shared base map style. */
   styleId: StyleId;
+  /** Distance rings around each pane centre. */
+  rings: boolean;
   /** length 2 in v0.1 */
   panes: PaneState[];
 };
@@ -53,7 +55,7 @@ export class Store {
 
 /* ------------------------------------------------------------------
    URL hash state (spec §11)
-   #v=1&s=streets&mpp=126.934&a=-33.86880,151.20930&b=49.28270,-123.12070&l=1
+   #v=1&s=streets&mpp=126.934&a=-33.86880,151.20930&b=49.28270,-123.12070&l=1&r=1
    Optional extension: an / bn = "Name|Detail|lat,lng" for the pane cards (detail and anchor optional).
 ------------------------------------------------------------------- */
 
@@ -88,11 +90,13 @@ export function parseHash(hash: string, defaults: ViewState, isStyle: (v: unknow
   const mpp = Number(q.get('mpp'));
   const style = q.get('s');
   const l = q.get('l');
+  const r = q.get('r');
 
   return {
     metersPerPixel: Number.isFinite(mpp) && mpp >= MPP_MIN && mpp <= MPP_MAX ? mpp : defaults.metersPerPixel,
     styleId: isStyle(style) ? style : defaults.styleId,
     linked: l === '1' ? true : l === '0' ? false : defaults.linked,
+    rings: r === '1' ? true : r === '0' ? false : defaults.rings,
     panes: defaults.panes.map((d, i) => {
       const key = PANE_KEYS[i];
       const center = parseLatLng(q.get(key));
@@ -111,6 +115,7 @@ export function formatHash(s: ViewState): string {
     `mpp=${Number(s.metersPerPixel.toPrecision(6))}`,
     ...s.panes.map((p, i) => `${PANE_KEYS[i]}=${fmt(p.center)}`),
     `l=${s.linked ? 1 : 0}`,
+    `r=${s.rings ? 1 : 0}`,
   ];
   s.panes.forEach((p, i) => {
     if (p.label) {

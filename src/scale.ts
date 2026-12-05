@@ -76,8 +76,7 @@ export function roundDistance(n: number): number {
 /** A ruler that fits in `maxPx`: a round ground distance and its pixel length. */
 export function rulerFor(mpp: number, maxPx: number): { meters: number; px: number; label: string } {
   const meters = roundDistance(mpp * maxPx);
-  const label = meters >= 1000 ? `${meters / 1000} km` : `${meters} m`;
-  return { meters, px: meters / mpp, label };
+  return { meters, px: meters / mpp, label: formatKm(meters) };
 }
 
 /** Great-circle distance in metres between two [lng, lat] points (haversine, spherical). */
@@ -86,4 +85,21 @@ export function distanceMeters(a: [number, number], b: [number, number]): number
   const dLng = toRad(normaliseDeltaLng(b[0] - a[0]));
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[1])) * Math.cos(toRad(b[1])) * Math.sin(dLng / 2) ** 2;
   return 2 * EARTH_RADIUS * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/**
+ * Three ring distances (metres) from the 1-2-5 sequence: the outer is the largest that fits
+ * within `maxPx` at this scale. At metro scale (~127 m/px, ~200 px) this gives 5/10/20 km.
+ */
+export function ringSteps(mpp: number, maxPx: number): number[] {
+  const maxMeters = mpp * maxPx;
+  const seq: number[] = [];
+  for (let p = 10; p <= 1e7; p *= 10) seq.push(p, 2 * p, 5 * p);
+  let i = seq.findLastIndex((m) => m <= maxMeters);
+  if (i < 2) i = 2;
+  return seq.slice(i - 2, i + 1);
+}
+
+export function formatKm(m: number): string {
+  return m >= 1000 ? `${m / 1000} km` : `${m} m`;
 }

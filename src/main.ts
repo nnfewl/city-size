@@ -10,6 +10,8 @@ import { DEFAULT_STYLE, isStyleId, resolveStyle, STYLES, styleMeta, type StyleId
 import { NominatimClient } from './search';
 import { fitScale, Sync } from './sync';
 import { Dock } from './ui/dock';
+import { h, svg } from './ui/dom';
+import { icons } from './ui/icons';
 import { Hinge } from './ui/hinge';
 import { LowResNote } from './ui/lowres-note';
 import { SearchBox } from './ui/search-box';
@@ -20,6 +22,7 @@ const DEFAULT_STATE: ViewState = {
   metersPerPixel: metersPerPixel(9, -33.8688), // Sydney at zoom 9 (~127 m/px)
   linked: true,
   styleId: DEFAULT_STYLE,
+  rings: true,
   panes: [
     { center: [151.2093, -33.8688], label: { name: 'Sydney', detail: 'New South Wales, Australia', anchor: [151.2093, -33.8688] } },
     { center: [-123.1207, 49.2827], label: { name: 'Vancouver', detail: 'British Columbia, Canada', anchor: [-123.1207, 49.2827] } },
@@ -121,6 +124,20 @@ async function pickStyle(id: StyleId) {
 const dock = new Dock();
 const switcher = new StyleSwitcher(store, pickStyle);
 dock.styleSlot.append(switcher.el);
+
+// Distance rings toggle.
+const ringsBtn = h('button.dock-btn', { type: 'button', 'data-tip': 'Distance rings  R', 'data-tip-pos': 'top' }, svg(icons.rings));
+const renderRings = () => {
+  const on = store.state.rings;
+  ringsBtn.setAttribute('aria-pressed', String(on));
+  ringsBtn.setAttribute('aria-label', on ? 'Hide distance rings' : 'Show distance rings');
+  panes.forEach((p) => p.rings.setVisible(on));
+};
+const toggleRings = () => store.update((s) => ({ rings: !s.rings }));
+ringsBtn.addEventListener('click', toggleRings);
+store.subscribe((s, prev) => s.rings !== prev.rings && renderRings());
+renderRings();
+dock.toggleSlot.append(ringsBtn);
 dock.setScale(store.state.metersPerPixel);
 store.subscribe((s) => dock.setScale(s.metersPerPixel));
 
@@ -150,6 +167,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === '/' || e.key === '?') searches[e.shiftKey || e.key === '?' ? 1 : 0].focus();
   else if (e.key === 'l' || e.key === 'L') actions.toggleLink();
   else if (e.key === 'x' || e.key === 'X') actions.swap();
+  else if (e.key === 'r' || e.key === 'R') toggleRings();
   else if (n >= 1 && n <= STYLES.length) void pickStyle(STYLES[n - 1].id);
   else return;
   e.preventDefault();

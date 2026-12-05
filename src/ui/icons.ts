@@ -15,6 +15,7 @@ export const icons = {
   satellite: icon('<circle cx="8" cy="8" r="5.75"/><path d="M2.25 8h11.5M8 2.25c1.6 1.6 2.4 3.5 2.4 5.75S9.6 12.15 8 13.75M8 2.25C6.4 3.85 5.6 5.75 5.6 8s.8 4.15 2.4 5.75"/>'),
   terrain: icon('<path d="M1.5 13l4.25-7 2.75 4.5 1.75-2.75L14.5 13z"/>'),
   recentre: icon('<circle cx="8" cy="8" r="4.5"/><circle cx="8" cy="8" r="1" fill="currentColor"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/>'),
+  rings: icon('<circle cx="8" cy="8" r="1.25" fill="currentColor"/><circle cx="8" cy="8" r="3.75"/><circle cx="8" cy="8" r="6.25" stroke-dasharray="2 2"/>'),
   close: icon('<path d="M4 4l8 8M12 4l-8 8"/>'),
   info: icon('<circle cx="8" cy="8" r="5.75"/><path d="M8 7.25v3.5M8 5.25v.01"/>'),
 } as const;

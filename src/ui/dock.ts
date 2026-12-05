@@ -7,17 +7,21 @@ export class Dock {
   readonly el: HTMLElement;
   /** Slot for the style switcher. */
   readonly styleSlot: HTMLElement;
+  /** Slot for overlay toggles (rings, …). */
+  readonly toggleSlot: HTMLElement;
   private scaleEl: HTMLElement;
 
   constructor() {
     this.scaleEl = h('span.mono');
     this.styleSlot = h('div.dock-slot');
+    this.toggleSlot = h('div.dock-slot.dock-toggles');
     this.el = h(
       'div.dock.glass',
       { role: 'toolbar', 'aria-label': 'Map controls' },
       h('div.brand', { title: 'City Size: compare places at the same true scale' }, svg(icons.logo), h('span.brand-name', {}, 'City Size')),
       h('span.sep', { 'aria-hidden': 'true' }),
       this.styleSlot,
+      this.toggleSlot,
       h('span.sep', { 'aria-hidden': 'true' }),
       h(
         'div.scale-readout',

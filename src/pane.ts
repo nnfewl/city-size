@@ -1,5 +1,6 @@
 import { Plate } from './ui/plate';
 import { Map as MlMap, NavigationControl, type StyleSpecification } from 'maplibre-gl';
+import { Rings } from './ui/rings';
 import { Ruler } from './ui/ruler';
 
 export const MIN_ZOOM = 2;
@@ -12,6 +13,7 @@ export type Pane = {
   overlay: HTMLElement;
   map: MlMap;
   plate: Plate;
+  rings: Rings;
 };
 
 type PaneOptions = {
@@ -63,6 +65,9 @@ export function createPane({ index, parent, center, zoom, style }: PaneOptions):
   const plate = new Plate(String.fromCharCode(65 + index), map);
   overlay.append(plate.el);
   root.append(new Ruler(map).el);
+  const rings = new Rings(map, root);
+  // Rings sit above the map canvas but below the card, ruler and controls.
+  root.insertBefore(rings.el, overlay);
 
-  return { index, root, overlay, map, plate };
+  return { index, root, overlay, map, plate, rings };
 }

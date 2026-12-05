@@ -5,6 +5,7 @@ import {
   metersPerPixel,
   normaliseDeltaLng,
   offsetByMeters,
+  ringSteps,
   rulerFor,
   zoomFor,
   zoomOffset,
@@ -117,5 +118,23 @@ describe('distanceMeters', () => {
 
   it('takes the short way across the antimeridian', () => {
     expect(distanceMeters([179.9, 0], [-179.9, 0])).toBeLessThan(25000);
+  });
+});
+
+describe('ringSteps', () => {
+  it('gives 5/10/20 km at the default metro scale', () => {
+    expect(ringSteps(126.934, 200)).toEqual([5000, 10000, 20000]);
+  });
+
+  it('adapts to street and country scales', () => {
+    expect(ringSteps(1, 300)).toEqual([50, 100, 200]);
+    expect(ringSteps(2000, 300)).toEqual([100000, 200000, 500000]);
+  });
+
+  it('keeps every ring inside the limit', () => {
+    for (const mpp of [0.5, 3, 40, 127, 900]) {
+      const outer = ringSteps(mpp, 250)[2];
+      expect(outer / mpp).toBeLessThanOrEqual(250);
+    }
   });
 });

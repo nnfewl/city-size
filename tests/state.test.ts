@@ -6,6 +6,7 @@ const DEFAULTS: ViewState = {
   metersPerPixel: 126.934,
   linked: true,
   styleId: 'streets',
+  rings: true,
   panes: [
     { center: [151.2093, -33.8688], label: { name: 'Sydney', detail: 'New South Wales, Australia' } },
     { center: [-123.1207, 49.2827], label: { name: 'Vancouver' } },
@@ -29,6 +30,7 @@ describe('URL hash', () => {
       ...DEFAULTS,
       metersPerPixel: 0.2345678,
       linked: false,
+      rings: false,
       panes: [
         { center: [10.75222, 59.91387], label: { name: 'Oslo & Co', detail: 'Norway', anchor: [10.7522, 59.9139] } },
         { center: [-78.46784, -0.18065] },
@@ -37,6 +39,7 @@ describe('URL hash', () => {
     const back = parse(formatHash(state));
     expect(back.metersPerPixel).toBeCloseTo(0.234568, 6);
     expect(back.linked).toBe(false);
+    expect(back.rings).toBe(false);
     expect(back.panes[0].center).toEqual([10.75222, 59.91387]);
     expect(back.panes[0].label).toEqual({ name: 'Oslo & Co', detail: 'Norway', anchor: [10.7522, 59.9139] });
     expect(back.panes[1].label).toBeUndefined();

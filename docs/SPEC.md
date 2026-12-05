@@ -162,8 +162,10 @@ OpenFreeMap is a free, as-is service and may change, so keep its URLs in this co
 Hash format, written with `history.replaceState` (debounced 300 ms):
 
 ```
-#v=1&s=streets&mpp=126.93&a=-33.86880,151.20930&b=49.28270,-123.12070&l=1
+#v=1&s=streets&mpp=126.93&a=-33.86880,151.20930&b=49.28270,-123.12070&l=1&r=1
 ```
+
+- `r` (added in v0.3 work): distance rings on/off.
 
 - `a` and `b` are lat,lng with 5 decimals.
 - Invalid or missing values fall back to the defaults.
@@ -199,6 +201,6 @@ tests/
 ## 14. Roadmap (not in v0.1)
 
 - **v0.2: Overlays.** City/metro boundaries (with a note that official boundaries can mislead), transit lines, parks, building footprints. Per-pane style override.
-- **v0.3: Personal anchors.** Home pins that centre each pane on "my place", distance rings (5/10/20 km), and a ghost outline of one city laid over another.
+- **v0.3: Personal anchors.** Home pins that centre each pane on "my place", distance rings (done: an adaptive 1-2-5 km set, giving 5/10/20 km at metro scale, toggled with R), and a ghost outline of one city laid over another.
 - **v0.4: More cities.** More than two panes and a "my cities" tray to drag cities onto panes.
 - **Later:** life layer (draw a commute or run in one city and replay it in another), guess game, "where would it land?", postcard export, live local time with day/night shading and weather, live transit.
