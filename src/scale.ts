@@ -50,14 +50,17 @@ export function displacementMeters(
   };
 }
 
-/** Move a [lng, lat] point by (dx, dy) metres, using its own latitude for the east-west conversion. */
+/**
+ * Move a [lng, lat] point by (dx, dy) metres. The east-west conversion uses the point's own
+ * (starting) latitude, the inverse of displacementMeters.
+ */
 export function offsetByMeters(
   point: [number, number],
   dx: number,
   dy: number,
 ): [number, number] {
-  const lat = clampLat(point[1] + toDeg(dy / EARTH_RADIUS));
-  const cos = Math.cos(toRad(lat));
+  const cos = Math.cos(toRad(point[1]));
   const lng = wrapLng(point[0] + toDeg(dx / (EARTH_RADIUS * cos)));
+  const lat = clampLat(point[1] + toDeg(dy / EARTH_RADIUS));
   return [lng, lat];
 }

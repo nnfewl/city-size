@@ -1,11 +1,14 @@
+type TagOf<S extends string> = S extends `${infer T}.${string}` ? T : S;
+type ElementOf<S extends string> = TagOf<S> extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[TagOf<S>] : HTMLElement;
+
 /** Tiny DOM helper: h('div.cls.other', { attr: 'x' }, ...children). */
-export function h<K extends keyof HTMLElementTagNameMap>(
-  tagAndClasses: `${K}${string}`,
+export function h<S extends string>(
+  tagAndClasses: S,
   attrs: Record<string, string | boolean | undefined> = {},
   ...children: (Node | string | null | undefined)[]
-): HTMLElementTagNameMap[K] {
+): ElementOf<S> {
   const [tag, ...classes] = tagAndClasses.split('.');
-  const el = document.createElement(tag as K);
+  const el = document.createElement(tag) as ElementOf<S>;
   if (classes.length) el.className = classes.join(' ');
   for (const [k, v] of Object.entries(attrs)) {
     if (v === undefined || v === false) continue;

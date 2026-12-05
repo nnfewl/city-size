@@ -1,8 +1,7 @@
 import type { Map as MlMap } from 'maplibre-gl';
+import type { PlaceLabel } from '../state';
 import { formatLatLng } from './format';
 import { h } from './dom';
-
-export type PlaceLabel = { name: string; detail?: string };
 
 /** Floating card in the top-left of a pane: badge, place name, coordinates and zoom. */
 export class Plate {

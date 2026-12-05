@@ -455,3 +455,161 @@ input {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Hinge: sits on the divider midpoint.
+------------------------------------------------------------------- */
+.hinge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  animation: hinge-in 0.6s var(--spring) 0.25s both;
+}
+
+@media (min-width: 768px) {
+  .hinge {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 767px) {
+  .hinge .hinge-btn:last-child .icon {
+    transform: rotate(90deg);
+  }
+}
+
+.hinge-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-2);
+  cursor: pointer;
+  transition:
+    background 0.15s var(--ease),
+    color 0.15s var(--ease),
+    transform 0.2s var(--spring);
+}
+
+.hinge-btn:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+.hinge-btn:active {
+  transform: scale(0.92);
+}
+
+.hinge-btn[aria-pressed='true'] {
+  background: var(--accent);
+  color: #160a00;
+}
+
+.hinge-btn[aria-pressed='true']:hover {
+  background: color-mix(in oklab, var(--accent) 88%, white);
+}
+
+/* Tooltips with a keyboard hint (Linear-style). */
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translate(-4px, -50%);
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  white-space: pre;
+  color: #ededed;
+  background: #111;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 6px 16px -4px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s var(--ease),
+    transform 0.15s var(--ease);
+}
+
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+  transition-delay: 0.35s;
+}
+
+@media (max-width: 767px), (hover: none) {
+  [data-tip]::after {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Toast
+------------------------------------------------------------------- */
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  z-index: 10;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--fg);
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 767px) {
+  .toast {
+    top: auto;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes hinge-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+}
+
+/* Phones: keep the hinge clear of pane A's bottom controls and pane B's card. */
+@media (max-width: 767px) {
+  .pane[data-pane='0'] .maplibregl-ctrl-bottom-left,
+  .pane[data-pane='0'] .maplibregl-ctrl-bottom-right {
+    bottom: 22px;
+  }
+  .pane[data-pane='1'] .pane-overlay {
+    top: 28px;
+  }
+  .pane[data-pane='1'] .maplibregl-ctrl-top-right {
+    top: 20px;
+  }
+  .plate {
+    padding: 10px;
+    gap: 8px;
+  }
+  .plate-meta {
+    padding-top: 8px;
+  }
+}
