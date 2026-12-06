@@ -13,6 +13,7 @@ import { DEFAULT_STYLE, isStyleId, resolveStyle, STYLES, styleMeta, type StyleId
 import { assignHomes, HomeStore } from './homes';
 import { SceneClient } from './scene';
 import { NominatimClient, type Boundary, type SearchResult } from './search';
+import { CITY_NAMES } from './ui/city-marker';
 import { PlaceSearch } from './photon';
 import { loadPlaceIndex } from './place-index';
 import { fitScale, Sync } from './sync';
@@ -101,7 +102,7 @@ const pickPlace = (i: number, r: SearchResult) => {
 };
 const searches = panes.map((p, i) => {
   const box = new SearchBox({
-    paneLetter: String.fromCharCode(65 + i),
+    cityName: CITY_NAMES[i],
     shortcut: SEARCH_SHORTCUTS[i],
     search: placeSearch,
     index: loadPlaceIndex,
@@ -305,7 +306,7 @@ appEl.append(hinge.el, result.el, dock.el);
 const landingSearches = panes.map(
   (_, i) =>
     new SearchBox({
-      paneLetter: String.fromCharCode(65 + i),
+      cityName: CITY_NAMES[i],
       shortcut: SEARCH_SHORTCUTS[i],
       search: placeSearch,
       index: loadPlaceIndex,

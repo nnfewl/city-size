@@ -31,6 +31,8 @@ const icon = (node: IconNode, extra = '') =>
 
 export const icons = {
   logo: `<svg class="logo" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="1.5" y="3.5" width="10" height="13" rx="2.5" fill="currentColor" opacity=".35"/><rect x="8.5" y="3.5" width="10" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 10h3" stroke="currentColor" stroke-width="1.5"/></svg>`,
+  /** Marks each place on the cards and the landing form. */
+  city: icon(MapPin),
   link: icon(Link),
   unlink: icon(Unlink),
   swap: icon(ArrowLeftRight),

@@ -6,7 +6,8 @@ import { h, svg } from './dom';
 import { icons } from './icons';
 
 type Options = {
-  paneLetter: string;
+  /** Which city this box sets, for screen readers: "first city". */
+  cityName: string;
   shortcut: string;
   /** Type-ahead geocoder (Photon, with Nominatim behind it on Enter). */
   search: PlaceSearch;
@@ -134,7 +135,7 @@ export class SearchBox {
     this.input = h('input.search-input', {
       type: 'search',
       placeholder: opts.placeholder ?? 'Search a city or address',
-      'aria-label': `Search place for map ${opts.paneLetter}`,
+      'aria-label': `Search the ${opts.cityName}`,
       role: 'combobox',
       'aria-expanded': 'false',
       'aria-controls': `${this.id}-list`,

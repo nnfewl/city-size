@@ -1,6 +1,7 @@
 import type { StyleSpecification } from 'maplibre-gl';
 import { samplePairs, type Pair } from '../pairs';
 import { h, svg } from './dom';
+import { cityMarker } from './city-marker';
 import { icons } from './icons';
 import type { SearchBox } from './search-box';
 import { TrueScaleDemo } from './true-scale-demo';
@@ -61,15 +62,8 @@ export class Landing {
         h(
           'div.landing-compare',
           {},
-          // Markers drawn like the map draws them: your place solid orange, the other dashed.
-          h('div.landing-field', {}, h('span.landing-marker.is-own', { 'aria-hidden': 'true' }), a.el),
-          h(
-            'div.landing-field',
-            {},
-            // An SVG ring: a CSS dashed border on a 12 px circle only fits three dashes.
-            svg('<svg class="landing-marker is-other" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-dasharray="2.6 1.33"/></svg>'),
-            b.el,
-          ),
+          h('div.landing-field', {}, cityMarker(0), a.el),
+          h('div.landing-field', {}, cityMarker(1), b.el),
         ),
         h('div.landing-actions', {}, go, h('span.landing-hint', {}, 'Start typing: cities appear as you type')),
       ),

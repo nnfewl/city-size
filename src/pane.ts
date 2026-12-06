@@ -1,4 +1,5 @@
 import { Plate } from './ui/plate';
+import { CITY_NAMES } from './ui/city-marker';
 import { Map as MlMap, NavigationControl, type StyleSpecification } from 'maplibre-gl';
 import { Rings } from './ui/rings';
 import { Ruler } from './ui/ruler';
@@ -30,7 +31,7 @@ export function createPane({ index, parent, center, zoom, style, maxZoom = MAX_Z
   const root = document.createElement('section');
   root.className = 'pane';
   root.dataset.pane = String(index);
-  root.setAttribute('aria-label', `Map ${String.fromCharCode(65 + index)}`);
+  root.setAttribute('aria-label', `Map of the ${CITY_NAMES[index]}`);
 
   const mapEl = document.createElement('div');
   mapEl.className = 'pane-map';
@@ -63,7 +64,7 @@ export function createPane({ index, parent, center, zoom, style, maxZoom = MAX_Z
 
   map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
 
-  const plate = new Plate(String.fromCharCode(65 + index), map);
+  const plate = new Plate(index, map);
   overlay.append(plate.el);
   root.append(new Ruler(map).el);
   const rings = new Rings(map, root);

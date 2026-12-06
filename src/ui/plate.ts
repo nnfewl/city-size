@@ -3,6 +3,7 @@ import { distanceMeters, metersPerPixel } from '../scale';
 import type { LngLat, PlaceLabel } from '../state';
 import { formatLatLng } from './format';
 import { h, svg } from './dom';
+import { cityMarker } from './city-marker';
 import { icons } from './icons';
 
 /** Beyond this distance from where a name was searched, the name no longer describes the view. */
@@ -35,7 +36,7 @@ export class Plate {
   private frame = 0;
 
   constructor(
-    letter: string,
+    index: number,
     private map: MlMap,
   ) {
     this.nameEl = h('div.plate-name');
@@ -52,7 +53,7 @@ export class Plate {
     this.el = h(
       'div.plate.glass',
       {},
-      h('div.plate-head', {}, h('span.plate-badge', { 'aria-hidden': 'true' }, letter), this.titleEl, h('div.plate-actions', {}, this.recentreBtn), this.actionsSlot),
+      h('div.plate-head', {}, cityMarker(index), this.titleEl, h('div.plate-actions', {}, this.recentreBtn), this.actionsSlot),
       this.searchSlot,
       h('div.plate-meta', {}, this.coordsEl, this.zoomEl),
     );

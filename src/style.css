@@ -179,24 +179,30 @@ input {
   min-width: 0;
 }
 
-.plate-badge {
+.city-marker {
   flex: none;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--surface-solid);
-  background: var(--fg);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
 }
 
-.pane[data-pane='0'] .plate-badge,
-.plate-badge.is-a {
-  background: var(--accent);
-  color: #160a00;
+.city-marker .icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* First city in the accent (its outline on the map is orange), the second in neutral grey. */
+.city-marker.is-own {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.city-marker.is-other {
+  background: var(--surface-2);
+  color: var(--fg-2);
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
 .plate-title {
@@ -1653,35 +1659,18 @@ input {
   content: '';
   position: absolute;
   top: 0;
-  left: 38px;
+  left: 52px;
   right: 0;
   border-top: 1px solid var(--border);
-}
-
-.landing-marker {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-}
-
-.landing-marker.is-own {
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-
-.landing-marker.is-other {
-  color: var(--fg-2);
-  border-radius: 0;
 }
 
 /* The dotted line joining the two markers. */
 .landing-compare::before {
   content: '';
   position: absolute;
-  left: 19.5px;
-  top: 36px;
-  bottom: 36px;
+  left: 27px;
+  top: 46px;
+  bottom: 46px;
   border-left: 2px dotted var(--border-strong);
 }
 
