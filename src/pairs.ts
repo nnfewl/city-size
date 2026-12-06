@@ -9,50 +9,56 @@ export type Pair = { id: string; title: string; a: PairPlace; b: PairPlace };
 
 const p = (name: string, osm: string, center: LngLat, detail?: string): PairPlace => ({ name, osm, center, detail });
 
+// Whole cities only: the city people mean (Greater Paris, the Los Angeles metro area, all five
+// boroughs of New York), never a district or the city proper inside it. The same places search
+// gives first for the city's name; "U…" ids are GHSL metro areas (src/urban.ts).
 const LONDON = p('Greater London', 'R175342', [-0.1278, 51.5074], 'England, United Kingdom');
 const NYC = p('New York City', 'R175905', [-74.006, 40.7128], 'New York, United States');
-const MEXICO_CITY = p('Mexico City', 'R1376330', [-99.1332, 19.4326], 'Mexico');
-const BANGKOK = p('Bangkok', 'R92277', [100.5018, 13.7563], 'Thailand');
-const KUALA_LUMPUR = p('Kuala Lumpur', 'R2939672', [101.6869, 3.139], 'Malaysia');
+const PARIS = p('Greater Paris', 'R5814660', [2.35, 48.86], 'France');
+const SYDNEY = p('Greater Sydney', 'R5750005', [151.2093, -33.8688], 'New South Wales, Australia');
+const MELBOURNE = p('Greater Melbourne', 'R4246124', [144.9631, -37.8136], 'Victoria, Australia');
+const MEXICO_CITY = p('Greater Mexico City', 'R16948653', [-99.1332, 19.4326], 'Mexico');
+const BANGKOK = p('Bangkok metro area', 'U8088', [100.52, 13.75], 'Thailand');
+const MUMBAI = p('Mumbai Metropolitan Region', 'R13312356', [72.8777, 19.076], 'India');
 
 /** Every ready-made comparison. The landing shows a random handful; "Surprise me" draws from all. */
 export const PAIRS: readonly Pair[] = [
   { id: 'london-nyc', title: 'London vs New York', a: LONDON, b: NYC },
-  {
-    id: 'paris-manhattan',
-    title: 'Paris vs Manhattan',
-    a: p('Paris', 'R71525', [2.3484, 48.8535], 'Île-de-France, France'),
-    b: p('Manhattan', 'R8398124', [-73.9712, 40.7831], 'New York City, United States'),
-  },
-  {
-    id: 'singapore-la',
-    title: 'Singapore vs Los Angeles',
-    a: p('Singapore', 'R536780', [103.82, 1.357], 'Southeast Asia'),
-    b: p('Los Angeles', 'R207359', [-118.2426, 34.0537], 'California, United States'),
-  },
+  { id: 'paris-london', title: 'Paris vs London', a: PARIS, b: LONDON },
+  { id: 'sydney-melbourne', title: 'Sydney vs Melbourne', a: SYDNEY, b: MELBOURNE },
   { id: 'moscow-mexico', title: 'Moscow vs Mexico City', a: p('Moscow', 'R102269', [37.6173, 55.7558], 'Russia'), b: MEXICO_CITY },
   {
     id: 'berlin-rome',
     title: 'Berlin vs Rome',
     a: p('Berlin', 'R62422', [13.405, 52.52], 'Germany'),
-    b: p('Rome', 'R41485', [12.4964, 41.9028], 'Lazio, Italy'),
+    b: p('Metropolitan City of Rome', 'R41313', [12.4964, 41.9028], 'Italy'),
   },
+  { id: 'mumbai-london', title: 'Mumbai vs London', a: MUMBAI, b: LONDON },
   {
-    id: 'tokyo-london',
-    title: "Tokyo's 23 wards vs London",
-    a: p("Tokyo's 23 wards", 'R19631009', [139.7392, 35.6812], 'Tokyo, Japan'),
-    b: LONDON,
+    id: 'singapore-la',
+    title: 'Singapore vs Los Angeles',
+    a: p('Singapore', 'R536780', [103.82, 1.357], 'Southeast Asia'),
+    b: p('Los Angeles metro area', 'U8487', [-118.24, 34.05], 'United States'),
   },
-  { id: 'stockholm-kl', title: 'Stockholm vs Kuala Lumpur', a: p('Stockholm', 'R398021', [18.0686, 59.3293], 'Sweden'), b: KUALA_LUMPUR },
   {
     id: 'edmonton-sao-paulo',
     title: 'Edmonton vs São Paulo',
     a: p('Edmonton', 'R2564500', [-113.4909, 53.5461], 'Alberta, Canada'),
-    b: p('São Paulo', 'R298285', [-46.6333, -23.5505], 'Brazil'),
+    b: p('Greater São Paulo', 'R2661855', [-46.6333, -23.5505], 'Brazil'),
   },
   { id: 'kyiv-bangkok', title: 'Kyiv vs Bangkok', a: p('Kyiv', 'R421866', [30.5234, 50.4501], 'Ukraine'), b: BANGKOK },
-  { id: 'calgary-mexico', title: 'Calgary vs Mexico City', a: p('Calgary', 'R3227127', [-114.0719, 51.0447], 'Alberta, Canada'), b: MEXICO_CITY },
-  { id: 'oslo-kl', title: 'Oslo vs Kuala Lumpur', a: p('Oslo', 'R406091', [10.7522, 59.9139], 'Norway'), b: KUALA_LUMPUR },
+  {
+    id: 'manchester-lima',
+    title: 'Manchester vs Lima',
+    a: p('Greater Manchester', 'R88084', [-2.2426, 53.4808], 'England, United Kingdom'),
+    b: p('Lima Metropolitan Area', 'R12933390', [-77.0428, -12.0464], 'Peru'),
+  },
+  {
+    id: 'toronto-paris',
+    title: 'Toronto vs Paris',
+    a: p('Toronto metro area', 'U840', [-79.39, 43.67], 'Canada'),
+    b: PARIS,
+  },
 ];
 
 /** "R175342+R175905": identifies the places on screen, whichever way they arrived. */
