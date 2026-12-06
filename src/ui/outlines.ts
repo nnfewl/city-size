@@ -1,10 +1,15 @@
 import type { GeoJSONSource, GeoJSONSourceSpecification, Map as MlMap } from 'maplibre-gl';
-import type { Outline } from '../boundary';
+import { groundSize, type Outline } from '../boundary';
+import { metersPerPixel } from '../scale';
 
 const OWN = 'place-own';
 const GHOST = 'place-ghost';
 /** Layer ids, bottom to top. Other overlays (the satellite scene) go below the first. */
-export const OUTLINE_LAYERS = [`${OWN}-fill`, `${GHOST}-fill`, `${OWN}-line`, `${GHOST}-line`] as const;
+export const OUTLINE_LAYERS = [`${OWN}-fill`, `${OWN}-line`, `${GHOST}-line`] as const;
+
+const FILL_OPACITY = 0.1;
+/** The tint fades out between these place-size / view-size ratios: once you're inside a place it's just an edge. */
+const FILL_FADE = [1.5, 4] as const;
 
 type Shapes = { own: Outline | null; ghost: Outline | null };
 
@@ -23,18 +28,41 @@ const cssVar = (name: string) => getComputedStyle(document.documentElement).getP
  */
 export class OutlineLayer {
   private shapes: Shapes = { own: null, ghost: null };
+  private visible = true;
+  /** Larger side of the own place, metres (for the fill fade). */
+  private ownSize = 0;
 
   constructor(private map: MlMap) {
     // setStyle drops custom layers; re-add with the new theme's colours.
     map.on('style.load', () => this.mount());
+    map.on('zoom', () => this.updateFill());
     if (map.isStyleLoaded()) this.mount();
   }
 
   set(shapes: Shapes): void {
     this.shapes = shapes;
+    const size = shapes.own ? groundSize(shapes.own) : null;
+    this.ownSize = size ? Math.max(size.width, size.height) : 0;
     if (!this.map.getSource(OWN)) return this.mount();
     (this.map.getSource(OWN) as GeoJSONSource).setData(toFeature(shapes.own));
     (this.map.getSource(GHOST) as GeoJSONSource).setData(toFeature(shapes.ghost));
+    this.updateFill();
+  }
+
+  setVisible(visible: boolean): void {
+    this.visible = visible;
+    for (const id of OUTLINE_LAYERS)
+      if (this.map.getLayer(id)) this.map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none');
+  }
+
+  private updateFill(): void {
+    if (!this.map.getLayer(`${OWN}-fill`)) return;
+    const { clientWidth, clientHeight } = this.map.getContainer();
+    const view = Math.max(clientWidth, clientHeight) * metersPerPixel(this.map.getZoom(), this.map.getCenter().lat);
+    const ratio = this.ownSize / view;
+    const [from, to] = FILL_FADE;
+    const k = Math.min(1, Math.max(0, (to - ratio) / (to - from)));
+    this.map.setPaintProperty(`${OWN}-fill`, 'fill-opacity', FILL_OPACITY * k);
   }
 
   private mount(): void {
@@ -50,8 +78,7 @@ export class OutlineLayer {
     const accent = cssVar('--accent') || '#ff7a1a';
     const fg = cssVar('--fg') || '#0a0a0a';
     const before = map.getStyle().layers.find((l) => l.type === 'symbol')?.id;
-    map.addLayer({ id: `${OWN}-fill`, type: 'fill', source: OWN, paint: { 'fill-color': accent, 'fill-opacity': 0.1 } }, before);
-    map.addLayer({ id: `${GHOST}-fill`, type: 'fill', source: GHOST, paint: { 'fill-color': fg, 'fill-opacity': 0.06 } }, before);
+    map.addLayer({ id: `${OWN}-fill`, type: 'fill', source: OWN, paint: { 'fill-color': accent, 'fill-opacity': FILL_OPACITY } }, before);
     map.addLayer(
       {
         id: `${OWN}-line`,
@@ -72,5 +99,7 @@ export class OutlineLayer {
       },
       before,
     );
+    this.setVisible(this.visible);
+    this.updateFill();
   }
 }

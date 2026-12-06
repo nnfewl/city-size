@@ -33,6 +33,7 @@ const DEFAULT_STATE: ViewState = {
   linked: true,
   styleId: DEFAULT_STYLE,
   rings: true,
+  outlines: true,
   panes: [
     {
       center: [151.2093, -33.8688],
@@ -140,7 +141,7 @@ async function loadPlaces(): Promise<void> {
   const labels = store.state.panes.map((p) => p.label);
   const ids = labels.flatMap((l) => (l?.osm ? [l.osm] : []));
   let found = new Map<string, Boundary | null>();
-  if (ids.length === labels.length) result.loading(labels.map((l) => l!.name));
+  if (ids.length === labels.length && store.state.outlines) result.loading(labels.map((l) => l!.name));
   try {
     if (ids.length) found = await nominatim.lookup(ids);
   } catch {
@@ -171,6 +172,7 @@ function renderPlaces(): void {
   });
   const [a, b] = places.map((p, i) => p && { name: store.state.panes[i].label?.name ?? p.boundary.label.name, area: p.area, official: p.official });
   result.set(a, b);
+  result.el.classList.toggle('is-off', !store.state.outlines);
 }
 
 /** Frame both places: the scale that fits the larger, each pane centred on its own place. */
@@ -248,6 +250,21 @@ ringsBtn.addEventListener('click', toggleRings);
 store.subscribe((s, prev) => s.rings !== prev.rings && renderRings());
 renderRings();
 dock.toggleSlot.append(ringsBtn);
+
+// Outlines + size sentence toggle.
+const outlinesBtn = h('button.dock-btn', { type: 'button', 'data-tip': 'Outlines & size  O', 'data-tip-pos': 'top' }, svg(icons.outline));
+const renderOutlines = () => {
+  const on = store.state.outlines;
+  outlinesBtn.setAttribute('aria-pressed', String(on));
+  outlinesBtn.setAttribute('aria-label', on ? 'Hide outlines and size' : 'Show outlines and size');
+  outlines.forEach((o) => o.setVisible(on));
+  result.el.classList.toggle('is-off', !on);
+};
+const toggleOutlines = () => store.update((s) => ({ outlines: !s.outlines }));
+outlinesBtn.addEventListener('click', toggleOutlines);
+store.subscribe((s, prev) => s.outlines !== prev.outlines && renderOutlines());
+renderOutlines();
+dock.toggleSlot.append(outlinesBtn);
 dock.setScale(store.state.metersPerPixel);
 store.subscribe((s) => dock.setScale(s.metersPerPixel));
 
@@ -280,6 +297,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'r' || e.key === 'R') toggleRings();
   else if (e.key === 'h' || e.key === 'H') goHomeAll();
   else if (e.key === 'f' || e.key === 'F') fitBoth();
+  else if (e.key === 'o' || e.key === 'O') toggleOutlines();
   else if (n >= 1 && n <= STYLES.length) void pickStyle(STYLES[n - 1].id);
   else return;
   e.preventDefault();

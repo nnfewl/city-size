@@ -73,7 +73,7 @@ describe('style zoom limit', () => {
     const mpp = metersPerPixel(zoom, SYD[1]);
     const a = fakePane(0, SYD, zoom);
     const b = fakePane(1, VAN, zoomFor(mpp, VAN[1]));
-    const state: ViewState = { metersPerPixel: mpp, linked: true, styleId: 'satellite', rings: false, panes: [{ center: SYD }, { center: VAN }] };
+    const state: ViewState = { metersPerPixel: mpp, linked: true, styleId: 'satellite', rings: false, outlines: true, panes: [{ center: SYD }, { center: VAN }] };
     const store = new Store(state);
     return { sync: new Sync([a.pane, b.pane], store), store, a, b };
   };
