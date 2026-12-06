@@ -5,9 +5,8 @@ import { icons } from './icons';
 export type Side = {
   name: string;
   /** m² */
+  /** m², measured from the drawn outline. */
   area: number;
-  /** From Wikidata; otherwise measured from the outline. */
-  official: boolean;
 };
 
 /** Below this ratio two places read as the same size. */
@@ -62,12 +61,8 @@ export class ResultBar {
         ? [h('strong', {}, a.name), ' and ', h('em', {}, b.name), ' are about the same size']
         : [h('strong', {}, big.name), ' is ', h('strong.result-ratio', {}, formatRatio(ratio)), ' the size of ', h('em', {}, small.name)]),
     );
-    const fig = (s: Side) => `${s.official ? '' : '≈ '}${formatArea(s.area)}`;
-    this.figures.textContent = `${fig(big)}  ·  ${fig(small)}`;
-    const estimated = !big.official || !small.official;
-    this.source.dataset.tip = estimated
-      ? 'Areas from Wikidata; ≈ measured from the OpenStreetMap outline'
-      : 'Official areas from Wikidata · outlines from OpenStreetMap';
+    this.figures.textContent = `${formatArea(big.area)}  ·  ${formatArea(small.area)}`;
+    this.source.dataset.tip = 'Areas measured from the outlines drawn on the map';
     this.source.dataset.tipPos = 'top';
     this.el.hidden = false;
   }

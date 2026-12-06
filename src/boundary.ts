@@ -49,8 +49,8 @@ export function ringArea(ring: LngLat[]): number {
 const polygonArea = ([outer, ...holes]: LngLat[][]) => ringArea(outer) - holes.reduce((s, h) => s + ringArea(h), 0);
 
 /**
- * Area enclosed by the outline, m². For countries OSM includes territorial waters,
- * so prefer an official figure (Wikidata) when there is one.
+ * Area enclosed by the outline, m²: the area we print is always the area of the shape we
+ * draw, measured here (never a figure from elsewhere, which may describe another boundary).
  */
 export const outlineArea = (o: Outline): number => o.reduce((s, p) => s + polygonArea(p), 0);
 
@@ -144,62 +144,4 @@ export function formatRatio(r: number): string {
   if (r >= 10) return `${Math.round(r).toLocaleString('en-US')}×`;
   if (r >= 1.1) return `${r.toFixed(1)}×`;
   return `${r.toFixed(2)}×`;
-}
-
-/* -------- Official areas (Wikidata P2046) -------- */
-
-const AREA_UNITS: Record<string, number> = {
-  Q712226: 1e6, // square kilometre
-  Q25343: 1, // square metre
-  Q35852: 1e4, // hectare
-  Q232291: 2_589_988.110336, // square mile
-  Q81292: 4_046.8564224, // acre
-};
-
-type Claim = {
-  rank?: string;
-  mainsnak?: { datavalue?: { value?: { amount?: string; unit?: string } } };
-  qualifiers?: Record<string, unknown>;
-};
-
-/**
- * Pick an area from Wikidata P2046 claims, in m²: the preferred claim, else the first normal
- * one that isn't about only part of the place (P518 "applies to part", e.g. land or water).
- */
-export function areaFromClaims(claims: Claim[] | undefined): number | null {
-  if (!claims?.length) return null;
-  const usable = claims.filter((c) => c.rank !== 'deprecated');
-  const whole = usable.filter((c) => !c.qualifiers?.P518);
-  const pick = usable.find((c) => c.rank === 'preferred') ?? whole[0] ?? usable[0];
-  const v = pick?.mainsnak?.datavalue?.value;
-  const unit = v?.unit?.split('/').pop() ?? '';
-  const amount = Number(v?.amount);
-  if (!(unit in AREA_UNITS) || !Number.isFinite(amount) || amount <= 0) return null;
-  return amount * AREA_UNITS[unit];
-}
-
-type FetchFn = (url: string, init?: RequestInit) => Promise<Response>;
-
-/** Official areas by Wikidata id, cached. Failures resolve to null (the outline's own area is the fallback). */
-export class WikidataAreas {
-  private cache = new Map<string, Promise<number | null>>();
-
-  constructor(private fetchFn: FetchFn = (u, i) => fetch(u, i)) {}
-
-  area(qid: string): Promise<number | null> {
-    if (!/^Q\d+$/.test(qid)) return Promise.resolve(null);
-    let p = this.cache.get(qid);
-    if (!p) {
-      const url = `https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=${qid}&property=P2046&format=json&origin=*`;
-      p = this.fetchFn(url)
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-        .then((j: { claims?: { P2046?: Claim[] } }) => areaFromClaims(j.claims?.P2046))
-        .catch(() => {
-          this.cache.delete(qid);
-          return null;
-        });
-      this.cache.set(qid, p);
-    }
-    return p;
-  }
 }

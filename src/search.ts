@@ -44,8 +44,6 @@ export type Boundary = {
   center: LngLat;
   label: PlaceLabel;
   outline: Outline;
-  /** Wikidata id, for the official area. */
-  wikidata?: string;
 };
 
 export function toResult(item: NominatimItem): SearchResult {
@@ -113,7 +111,7 @@ export class NominatimClient {
     const missing = wanted.filter((id) => !this.boundaries.has(id));
     if (missing.length) {
       await this.slot(signal);
-      const url = `${LOOKUP}?osm_ids=${missing.join(',')}&format=jsonv2&addressdetails=1&extratags=1&polygon_geojson=1&polygon_threshold=${POLYGON_THRESHOLD}`;
+      const url = `${LOOKUP}?osm_ids=${missing.join(',')}&format=jsonv2&addressdetails=1&polygon_geojson=1&polygon_threshold=${POLYGON_THRESHOLD}`;
       const res = await this.fetchFn(url, { signal, headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(`Lookup failed (${res.status})`);
       const found = new Map<string, Boundary>();
@@ -122,7 +120,7 @@ export class NominatimClient {
         const outline = fromGeoJson(item.geojson);
         if (!osm || !outline) continue;
         const { center, label } = toResult(item);
-        found.set(osm, { osm, center, label, outline, wikidata: item.extratags?.wikidata });
+        found.set(osm, { osm, center, label, outline });
       }
       for (const id of missing) this.boundaries.set(id, found.get(id) ?? null);
     }

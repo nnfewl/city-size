@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import places from '../src/data/places.tsv?raw';
+import { outlineArea, type Outline } from '../src/boundary';
 import { isUrbanId, shardOf, SHARDS } from '../src/urban';
 
-type Shard = Record<string, { km2: number; outline: unknown[] }>;
+type Shard = Record<string, { outline: Outline }>;
 const shards = import.meta.glob<Shard>('../src/data/urban/*.json', { eager: true, import: 'default' });
 const shard = (path: string) => shards[`../src/${path.slice(2)}`];
 const rows = places
@@ -27,7 +28,7 @@ describe('metro-area outlines', () => {
     for (const id of ids) {
       const area = shard(shardOf(id))?.[id];
       expect(area, id).toBeDefined();
-      expect(area.km2).toBeGreaterThan(0);
+      expect(outlineArea(area.outline)).toBeGreaterThan(0);
       expect(area.outline.length).toBeGreaterThan(0);
     }
   });
@@ -36,6 +37,6 @@ describe('metro-area outlines', () => {
     const la = rows.find((f) => f[0] === 'Los Angeles metro area')!;
     expect(la[1].split(';')).toContain('Los Angeles');
     expect(la[7]).toBe('m');
-    expect(shard(shardOf(la[2]))[la[2]].km2).toBeGreaterThan(5000); // the city alone is ~1,300 km²
+    expect(outlineArea(shard(shardOf(la[2]))[la[2]].outline) / 1e6).toBeGreaterThan(5000); // the city alone is ~1,300 km²
   });
 });

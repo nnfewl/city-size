@@ -162,7 +162,11 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
   (Community of Madrid, Metropolitan City of Rome, Istanbul Province);
 - else the GHSL Functional Urban Area (the city and its commuting zone), when it holds
   25%+ more people than the city: ids "U…", outlines bundled in `src/data/urban/` (32 shards,
-  loaded on demand), areas from the dataset. Built with
+  loaded on demand).
+
+**Areas are ours**: every km² and ratio is measured from the outline drawn on the map
+(`outlineArea`, on the sphere), never an official figure from elsewhere, which can describe a
+different boundary (Wikidata's 12,145 km² Greater Sydney vs the 4,811 km² outline drawn). Built with
   `python3 scripts/build-places.py [workdir] --fua GHS_FUA_UCDB2015_GLOBE_R2019A_54009_1K_V1_0.gpkg`.
 
 Search as you type, in three layers:

@@ -4,7 +4,7 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import './maplibre-setup';
-import { extentAround, fitScale as fitToShapes, focusOf, outlineArea, translateOutline, WikidataAreas } from './boundary';
+import { extentAround, fitScale as fitToShapes, focusOf, outlineArea, translateOutline } from './boundary';
 import { pairKey, randomPair, type Pair } from './pairs';
 import { createPane, MAX_ZOOM, MIN_ZOOM } from './pane';
 import { metersPerPixel, zoomFor } from './scale';
@@ -146,9 +146,9 @@ const goHomeAll = () => {
 };
 
 // Place outlines and the size comparison. Each pane draws its own place, plus the other
-// pane's place moved onto its anchor at true ground size. Areas: Wikidata, else the outline.
-type Place = { boundary: Boundary; area: number; official: boolean; anchor: LngLat };
-const wikidata = new WikidataAreas();
+// pane's place moved onto its anchor at true ground size. Areas: measured from the outlines we draw.
+/** area: measured from the outline we draw, so the numbers always match the shapes. */
+type Place = { boundary: Boundary; area: number; anchor: LngLat };
 const outlines = panes.map((p) => new OutlineLayer(p.map));
 let places: (Place | null)[] = panes.map(() => null);
 let placeRequest = 0;
@@ -172,12 +172,11 @@ async function loadPlaces(): Promise<void> {
         const urban = await urbanArea(l.osm).catch(() => null);
         if (!urban) return null;
         const center = l.anchor ?? focusOf(urban.outline);
-        return { boundary: { osm: l.osm, center, label: l, outline: urban.outline }, area: urban.km2 * 1e6, official: true, anchor: center };
+        return { boundary: { osm: l.osm, center, label: l, outline: urban.outline }, area: outlineArea(urban.outline), anchor: center };
       }
       const boundary = l?.osm ? found.get(l.osm) : null;
       if (!l || !boundary) return null;
-      const official = boundary.wikidata ? await wikidata.area(boundary.wikidata) : null;
-      return { boundary, area: official ?? outlineArea(boundary.outline), official: official !== null, anchor: l.anchor ?? boundary.center };
+      return { boundary, area: outlineArea(boundary.outline), anchor: l.anchor ?? boundary.center };
     }),
   );
   if (req !== placeRequest) return;
@@ -195,7 +194,7 @@ function renderPlaces(): void {
       ghost: other ? translateOutline(other.boundary.outline, other.anchor, anchor) : null,
     });
   });
-  const [a, b] = places.map((p, i) => p && { name: store.state.panes[i].label?.name ?? p.boundary.label.name, area: p.area, official: p.official });
+  const [a, b] = places.map((p, i) => p && { name: store.state.panes[i].label?.name ?? p.boundary.label.name, area: p.area });
   result.set(a, b);
   result.el.classList.toggle('is-off', !store.state.outlines);
 }

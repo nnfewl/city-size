@@ -5,7 +5,7 @@
  */
 import type { Outline } from './boundary';
 
-type Shard = Record<string, { km2: number; outline: Outline }>;
+type Shard = Record<string, { outline: Outline }>;
 
 const shards = import.meta.glob<Shard>('./data/urban/*.json', { import: 'default' });
 export const SHARDS = 32;
@@ -16,8 +16,8 @@ export function shardOf(id: string): string {
   return `./data/urban/${String(Number(id.slice(1)) % SHARDS).padStart(2, '0')}.json`;
 }
 
-/** The metro area's outline and official area (km²), or null if unknown. */
-export async function urbanArea(id: string): Promise<{ km2: number; outline: Outline } | null> {
+/** The metro area's outline, or null if unknown. */
+export async function urbanArea(id: string): Promise<{ outline: Outline } | null> {
   const load = shards[shardOf(id)];
   if (!load) return null;
   return (await load())[id] ?? null;

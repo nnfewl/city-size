@@ -1,5 +1,5 @@
 import { Map as MlMap, type GeoJSONSource, type GeoJSONSourceSpecification, type StyleSpecification } from 'maplibre-gl';
-import { boundsOf, focusOf, formatArea, formatRatio, translateOutline, type Outline } from '../boundary';
+import { boundsOf, focusOf, formatArea, formatRatio, ringArea, translateOutline, type Outline } from '../boundary';
 import type { DemoCity } from '../data/demo-outlines';
 import type { LngLat } from '../state';
 import { h } from './dom';
@@ -37,6 +37,9 @@ type Scene = {
   asDrawn: Outline;
   trueSize: Outline;
   view: [LngLat, LngLat];
+  /** m², measured from the outlines drawn. */
+  northArea: number;
+  southArea: number;
   /** north / south area, as a flat map shows them and as they are. */
   flatRatio: number;
   trueRatio: number;
@@ -66,8 +69,10 @@ function sceneFor([north, south]: readonly [DemoCity, DemoCity]): Scene {
       [Math.min(a.west, fixedBox.west), Math.min(a.south, fixedBox.south)],
       [Math.max(a.east, fixedBox.east), Math.max(a.north, fixedBox.north)],
     ],
-    flatRatio: (north.area * inflation(home[1])) / (south.area * inflation(fixedFocus[1])),
-    trueRatio: north.area / south.area,
+    northArea: ringArea(north.outline),
+    southArea: ringArea(south.outline),
+    flatRatio: (ringArea(north.outline) * inflation(home[1])) / (ringArea(south.outline) * inflation(fixedFocus[1])),
+    trueRatio: ringArea(north.outline) / ringArea(south.outline),
   };
 }
 
@@ -272,7 +277,7 @@ export class TrueScaleDemo {
           ? ['True scale', `Taking out the stretch Mercator adds at ${lat}…`]
           : [
               'True size',
-              `${compare(s.north.name, s.south.name, s.trueRatio, false)} · ${formatArea(s.north.area)} vs ${formatArea(s.south.area)}`,
+              `${compare(s.north.name, s.south.name, s.trueRatio, false)} · ${formatArea(s.northArea)} vs ${formatArea(s.southArea)}`,
             ];
     this.step.textContent = step;
     this.caption.textContent = text;

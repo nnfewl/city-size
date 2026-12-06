@@ -84,7 +84,7 @@ describe('boundaries', () => {
     const square = [[[150, -34], [151, -34], [151, -33], [150, -33], [150, -34]]];
     const fetchFn = vi.fn((_url: string) =>
       okJson([
-        { ...item(1, 'Sydney'), osm_type: 'relation', osm_id: 5750005, extratags: { wikidata: 'Q3130' }, geojson: { type: 'Polygon', coordinates: square } },
+        { ...item(1, 'Sydney'), osm_type: 'relation', osm_id: 5750005, geojson: { type: 'Polygon', coordinates: square } },
         { ...item(2, 'Spot'), osm_type: 'way', osm_id: 7, geojson: { type: 'LineString', coordinates: [] } },
       ]),
     );
@@ -96,7 +96,6 @@ describe('boundaries', () => {
     expect(url.searchParams.get('osm_ids')).toBe('R5750005,W7');
     expect(url.searchParams.get('polygon_geojson')).toBe('1');
     expect([...got.keys()]).toEqual(['R5750005', 'W7']);
-    expect(got.get('R5750005')?.wikidata).toBe('Q3130');
     expect(got.get('R5750005')?.outline[0][0]).toHaveLength(5);
     expect(got.get('W7')).toBeNull();
     await client.lookup(['W7', 'R5750005']);

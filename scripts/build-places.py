@@ -262,7 +262,7 @@ def add_urban_areas(areas, seen, qid_of, metros, cores, country_index, country_n
             country = rows[biggest][5] if rows[biggest][7] != 'c' else rows[biggest][5]
         mpop = int(float(f"{F:.3g}"))
         seen[('metro', a['id'])] = (mpop, '\t'.join([f'{city} metro area', city, a['id'], lng, lat, country, str(mpop // 1000), 'm']))
-        shards[int(a['id'][1:]) % URBAN_SHARDS][a['id']] = {'km2': a['km2'], 'outline': a['outline']}
+        shards[int(a['id'][1:]) % URBAN_SHARDS][a['id']] = {'outline': a['outline']}
         added += 1
     os.makedirs(URBAN_DIR, exist_ok=True)
     for i, shard in enumerate(shards):

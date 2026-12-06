@@ -1,6 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
-  areaFromClaims,
   boundsOf,
   extentAround,
   fitScale,
@@ -13,7 +12,6 @@ import {
   outlineArea,
   ringArea,
   translateOutline,
-  WikidataAreas,
   type Outline,
 } from '../src/boundary';
 import { distanceMeters } from '../src/scale';
@@ -129,45 +127,5 @@ describe('formatting', () => {
     expect(formatRatio(105.2)).toBe('105×');
     expect(formatRatio(4.21)).toBe('4.2×');
     expect(formatRatio(1.034)).toBe('1.03×');
-  });
-});
-
-describe('areaFromClaims', () => {
-  const claim = (amount: string, unit: string, rank = 'normal', qualifiers?: Record<string, unknown>) => ({
-    rank,
-    mainsnak: { datavalue: { value: { amount, unit: `http://www.wikidata.org/entity/${unit}` } } },
-    qualifiers,
-  });
-
-  it('reads km², hectares and square miles', () => {
-    expect(areaFromClaims([claim('+2166086', 'Q712226')])).toBe(2_166_086e6);
-    expect(areaFromClaims([claim('+150', 'Q35852')])).toBe(1.5e6);
-    expect(areaFromClaims([claim('+1', 'Q232291')])).toBeCloseTo(2_589_988, 0);
-  });
-
-  it('prefers the preferred claim, then whole-place claims over part-only ones', () => {
-    expect(areaFromClaims([claim('+1', 'Q712226'), claim('+2', 'Q712226', 'preferred')])).toBe(2e6);
-    expect(areaFromClaims([claim('+5', 'Q712226', 'normal', { P518: [] }), claim('+7', 'Q712226')])).toBe(7e6);
-    expect(areaFromClaims([claim('+9', 'Q712226', 'deprecated')])).toBeNull();
-  });
-
-  it('ignores unknown units and empty claims', () => {
-    expect(areaFromClaims([claim('+3', 'Q11573')])).toBeNull();
-    expect(areaFromClaims(undefined)).toBeNull();
-  });
-});
-
-describe('WikidataAreas', () => {
-  it('fetches once per id and falls back to null on failure', async () => {
-    const fetchFn = vi
-      .fn()
-      .mockResolvedValueOnce(new Response(JSON.stringify({ claims: { P2046: [{ rank: 'normal', mainsnak: { datavalue: { value: { amount: '+115', unit: 'x/Q712226' } } } }] } })))
-      .mockResolvedValueOnce(new Response('', { status: 500 }));
-    const w = new WikidataAreas(fetchFn);
-    expect(await w.area('Q24639')).toBe(115e6);
-    expect(await w.area('Q24639')).toBe(115e6);
-    expect(await w.area('Q1')).toBeNull();
-    expect(await w.area('not-an-id')).toBeNull();
-    expect(fetchFn).toHaveBeenCalledTimes(2);
   });
 });
