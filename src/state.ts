@@ -136,12 +136,13 @@ export function formatHash(s: ViewState): string {
   return '#' + parts.join('&');
 }
 
-/** Mirror the store into the URL with history.replaceState, debounced. */
-export function bindUrl(store: Store, delay = 300): void {
+/** Mirror the store into the URL with history.replaceState, debounced, while `enabled()`. */
+export function bindUrl(store: Store, delay = 300, enabled: () => boolean = () => true): void {
   let timer = 0;
   store.subscribe(() => {
     clearTimeout(timer);
     timer = window.setTimeout(() => {
+      if (!enabled()) return;
       const next = formatHash(store.state);
       if (next !== location.hash) history.replaceState(null, '', next);
     }, delay);

@@ -11,14 +11,19 @@ export class Dock {
   readonly toggleSlot: HTMLElement;
   private scaleEl: HTMLElement;
 
-  constructor() {
+  constructor(onBrand: () => void) {
     this.scaleEl = h('span.mono');
     this.styleSlot = h('div.dock-slot');
     this.toggleSlot = h('div.dock-slot.dock-toggles');
     this.el = h(
       'div.dock.glass',
       { role: 'toolbar', 'aria-label': 'Map controls' },
-      h('div.brand', { title: 'City Size: compare places at the same true scale' }, svg(icons.logo), h('span.brand-name', {}, 'City Size')),
+      h(
+        'button.brand',
+        { type: 'button', 'aria-label': 'City Size: start a comparison', 'data-tip': 'Start a comparison', 'data-tip-pos': 'top' },
+        svg(icons.logo),
+        h('span.brand-name', {}, 'City Size'),
+      ),
       h('span.sep', { 'aria-hidden': 'true' }),
       this.styleSlot,
       this.toggleSlot,
@@ -31,6 +36,7 @@ export class Dock {
         this.scaleEl,
       ),
     );
+    this.el.querySelector('.brand')!.addEventListener('click', onBrand);
   }
 
   setScale(mpp: number): void {

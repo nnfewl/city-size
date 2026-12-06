@@ -4,19 +4,21 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import './maplibre-setup';
-import { extentAround, fitScale as fitToShapes, outlineArea, translateOutline, WikidataAreas } from './boundary';
+import { extentAround, fitScale as fitToShapes, focusOf, outlineArea, translateOutline, WikidataAreas } from './boundary';
+import { pairKey, randomPair, type Pair } from './pairs';
 import { createPane, MAX_ZOOM, MIN_ZOOM } from './pane';
 import { metersPerPixel, zoomFor } from './scale';
-import { bindUrl, parseHash, Store, type LngLat, type ViewState } from './state';
+import { bindUrl, formatHash, parseHash, Store, type LngLat, type ViewState } from './state';
 import { DEFAULT_STYLE, isStyleId, resolveStyle, STYLES, styleMeta, type StyleId } from './styles';
 import { assignHomes, HomeStore } from './homes';
 import { SceneClient } from './scene';
-import { NominatimClient, type Boundary } from './search';
+import { NominatimClient, type Boundary, type SearchResult } from './search';
 import { fitScale, Sync } from './sync';
 import { Dock } from './ui/dock';
 import { h, svg } from './ui/dom';
 import { icons } from './ui/icons';
 import { Hinge } from './ui/hinge';
+import { Landing } from './ui/landing';
 import { HomeMenu } from './ui/home-menu';
 import { bindHomeMarkers } from './ui/home-markers';
 import { OutlineLayer } from './ui/outlines';
@@ -53,7 +55,9 @@ const store = new Store({
   ...parsed,
   metersPerPixel: fitScale(parsed.metersPerPixel, parsed.panes.map((p) => p.center[1]), MIN_ZOOM, maxZoomFor(parsed.styleId)),
 });
-bindUrl(store);
+/** Bare URL: start on the landing page. The hash is only written once you're in the app. */
+let view: 'landing' | 'app' = location.hash ? 'app' : 'landing';
+bindUrl(store, 300, () => view === 'app');
 const appEl = document.getElementById('app')!;
 const panesEl = document.getElementById('panes')!;
 
@@ -87,15 +91,16 @@ renderLabels();
 // Search: moves only that pane's centre; never the scale, never the other pane.
 const nominatim = new NominatimClient();
 const SEARCH_SHORTCUTS = ['/', '⇧/'];
+const pickPlace = (i: number, r: SearchResult) => {
+  store.update((s) => ({ panes: s.panes.map((ps, j) => (j === i ? { ...ps, label: r.label } : ps)) }));
+  sync.reposition([{ index: i, center: r.center }]);
+};
 const searches = panes.map((p, i) => {
   const box = new SearchBox({
     paneLetter: String.fromCharCode(65 + i),
     shortcut: SEARCH_SHORTCUTS[i],
     client: nominatim,
-    onPick: (r) => {
-      store.update((s) => ({ panes: s.panes.map((ps, j) => (j === i ? { ...ps, label: r.label } : ps)) }));
-      sync.reposition([{ index: i, center: r.center }]);
-    },
+    onPick: (r) => pickPlace(i, r),
   });
   p.plate.searchSlot.append(box.el);
   return box;
@@ -176,19 +181,22 @@ function renderPlaces(): void {
 }
 
 /** Frame both places: the scale that fits the larger, each pane centred on its own place. */
-function fitBoth(): void {
+function fitBoth(quiet = false): void {
   const shown = places.flatMap((p, index) => (p ? [{ index, p }] : []));
-  if (!shown.length) return toast('Search for a city, region or country to see its outline', 2400);
+  if (!shown.length) return quiet ? undefined : toast('Search for a city, region or country to see its outline', 2400);
   const { clientWidth, clientHeight } = panes[0].map.getContainer();
   const sizes = shown.map(({ p }) => extentAround(p.boundary.outline, p.anchor));
   store.update({ metersPerPixel: fitToShapes(sizes, clientWidth, clientHeight) });
   sync.reposition(shown.map(({ index, p }) => ({ index, center: p.anchor })));
 }
 
-const result = new ResultBar(fitBoth);
+const result = new ResultBar(() => fitBoth());
 const placeKey = (s: ViewState) => s.panes.map((p) => `${p.label?.osm ?? ''}@${p.label?.anchor?.join(',') ?? ''}`).join('|');
-store.subscribe((s, prev) => placeKey(s) !== placeKey(prev) && void loadPlaces());
-void loadPlaces();
+/** The latest outline load; a pair waits on it before fitting. */
+let placesLoading = loadPlaces();
+store.subscribe((s, prev) => {
+  if (placeKey(s) !== placeKey(prev)) placesLoading = loadPlaces();
+});
 
 // Satellite: the newest clear Sentinel-2 scene over each pane, with its date.
 const sceneClient = new SceneClient();
@@ -233,7 +241,7 @@ async function pickStyle(id: StyleId) {
 }
 
 // Dock: style switcher + shared scale readout.
-const dock = new Dock();
+const dock = new Dock(() => showLanding());
 const switcher = new StyleSwitcher(store, pickStyle);
 dock.styleSlot.append(switcher.el);
 
@@ -286,9 +294,83 @@ const actions = {
 const hinge = new Hinge(store, actions);
 appEl.append(hinge.el, result.el, dock.el);
 
+// Landing page: the app's first state at the bare URL. A shared link (#…) opens the app directly.
+// Entering the app pushes a history entry, so Back returns here; the dock's logo does too.
+const landingSearches = panes.map(
+  (_, i) =>
+    new SearchBox({
+      paneLetter: String.fromCharCode(65 + i),
+      shortcut: SEARCH_SHORTCUTS[i],
+      client: nominatim,
+      placeholder: i === 0 ? 'Your city' : 'Any other place',
+      keepPick: true,
+      onPick: (r) => pickPlace(i, r),
+    }),
+) as [SearchBox, SearchBox];
+
+function enterApp(push = true): void {
+  if (view === 'app') return;
+  view = 'app';
+  if (push) history.pushState(null, '', formatHash(store.state));
+  landing.hide();
+  appEl.classList.add('is-entering');
+  window.setTimeout(() => appEl.classList.remove('is-entering'), 1400);
+}
+
+function showLanding(push = true): void {
+  if (view === 'landing' && landing.isOpen) return;
+  view = 'landing';
+  if (push) history.pushState(null, '', location.pathname + location.search);
+  landing.show([store.state.panes[0].label?.name, store.state.panes[1].label?.name]);
+}
+
+/** Put a ready-made pair on the panes, centred on each mainland, then frame both. */
+async function applyPair(pair: Pair): Promise<void> {
+  const sides = [pair.a, pair.b];
+  store.update((s) => ({
+    panes: s.panes.map((ps, i) => ({ ...ps, label: { name: sides[i].name, detail: sides[i].detail, anchor: sides[i].center, osm: sides[i].osm } })),
+  }));
+  sync.reposition(sides.map((side, index) => ({ index, center: side.center })));
+  enterApp();
+  await placesLoading;
+  const stillThisPair = () => store.state.panes.every((p, i) => p.label?.osm === sides[i].osm);
+  if (!stillThisPair()) return;
+  // Centre each pane on its mainland (Greenland's own point sits far up the ice sheet).
+  store.update((s) => ({
+    panes: s.panes.map((ps, i) => {
+      const outline = places[i]?.boundary.outline;
+      return outline && ps.label ? { ...ps, label: { ...ps.label, anchor: focusOf(outline) } } : ps;
+    }),
+  }));
+  await placesLoading;
+  if (stillThisPair()) fitBoth(true);
+}
+
+const landing = new Landing({
+  searches: landingSearches,
+  onPair: (pair) => void applyPair(pair),
+  onSurprise: () => void applyPair(randomPair(pairKey(store.state.panes[0].label?.osm, store.state.panes[1].label?.osm))),
+  onCompare: () => {
+    enterApp();
+    void placesLoading.then(() => fitBoth(true));
+  },
+  demoStyle: () => resolveStyle(styleMeta(store.state.styleId).theme === 'dark' ? 'dark' : 'light'),
+});
+appEl.append(landing.el);
+window.addEventListener('popstate', () => (location.hash ? enterApp(false) : showLanding(false)));
+if (view === 'landing') landing.show([store.state.panes[0].label?.name, store.state.panes[1].label?.name]);
+
 // Keyboard shortcuts (ignored while typing).
 window.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (view === 'landing') {
+    // Only "/" (jump to the first box) applies on the landing page; map shortcuts wait for the app.
+    if (e.key === '/' && !(e.target instanceof HTMLInputElement)) {
+      landing.focusSearch();
+      e.preventDefault();
+    }
+    return;
+  }
   if (e.target instanceof Element && e.target.closest('input, textarea, [contenteditable]')) return;
   const n = Number(e.key);
   if (e.key === '/' || e.key === '?') searches[e.shiftKey || e.key === '?' ? 1 : 0].focus();

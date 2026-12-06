@@ -17,6 +17,10 @@ npm run build    # static site in dist/
 
 ## Use
 
+- **Landing page** at the bare URL: pick two places, or one of the ready-made city pairs (a
+  random handful each visit; *Surprise me* draws from all). Beside it, a live demo cycles
+  through city pairs, each drawn first at the size a flat map gives it, then at its true size.
+  Shared links (`#…`) skip it; the logo in the dock and the browser's Back button return to it.
 - **Change city:** type in a pane's search box and press Enter, then pick a result.
 - **Zoom/pan** either map; the other follows at the same scale.
 - **Outlines and the answer:** cities, regions and countries show their outline, plus the other pane's outline moved over at true size (dashed). The bar above the dock says how many times bigger one is; `F` fits both, `O` (or the dock button) hides both outlines and the bar. The tint fades once you zoom inside a place.
@@ -44,6 +48,7 @@ when zoomed out, CC BY-NC-SA, non-commercial), Copernicus Sentinel-2 L2A scenes 
 Microsoft Planetary Computer (satellite from zoom 11: the newest locally clear scene,
 dated on each pane), Mapzen/AWS Terrain Tiles (hillshade), Nominatim (search and outlines), Wikidata (official
 areas: OSM country outlines include coastal waters, so their own area runs high).
+The landing demo's city outlines are bundled from OpenStreetMap in `src/data/`.
 On-map credits are turned off for personal use. Credits stay on each source in
 `src/styles.ts`; turn the attribution control back on in `src/pane.ts` before hosting
 this publicly.

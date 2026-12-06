@@ -7,6 +7,9 @@ type Options = {
   shortcut: string;
   client: NominatimClient;
   onPick: (result: SearchResult) => void;
+  placeholder?: string;
+  /** Leave the picked place's name in the box (the landing's "compare A with B"). Default: clear it. */
+  keepPick?: boolean;
 };
 
 let uid = 0;
@@ -26,7 +29,7 @@ export class SearchBox {
   constructor(private opts: Options) {
     this.input = h('input.search-input', {
       type: 'search',
-      placeholder: 'Search a city or address',
+      placeholder: opts.placeholder ?? 'Search a city or address',
       'aria-label': `Search place for map ${opts.paneLetter}`,
       role: 'combobox',
       'aria-expanded': 'false',
@@ -61,6 +64,13 @@ export class SearchBox {
     });
     this.input.addEventListener('blur', () => setTimeout(() => this.close(), 120));
     this.input.addEventListener('focus', () => this.results.length && this.input.value.trim() === this.lastQuery && this.open());
+  }
+
+  /** Show a name in the box without searching (keepPick boxes mirroring the panes). */
+  setValue(text: string): void {
+    this.input.value = text;
+    this.lastQuery = '';
+    this.el.classList.toggle('has-value', !!text);
   }
 
   focus(): void {
@@ -149,8 +159,8 @@ export class SearchBox {
     const r = this.results[i];
     if (!r) return;
     this.opts.onPick(r);
-    this.input.value = '';
-    this.el.classList.remove('has-value');
+    this.input.value = this.opts.keepPick ? r.label.name : '';
+    this.el.classList.toggle('has-value', !!this.input.value);
     this.lastQuery = '';
     this.results = [];
     this.close();
