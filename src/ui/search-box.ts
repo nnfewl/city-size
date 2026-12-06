@@ -131,6 +131,8 @@ export class SearchBox {
   private id = `search-${++uid}`;
   /** The text in the box was typed, not put there by setValue (a kept pick isn't a query). */
   private typed = false;
+  /** The next focus was ours (the page placing the cursor), not the visitor's: don't pop the recents open. */
+  private quietFocus = false;
 
   constructor(private opts: Options) {
     this.input = h('input.search-input', {
@@ -145,7 +147,8 @@ export class SearchBox {
       spellcheck: 'false',
       enterkeyhint: 'search',
     });
-    this.list = h('ul.search-list', { id: `${this.id}-list`, role: 'listbox', hidden: true });
+    // tabindex -1: a scrolling list is otherwise a Tab stop, and Tab should reach the next box.
+    this.list = h('ul.search-list', { id: `${this.id}-list`, role: 'listbox', hidden: true, tabindex: '-1' });
     this.status = h('div.search-status', { 'aria-live': 'polite', hidden: true });
 
     this.el = h(
@@ -173,7 +176,8 @@ export class SearchBox {
     this.input.addEventListener('focus', () => {
       this.warmUp();
       // A kept pick ("Oslo" on the landing) isn't a query: wait for typing.
-      if (!this.input.value.trim()) this.update();
+      if (!this.input.value.trim() && !this.quietFocus) this.update();
+      this.quietFocus = false;
     });
   }
 
@@ -184,7 +188,23 @@ export class SearchBox {
     this.el.classList.toggle('has-value', !!text);
   }
 
-  focus(): void {
+  setPlaceholder(text: string): void {
+    this.input.placeholder = text;
+  }
+
+  /** What's typed but not picked yet ("" if nothing). */
+  get unpicked(): string {
+    return this.typed ? this.input.value.trim() : '';
+  }
+
+  /** Act as Enter: take the top suggestion for what's typed (used by the landing's Compare). */
+  commit(): Promise<void> {
+    return this.onEnter();
+  }
+
+  /** `quiet`: place the cursor without opening the recent list (the page did it, not the visitor). */
+  focus(quiet = false): void {
+    this.quietFocus = quiet && document.activeElement !== this.input;
     this.input.focus();
     this.input.select();
   }

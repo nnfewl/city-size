@@ -97,7 +97,11 @@ const nominatim = new NominatimClient();
 // Typing: the in-memory index answers instantly, Photon fills in the rest (Nominatim on Enter if it fails).
 const placeSearch = new PlaceSearch(nominatim);
 const SEARCH_SHORTCUTS = ['/', '⇧/'];
+/** Which panes hold a place the visitor chose (a search pick, a pair, or a shared link), not a default. */
+const chosen = [!!location.hash, !!location.hash];
+const chosenNames = () => store.state.panes.map((p, i) => (chosen[i] ? p.label?.name : undefined)) as [string | undefined, string | undefined];
 const pickPlace = (i: number, r: SearchResult) => {
+  chosen[i] = true;
   store.update((s) => ({ panes: s.panes.map((ps, j) => (j === i ? { ...ps, label: r.label } : ps)) }));
   sync.reposition([{ index: i, center: r.center }]);
 };
@@ -338,12 +342,13 @@ function showLanding(push = true): void {
   if (view === 'landing' && landing.isOpen) return;
   view = 'landing';
   if (push) history.pushState(null, '', location.pathname + location.search);
-  landing.show([store.state.panes[0].label?.name, store.state.panes[1].label?.name]);
+  landing.show(chosenNames());
 }
 
 /** Put a ready-made pair on the panes, centred on each mainland, then frame both. */
 async function applyPair(pair: Pair): Promise<void> {
   const sides = [pair.a, pair.b];
+  chosen.fill(true);
   store.update((s) => ({
     panes: s.panes.map((ps, i) => ({ ...ps, label: { name: sides[i].name, detail: sides[i].detail, anchor: sides[i].center, osm: sides[i].osm } })),
   }));
@@ -367,15 +372,25 @@ const landing = new Landing({
   searches: landingSearches,
   onPair: (pair) => void applyPair(pair),
   onSurprise: () => void applyPair(randomPair(pairKey(store.state.panes[0].label?.osm, store.state.panes[1].label?.osm))),
-  onCompare: () => {
-    enterApp();
-    void placesLoading.then(() => fitBoth(true));
-  },
+  onCompare: () => void compare(),
+  // Nothing chosen yet: open on a ready-made pair rather than a built-in default.
+  onOpenMap: () => (chosen.every(Boolean) ? void compare() : void applyPair(randomPair())),
   demoStyle: () => resolveStyle(styleMeta(store.state.styleId).theme === 'dark' ? 'dark' : 'light'),
 });
 appEl.append(landing.el);
 window.addEventListener('popstate', () => (location.hash ? enterApp(false) : showLanding(false)));
-if (view === 'landing') landing.show([store.state.panes[0].label?.name, store.state.panes[1].label?.name]);
+if (view === 'landing') landing.show(chosenNames());
+
+/** Compare: take what's typed in each box (as Enter would), and go once both places are chosen. */
+async function compare(): Promise<void> {
+  for (let i = 0; i < 2; i++) {
+    const box = landingSearches[i];
+    if (box.unpicked) await box.commit();
+    if (!chosen[i]) return box.focus(); // still nothing here: ask for it, don't invent one
+  }
+  enterApp();
+  void placesLoading.then(() => fitBoth(true));
+}
 
 // Keyboard shortcuts (ignored while typing).
 window.addEventListener('keydown', (e) => {

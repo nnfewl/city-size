@@ -11,8 +11,10 @@ type Options = {
   searches: [SearchBox, SearchBox];
   onPair: (pair: Pair) => void;
   onSurprise: () => void;
-  /** "Compare" / "Open the map": go into the app with whatever the boxes picked. */
+  /** "Compare": go into the app with the two places picked in the boxes. */
   onCompare: () => void;
+  /** "Open the map" from the top bar. */
+  onOpenMap: () => void;
   /** The demo's base map, matching the current theme. */
   demoStyle: () => Promise<StyleSpecification>;
 };
@@ -42,7 +44,7 @@ export class Landing {
     this.surprise = surprise;
 
     const openMap = h('button.landing-open', { type: 'button' }, 'Open the map', h('span', { 'aria-hidden': 'true' }, '→'));
-    openMap.addEventListener('click', () => opts.onCompare());
+    openMap.addEventListener('click', () => opts.onOpenMap());
 
     const copy = h(
       'div.landing-copy',
@@ -93,17 +95,23 @@ export class Landing {
     return !this.el.hidden && !this.el.classList.contains('is-leaving');
   }
 
+  /** `names`: places the visitor chose earlier (empty on a first visit: never a built-in default). */
   show(names: [string | undefined, string | undefined]): void {
     clearTimeout(this.leaveTimer);
     this.el.classList.remove('is-leaving');
     this.opts.searches.forEach((s, i) => s.setValue(names[i] ?? ''));
+    // A fresh example each visit, from the ready-made pairs.
+    const [example] = samplePairs(1);
+    const [a, b] = example.title.split(' vs ');
+    this.opts.searches[0].setPlaceholder(`Your city, e.g. ${a}`);
+    this.opts.searches[1].setPlaceholder(`Any other city, e.g. ${b}`);
     this.dealChips();
     this.el.hidden = false;
     void this.opts.demoStyle().then((style) => {
       if (this.isOpen) void this.demo.start(style);
     });
     // Start typing straight away on desktop; don't pop a phone keyboard over the page.
-    if (matchMedia('(pointer: fine)').matches) this.opts.searches[0].focus();
+    if (matchMedia('(pointer: fine)').matches) this.opts.searches[0].focus(true);
   }
 
   /** Animate out, then free the demo map. */
