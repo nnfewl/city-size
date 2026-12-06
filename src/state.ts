@@ -7,6 +7,8 @@ export type PlaceLabel = {
   detail?: string;
   /** Where this name applies (the search result). The card flags the name once the map drifts away. */
   anchor?: LngLat;
+  /** OpenStreetMap object with the place's outline, e.g. "R5750005". */
+  osm?: string;
 };
 
 export type PaneState = {
@@ -74,11 +76,12 @@ function parseLatLng(v: string | null): LngLat | undefined {
 
 function parseLabel(v: string | null): PlaceLabel | undefined {
   if (!v) return undefined;
-  const [name, detail, anchor] = v.split('|');
+  const [name, detail, anchor, osm] = v.split('|');
   if (!name) return undefined;
   const label: PlaceLabel = { name: name.slice(0, 120), detail: detail?.slice(0, 160) || undefined };
   const a = parseLatLng(anchor ?? null);
   if (a) label.anchor = a;
+  if (osm && /^[RW]\d{1,12}$/.test(osm)) label.osm = osm;
   return label;
 }
 
@@ -119,8 +122,8 @@ export function formatHash(s: ViewState): string {
   ];
   s.panes.forEach((p, i) => {
     if (p.label) {
-      const { name, detail, anchor } = p.label;
-      const fields = [name, detail ?? '', anchor ? fmt(anchor) : ''];
+      const { name, detail, anchor, osm } = p.label;
+      const fields = [name, detail ?? '', anchor ? fmt(anchor) : '', osm ?? ''];
       while (fields.length > 1 && !fields[fields.length - 1]) fields.pop();
       parts.push(`${PANE_KEYS[i]}n=${encodeURIComponent(fields.join('|'))}`);
     }

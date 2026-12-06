@@ -32,7 +32,7 @@ describe('URL hash', () => {
       linked: false,
       rings: false,
       panes: [
-        { center: [10.75222, 59.91387], label: { name: 'Oslo & Co', detail: 'Norway', anchor: [10.7522, 59.9139] } },
+        { center: [10.75222, 59.91387], label: { name: 'Oslo & Co', detail: 'Norway', anchor: [10.7522, 59.9139], osm: 'R406091' } },
         { center: [-78.46784, -0.18065] },
       ],
     };
@@ -41,7 +41,7 @@ describe('URL hash', () => {
     expect(back.linked).toBe(false);
     expect(back.rings).toBe(false);
     expect(back.panes[0].center).toEqual([10.75222, 59.91387]);
-    expect(back.panes[0].label).toEqual({ name: 'Oslo & Co', detail: 'Norway', anchor: [10.7522, 59.9139] });
+    expect(back.panes[0].label).toEqual({ name: 'Oslo & Co', detail: 'Norway', anchor: [10.7522, 59.9139], osm: 'R406091' });
     expect(back.panes[1].label).toBeUndefined();
   });
 
@@ -58,6 +58,8 @@ describe('URL hash', () => {
     expect(parse('#v=1&a=1,2&an=Here').panes[0].label).toEqual({ name: 'Here', detail: undefined });
     expect(parse('#v=1&a=1,2&an=Here||1.5,2.5').panes[0].label).toEqual({ name: 'Here', detail: undefined, anchor: [2.5, 1.5] });
     expect(parse('#v=1&a=1,2&an=Here|There|bogus').panes[0].label).toEqual({ name: 'Here', detail: 'There' });
+    expect(parse('#v=1&a=1,2&an=Here|||R42').panes[0].label).toEqual({ name: 'Here', detail: undefined, osm: 'R42' });
+    expect(parse('#v=1&a=1,2&an=Here|||N42').panes[0].label?.osm).toBeUndefined();
   });
 
   it('ignores hashes without the version marker', () => {

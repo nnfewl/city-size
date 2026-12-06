@@ -1,7 +1,11 @@
-/** Nominatim client: Enter-only search, ≤1 request/second, in-memory cache. */
+/** Nominatim client: Enter-only search and boundary lookups, ≤1 request/second, in-memory cache. */
+import { fromGeoJson, type Outline } from './boundary';
 import type { LngLat, PlaceLabel } from './state';
 
 const ENDPOINT = 'https://nominatim.openstreetmap.org/search';
+const LOOKUP = 'https://nominatim.openstreetmap.org/lookup';
+/** Outline simplification, degrees (~100 m): Japan with all its islands stays under 90 KB. */
+const POLYGON_THRESHOLD = 0.001;
 const MIN_INTERVAL_MS = 1000;
 
 export type SearchResult = {
@@ -21,6 +25,25 @@ type NominatimItem = {
   addresstype?: string;
   type?: string;
   address?: Record<string, string>;
+  osm_type?: string;
+  osm_id?: number;
+  extratags?: Record<string, string>;
+  geojson?: { type: string; coordinates: unknown };
+};
+
+/** "R5750005" for relations, "W123" for ways (which can be areas); nodes have no outline. */
+export function osmKey(item: Pick<NominatimItem, 'osm_type' | 'osm_id'>): string | undefined {
+  const t = item.osm_type === 'relation' ? 'R' : item.osm_type === 'way' ? 'W' : undefined;
+  return t && item.osm_id ? `${t}${item.osm_id}` : undefined;
+}
+
+export type Boundary = {
+  osm: string;
+  center: LngLat;
+  label: PlaceLabel;
+  outline: Outline;
+  /** Wikidata id, for the official area. */
+  wikidata?: string;
 };
 
 export function toResult(item: NominatimItem): SearchResult {
@@ -34,7 +57,7 @@ export function toResult(item: NominatimItem): SearchResult {
   return {
     id: String(item.place_id),
     center,
-    label: { name, detail: detail || undefined, anchor: center },
+    label: { name, detail: detail || undefined, anchor: center, osm: osmKey(item) },
     kind: (item.addresstype ?? item.type ?? 'place').replace(/_/g, ' '),
   };
 }
@@ -51,6 +74,17 @@ export class NominatimClient {
     private sleep: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms)),
   ) {}
 
+  private boundaries = new Map<string, Boundary | null>();
+
+  /** Wait for the next 1-second slot, so bursts queue rather than hammer the server. */
+  private async slot(signal?: AbortSignal): Promise<void> {
+    const now = this.now();
+    const at = Math.max(now, this.nextSlot);
+    this.nextSlot = at + MIN_INTERVAL_MS;
+    if (at > now) await this.sleep(at - now);
+    signal?.throwIfAborted();
+  }
+
   async search(query: string, signal?: AbortSignal): Promise<SearchResult[]> {
     const q = query.trim().replace(/\s+/g, ' ');
     if (!q) return [];
@@ -58,13 +92,7 @@ export class NominatimClient {
     const hit = this.cache.get(key);
     if (hit) return hit;
 
-    // Reserve the next 1-second slot so bursts queue rather than hammer the server.
-    const now = this.now();
-    const at = Math.max(now, this.nextSlot);
-    this.nextSlot = at + MIN_INTERVAL_MS;
-    if (at > now) await this.sleep(at - now);
-    signal?.throwIfAborted();
-
+    await this.slot(signal);
     const url = `${ENDPOINT}?q=${encodeURIComponent(q)}&format=jsonv2&limit=5&addressdetails=1`;
     const res = await this.fetchFn(url, { signal, headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error(`Search failed (${res.status})`);
@@ -72,5 +100,30 @@ export class NominatimClient {
     const results = items.slice(0, 5).map(toResult).filter((r) => r.center.every(Number.isFinite));
     this.cache.set(key, results);
     return results;
+  }
+
+  /**
+   * Outlines for OSM objects ("R5750005", "W123"), in one request. Places without an area
+   * outline (or unknown ids) come back null; results are cached, including the nulls.
+   */
+  async lookup(ids: string[], signal?: AbortSignal): Promise<Map<string, Boundary | null>> {
+    const wanted = [...new Set(ids.filter((id) => /^[RW]\d{1,12}$/.test(id)))];
+    const missing = wanted.filter((id) => !this.boundaries.has(id));
+    if (missing.length) {
+      await this.slot(signal);
+      const url = `${LOOKUP}?osm_ids=${missing.join(',')}&format=jsonv2&addressdetails=1&extratags=1&polygon_geojson=1&polygon_threshold=${POLYGON_THRESHOLD}`;
+      const res = await this.fetchFn(url, { signal, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`Lookup failed (${res.status})`);
+      const found = new Map<string, Boundary>();
+      for (const item of (await res.json()) as NominatimItem[]) {
+        const osm = osmKey(item);
+        const outline = fromGeoJson(item.geojson);
+        if (!osm || !outline) continue;
+        const { center, label } = toResult(item);
+        found.set(osm, { osm, center, label, outline, wikidata: item.extratags?.wikidata });
+      }
+      for (const id of missing) this.boundaries.set(id, found.get(id) ?? null);
+    }
+    return new Map(wanted.map((id) => [id, this.boundaries.get(id) ?? null]));
   }
 }
