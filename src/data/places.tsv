@@ -462,7 +462,7 @@ Huanggang		R3144169	114.88	30.45	6	6330
 Abidjan Autonomous District	Abidjan	R3377982	-4.02	5.33	115	6320	m
 Mandalay Region		R5996480	95.75	21.00	101	6280	
 Chiba Prefecture		R2679957	140.12	35.60	18	6280	
-Washington metro area	Washington	M47900	-77.50	38.89	4	6280	m
+Washington metro area	Washington	M47900	-77.48	38.82	4	6280	m
 Santiago		R164609	-70.65	-33.44	60	6260	
 Nanchang		R3169865	115.89	28.68	6	6260	
 Xinxiang		R3237011	113.89	35.30	6	6250	
@@ -2027,7 +2027,7 @@ Budapest		R37244	19.04	47.50	25	1680	p
 City of Belgrade		R1677007	20.47	44.82	114	1680	
 Changshu		R4591597	120.73	31.65	6	1680	
 Kampala		R10546821	32.58	0.31	82	1680	p
-Providence metro area	Providence	M39300	-71.35	41.60	4	1680	m
+Providence metro area	Providence	M39300	-71.28	41.59	4	1680	m
 Madiun metro area	Madiun	U5358	111.47	-7.76	56	1680	m
 Perth metro area	Perth	U235	115.95	-31.96	100	1680	m
 Liverpool metro area	Liverpool	U8404	-2.92	53.42	21	1680	m
@@ -2100,7 +2100,7 @@ Santa Cruz de la Sierra Municipality		R4511527	-63.00	-17.87	105	1610
 Gôh-Djiboua District		R3596727	-5.93	6.13	115	1610	
 Sussex		R8489977	-0.14	50.95	21	1610	
 Bagerhat District		R14326909	89.80	22.67	38	1610	
-Jacksonville metro area	Jacksonville	M27260	-81.69	30.43	4	1610	m
+Jacksonville metro area	Jacksonville	M27260	-81.75	30.44	4	1610	m
 Haveri district		R2020670	75.41	14.74	29	1600	
 Bukidnon		R48393	125.08	7.92	23	1600	
 East Flanders		R53135	3.75	51.00	47	1600	
@@ -2445,7 +2445,7 @@ Ghazni Province		R1675048	68.00	33.50	119	1360
 Lianjiang		R4582413	110.28	21.61	6	1360	
 North Maluku		R2396796	127.37	0.78	56	1360	
 Jonglei		R2190481	32.07	7.40	117	1360	
-Louisville/Jefferson County metro area	Louisville/Jefferson County	M31140	-85.69	38.17	4	1360	m
+Louisville/Jefferson County metro area	Louisville/Jefferson County	M31140	-85.69	38.18	4	1360	m
 Ulaanbaatar metro area	Ulaanbaatar	U6246	106.90	47.93	175	1360	m
 Banjarmasin metro area	Banjarmasin	U5396	114.59	-3.31	56	1360	m
 Oslo metro area	Oslo	U6974	10.67	59.91	78	1360	m
@@ -2895,8 +2895,8 @@ Katavi Region		R3775100	31.33	-6.40	42	1150
 Morang District		R4589468	87.50	26.67	107	1150	
 Lviv Raion		R11925687	24.14	49.91	28	1150	
 Taikang County		R4568148	114.85	34.06	6	1150	
-Grand Rapids metro area	Grand Rapids	M24340	-85.78	43.00	4	1150	m
-Hartford metro area	Hartford	M25540	-72.58	41.65	4	1150	m
+Grand Rapids metro area	Grand Rapids	M24340	-85.55	43.02	4	1150	m
+Hartford metro area	Hartford	M25540	-72.55	41.61	4	1150	m
 Shizuoka metro area	Shizuoka	U5888	138.38	34.98	18	1150	m
 Enugu metro area	Enugu	U6721	7.51	6.47	26	1150	m
 Begusarai metro area	Begusarai	U5022	86.07	25.46	29	1150	m
@@ -3230,7 +3230,7 @@ Honolulu County		R3861844	-157.97	21.47	4	1020
 Ottawa		R4136816	-75.69	45.42	76	1020	p
 Wafangdian		R2764631	122.00	39.63	6	1020	
 Tulsa metro area	Tulsa	M46140	-95.94	36.13	4	1020	m
-Urban Honolulu metro area	Urban Honolulu	M46520	-157.97	21.45	4	1020	m
+Urban Honolulu metro area	Urban Honolulu	M46520	-157.90	21.43	4	1020	m
 Jos metro area	Jos	U6790	8.87	9.85	26	1020	m
 Krasnoyarsk metro area	Krasnoyarsk	U7552	92.91	56.11	0	1020	m
 Kananga metro area	Kananga	U2657	22.43	-5.89	32	1020	m
@@ -3464,7 +3464,7 @@ Astrakhan Oblast		R112819	47.23	47.23	0	946
 Pontevedra Province		R348986	-8.63	42.43	8	946	
 Kimbanseke		R389614	15.39	-4.44	32	946	
 Akita Prefecture		R3791413	140.10	39.72	18	946	
-Bridgeport metro area	Bridgeport	M14860	-73.29	41.33	4	946	m
+Bridgeport metro area	Bridgeport	M14860	-73.35	41.20	4	946	m
 Yumbe District		R3501826	31.25	3.50	82	945	
 Salé		R2801066	-6.82	34.05	46	945	
 Huoqiu County		R3243386	116.27	32.35	6	945	
@@ -3522,7 +3522,7 @@ Yushui District		R3182930	114.93	27.80	6	928
 Jinnan District		R3286896	117.38	38.99	6	928	
 Campeche		R2568834	-90.40	19.00	43	928	
 Yanhu District		R3224226	110.99	35.02	6	928	
-Greenville metro area	Greenville	M24860	-82.40	34.73	4	928	m
+Greenville metro area	Greenville	M24860	-82.39	34.72	4	928	m
 Turkana County		R3495564	35.35	3.15	113	927	
 Sunsari District		R4589472	87.15	26.60	107	927	
 Wroclaw metro area	Wroclaw	U7313	17.01	51.16	15	927	m
@@ -3623,7 +3623,7 @@ Jinjiang District		R4734760	104.08	30.66	6	903
 Longyang District		R2727143	99.16	25.11	6	903	
 Setúbal District		R5143590	-8.89	38.52	74	903	
 Falcón		R2269792	-69.68	11.41	10	903	
-Knoxville metro area	Knoxville	M28940	-84.04	36.08	4	903	m
+Knoxville metro area	Knoxville	M28940	-84.05	36.07	4	903	m
 Naples		R40767	14.25	40.84	9	902	p
 Donetsk		R1413957	37.80	48.02	28	902	p
 Yangxin County		R3086394	115.21	29.84	6	902	
@@ -3645,7 +3645,7 @@ Horqin District		R2753401	122.25	43.62	6	899
 Skikda Province		R1273552	6.90	36.87	16	899	
 Al-Shatra District		R11044707	46.30	31.40	102	899	
 Hartford County		R1839541	-72.73	41.81	4	899	
-Albany metro area	Albany	M10580	-73.82	42.99	4	899	m
+Albany metro area	Albany	M10580	-73.82	43.01	4	899	m
 São Gonçalo		R2220792	-43.05	-22.83	5	897	p
 Buner District		R13929680	72.48	34.51	86	897	
 Mandoul Region		R3218250	17.55	8.91	123	897	
@@ -3783,7 +3783,7 @@ Banteay Meanchey Province		R2200390	103.00	13.75	96	862
 Province of Tarragona		R348985	1.00	41.17	8	862	
 Worcester County		R1838805	-71.91	42.35	4	862	
 Sarlahi District		R4589419	85.55	26.95	107	862	
-Allentown metro area	Allentown	M10900	-75.37	40.89	4	862	m
+Allentown metro area	Allentown	M10900	-75.40	40.91	4	862	m
 Worcester metro area	Worcester	M49340	-71.80	42.27	4	862	m
 Haute-Savoie		R7407	6.33	46.00	2	861	
 Ikeja		R3718193	3.33	6.58	26	861	
@@ -3887,7 +3887,7 @@ João Pessoa		R301405	-34.88	-7.12	5	834	p
 Kostanay Region		R1288730	63.63	53.20	30	834	
 Shunqing District		R2787933	106.09	30.80	6	834	
 Matam		R3405492	-13.26	15.66	108	834	
-North Port metro area	North Port	M35840	-82.51	27.30	4	834	m
+North Port metro area	North Port	M35840	-82.54	27.41	4	834	m
 Coquimbo Region		R231672	-71.25	-29.91	60	833	
 Chuanshan District		R2788706	105.58	30.50	6	833	
 Yandu District		R4740045	120.15	33.34	6	833	
@@ -3909,7 +3909,7 @@ Mérida		R272635	-71.27	8.52	10	829
 Mardin Province		R223436	40.72	37.32	7	829	
 Jin'an District		R3243388	116.50	31.76	6	829	
 Beilun District		R4571794	121.82	29.91	6	829	
-Columbia metro area	Columbia	M17900	-80.91	34.05	4	829	m
+Columbia metro area	Columbia	M17900	-80.93	34.06	4	829	m
 Snohomish County		R1153766	-121.71	48.04	4	828	
 Jingyang District		R2787556	104.39	31.14	6	828	
 Matabeleland North Province		R3336980	27.50	-19.00	166	828	
@@ -3966,7 +3966,7 @@ Utsunomiya metro area	Utsunomiya	U5887	139.88	36.56	18	815	m
 Shimla District		R364181	77.17	31.10	29	814	
 Rautahat District		R4589418	85.30	26.97	107	814	
 Lạng Sơn		R5522596	106.50	21.75	73	814	
-Dayton metro area	Dayton	M19430	-84.10	39.90	4	814	m
+Dayton metro area	Dayton	M19430	-84.09	39.90	4	814	m
 Maguindanao del Sur		R1513165	124.57	6.92	23	813	
 Jujuy Province		R153556	-65.50	-23.75	24	812	
 Gaoyou		R5669508	119.44	32.78	6	812	
@@ -4013,7 +4013,7 @@ Palermo		R1342086	-75.43	2.89	1	800
 Dhamtari district		R1972719	81.55	20.71	29	800	
 Saybagh District		R5663100	87.60	43.80	6	800	
 Lishu County		R2763790	124.33	43.31	6	800	
-Charleston metro area	Charleston	M16700	-80.13	33.10	4	800	m
+Charleston metro area	Charleston	M16700	-80.10	33.07	4	800	m
 Quetzaltenango Department	Quetzaltenango	R214710	-91.52	14.85	64	799	m
 Hanshou County		R3161352	111.96	28.91	6	799	
 Zhecheng County		R3218284	115.30	34.08	6	799	
@@ -4159,7 +4159,7 @@ Fukui Prefecture	Fukui	R357112	136.22	36.07	18	765	m
 Dingcheng District		R3161351	111.68	29.02	6	765	
 Pikine		R12989399	-17.40	14.74	108	765	
 Roman Catholic Diocese of Bielsko–Żywiec		R17682706	19.04	49.83	15	765	
-Boise City metro area	Boise City	M14260	-115.77	43.82	4	765	m
+Boise City metro area	Boise City	M14260	-115.76	43.81	4	765	m
 province of Lecce		R40094	18.17	40.35	9	764	
 Ghor Province		R1674816	65.25	34.52	119	764	
 San Martín de Porres		R1944821	-77.10	-11.98	44	764	
@@ -4186,7 +4186,7 @@ Gangbei District		R2776270	109.57	23.11	6	761
 Dongming County		R3284912	115.00	35.23	6	761	
 Bozhou District		R2778811	106.83	27.54	6	761	
 Puttalam District		R5351779	80.00	8.00	65	761	
-Cape Coral metro area	Cape Coral	M15980	-82.07	26.53	4	761	m
+Cape Coral metro area	Cape Coral	M15980	-82.01	26.54	4	761	m
 Nanded-Waghala metro area	Nanded-Waghala	U4323	77.32	19.17	29	760	m
 Suffolk	SFK	R28595	1.00	52.20	21	759	
 Luozhuang District		R2813096	118.28	35.00	6	759	
@@ -4473,7 +4473,7 @@ Jeju		R5523589	126.52	33.51	63	698
 Hama		R18354844	36.75	35.13	68	697	
 Luyang District		R3288962	117.26	31.88	6	697	
 Shucheng County		R3243391	116.94	31.47	6	697	
-Kiryas Joel metro area	Kiryas Joel	M28880	-74.20	41.61	4	697	m
+Kiryas Joel metro area	Kiryas Joel	M28880	-74.24	41.61	4	697	m
 Calabar metro area	Calabar	U6773	8.35	5.04	26	697	m
 Mbombela Local Municipality		R611615	30.92	-25.42	11	696	
 Will County		R963483	-87.98	41.45	4	696	
@@ -4591,7 +4591,7 @@ Soledad		R1341569	-74.79	10.91	1	676
 Boston	MA	R2315704	-71.06	42.36	4	676	p
 Hamadan County		R6555253	48.93	34.93	83	676	
 Wuxue		R3144168	115.55	29.85	6	676	
-Winston metro area	Winston	M49180	-80.51	35.95	4	676	m
+Winston metro area	Winston	M49180	-80.52	35.97	4	676	m
 Balrampur metro area	Balrampur	U4566	82.16	27.42	29	676	m
 Jiexi County		R3283324	115.83	23.43	6	675	
 Xiangcheng County		R3283883	113.49	33.85	6	675	
@@ -4621,7 +4621,7 @@ Xuanzhou District		R3222247	118.75	30.95	6	671
 Jeju Province		R2398560	126.53	33.37	63	671	
 Dingyuan County		R3231580	117.68	32.53	6	671	
 Đắk Nông		R1884042	107.70	11.98	73	671	
-Provo metro area	Provo	M39340	-111.83	40.09	4	671	m
+Provo metro area	Provo	M39340	-111.85	40.10	4	671	m
 Mari El		R115114	47.87	56.70	0	670	
 Jaisalmer district		R1798847	70.91	26.91	29	670	
 Denpasar		R7789828	115.23	-8.67	56	670	p
@@ -4635,7 +4635,7 @@ Rongchang District		R2693402	105.59	29.41	6	669
 Tulsa County		R1822245	-95.94	36.12	4	669	
 Tianning District		R5671326	119.95	31.75	6	669	
 Yufeng District		R4586932	109.43	24.30	6	669	
-Deltona metro area	Deltona	M19660	-81.27	29.04	4	669	m
+Deltona metro area	Deltona	M19660	-81.28	29.04	4	669	m
 Chongjin		R8400380	129.78	41.78	57	668	
 Jiangyan District		R5670547	120.14	32.51	6	668	
 Paktia Province		R1674882	69.37	33.67	119	668	
@@ -4673,7 +4673,7 @@ Vancouver		R1852574	-123.11	49.26	76	662	p
 Kitwe District		R10685942	28.25	-12.75	150	662	
 Banjarmasin		R12354003	114.59	-3.31	56	662	p
 Songpa District		R2419954	127.11	37.51	63	662	
-Syracuse metro area	Syracuse	M45060	-75.81	43.08	4	662	m
+Syracuse metro area	Syracuse	M45060	-75.89	43.13	4	662	m
 Bacoor		R122139	120.96	14.46	23	661	
 Feira de Santana		R362294	-38.97	-12.27	5	661	
 Ngozi Province		R1700331	29.83	-2.91	95	661	
@@ -4817,7 +4817,7 @@ Inezgane-Aït Melloul Prefecture		R2529623	-9.53	30.35	46	637
 Huangchuan County		R3218098	115.14	32.15	6	637	
 Jingshan		R3219962	113.11	31.02	6	637	
 Baja California Sur	BCS	R2589611	-111.88	25.44	43	637	
-Ogden metro area	Ogden	M36260	-111.63	41.15	4	637	m
+Ogden metro area	Ogden	M36260	-111.62	41.15	4	637	m
 Sheikhpura district		R1963177	85.85	25.13	29	636	
 Laurentides		R8098885	-74.98	46.43	76	636	
 Yiyang County		R3246490	112.18	34.52	6	636	
@@ -4918,7 +4918,7 @@ Jinxian County		R3170100	116.35	28.44	6	620
 Quanshan District		R3218567	117.19	34.25	6	620	
 Enyang District		R8022755	106.64	31.79	6	620	
 Coyoacán		R5605709	-99.16	19.35	43	620	
-Jackson metro area	Jackson	M27140	-90.36	32.68	4	620	m
+Jackson metro area	Jackson	M27140	-90.36	32.70	4	620	m
 Zucheng metro area	Zucheng	U1970	119.50	36.05	6	620	m
 Ogden metro area	Ogden	U8543	-111.93	41.18	4	620	m
 Düsseldorf		R62539	6.78	51.23	3	619	p
@@ -5035,7 +5035,7 @@ Youyang Tujia and Miao Autonomous County		R2693035	108.76	28.84	6	607
 Formosa Province		R2849847	-58.17	-26.18	24	607	
 Sahrawi Arab Democratic Republic	SADR	R5441968	-13.00	25.00	163	607	
 Changji		R2752405	87.30	44.02	6	607	
-Palm Bay metro area	Palm Bay	M37340	-80.79	28.43	4	607	m
+Palm Bay metro area	Palm Bay	M37340	-80.80	28.40	4	607	m
 Las Palmas de Gran Canaria metro area	Las Palmas de Gran Canaria	U7812	-15.43	28.13	8	607	m
 Irkutsk		R1430614	104.28	52.29	0	606	
 Al Rayyan Municipality		R27331	51.37	25.31	69	606	
@@ -5132,7 +5132,7 @@ Ranghulu District	Ranghulu	R2755193	124.88	46.62	6	593	m
 Qian Gorlos Mongolian Autonomous County		R2763773	124.82	45.12	6	593	
 Cantabria		R349013	-4.00	43.33	8	592	
 Arak County		R6554870	49.80	34.13	83	592	
-Harrisburg metro area	Harrisburg	M25420	-77.13	40.27	4	592	m
+Harrisburg metro area	Harrisburg	M25420	-77.11	40.27	4	592	m
 Sédhiou		R3405259	-15.56	12.70	108	591	
 North Denmark Region		R1319936	9.67	57.18	59	591	
 Tipasa Province		R1286213	2.43	36.58	16	591	
@@ -5296,7 +5296,7 @@ Argeș County		R2261315	24.82	45.00	58	570
 Huaibin County		R3218097	115.41	32.46	6	570	
 Tonalá Municipality		R5606543	-103.22	20.62	43	570	
 Horo Gudru Welega Zone		R13422234	37.24	9.64	88	570	
-New Haven metro area	New Haven	M35300	-72.83	41.40	4	570	m
+New Haven metro area	New Haven	M35300	-72.83	41.33	4	570	m
 Naberezhnye Chelny metro area	Naberezhnye Chelny	U7495	52.37	55.75	0	570	m
 Saarbruecken metro area	Saarbruecken	U3220	6.95	49.28	3	570	m
 Manchester		R146656	-2.25	53.42	21	569	
@@ -5312,7 +5312,7 @@ Bizerte Governorate		R1435827	9.87	37.27	70	568
 Xiangshan County		R3199281	121.87	29.47	6	568	
 Ciudad Bolívar		R14534562	-63.55	8.10	10	568	
 Kramatorsk Raion		R11978037	37.39	48.75	28	568	
-Scranton metro area	Scranton	M42540	-75.82	41.19	4	568	m
+Scranton metro area	Scranton	M42540	-75.81	41.18	4	568	m
 Xitao metro area	Xitao	U1500	113.32	35.08	6	568	m
 Sarthe		R7443	0.22	48.28	2	567	
 Chișinău		R1748490	28.84	47.02	34	567	p
@@ -5354,7 +5354,7 @@ Khémisset Province		R1708914	-6.07	33.82	46	563
 Jingzhou District		R2709809	112.19	30.35	6	563	
 Ningling County		R4435292	115.32	34.45	6	563	
 Uyui District		R13015728	32.83	-4.92	42	563	
-Chattanooga metro area	Chattanooga	M16860	-85.28	35.22	4	563	m
+Chattanooga metro area	Chattanooga	M16860	-85.25	35.18	4	563	m
 Dane County		R1799444	-89.42	43.07	4	562	
 Tokat Province		R223424	36.56	40.35	7	562	
 Bello		R1307262	-75.56	6.33	1	562	
@@ -5424,7 +5424,7 @@ Anyuan District		R3189979	113.81	27.64	6	553
 Santa Ana Department		R3624100	-89.56	13.99	121	553	
 Ntungamo District		R3501899	30.27	-0.92	82	553	
 Fuding		R3239346	120.20	27.20	6	553	
-Lancaster metro area	Lancaster	M29540	-76.27	39.92	4	553	m
+Lancaster metro area	Lancaster	M29540	-76.25	39.93	4	553	m
 Modesto metro area	Modesto	M33700	-120.99	37.66	4	553	m
 Samastipur metro area	Samastipur	U5000	85.78	25.91	29	553	m
 Ramsey County		R1795856	-93.10	45.02	4	552	
@@ -5432,7 +5432,7 @@ Meknes		R2561177	-5.55	33.88	46	552	p
 Muntinlupa		R1346849	121.05	14.38	23	552	
 Lalitpur District		R4583253	85.32	27.67	107	552	
 Surakarta		R9687063	110.82	-7.57	56	552	
-Portland metro area	Portland	M38860	-70.51	43.64	4	552	m
+Portland metro area	Portland	M38860	-70.35	43.68	4	552	m
 Moulvibazar metro area	Moulvibazar	U332	91.77	24.43	38	552	m
 Bugesera District		R171663	30.14	-2.21	71	551	
 Metropolitan City of Reggio Calabria		R44862	15.65	38.11	9	551	
@@ -5481,7 +5481,7 @@ Lezhi County		R2788722	105.03	30.28	6	547
 Aohan Banner		R2753351	119.90	42.28	6	547	
 Brașov County		R2248612	25.28	45.79	58	547	
 Wudu District		R2697242	104.93	33.39	6	547	
-Fayetteville metro area	Fayetteville	M22220	-93.76	36.18	4	547	m
+Fayetteville metro area	Fayetteville	M22220	-93.75	36.17	4	547	m
 Augsburg metro area	Augsburg	U3264	10.90	48.37	3	547	m
 Batman Province		R223437	41.41	38.08	7	546	
 Shabwah Governorate	IV	R383896	46.83	14.55	41	546	
@@ -5788,7 +5788,7 @@ Kahramanmaraş metro area	Kahramanmaraş	U8235	36.96	37.55	7	511	m
 Southern Highlands Province	SHP	R311770	143.33	-6.17	19	510	
 Taobei District		R2763759	122.85	45.62	6	510	
 Ilemela District		R12698855	32.92	-2.58	42	510	
-Pensacola metro area	Pensacola	M37860	-87.44	30.56	4	510	m
+Pensacola metro area	Pensacola	M37860	-87.43	30.56	4	510	m
 Deoghar metro area	Deoghar	U5077	86.69	24.51	29	510	m
 Youngstown metro area	Youngstown	U8695	-80.68	41.09	4	510	m
 Nong Bua Lamphu		R1925819	102.38	17.17	79	509	
@@ -5956,7 +5956,7 @@ Northern Cyprus	NCY	R2514541	33.36	35.18	157	489
 Kaliningrad		R1674442	20.50	54.72	0	489	
 Chengdong District		R5684036	101.80	36.61	6	489	
 Matamoros Municipality		R5606010	-97.53	25.55	43	489	
-Santa Rosa metro area	Santa Rosa	M42220	-122.79	38.45	4	489	m
+Santa Rosa metro area	Santa Rosa	M42220	-122.80	38.47	4	489	m
 Brunswick metro area	Brunswick	U3258	10.52	52.27	3	489	m
 Dezful metro area	Dezful	U5540	48.41	32.38	83	489	m
 Villa María del Triunfo		R1944859	-76.93	-12.16	44	488	
@@ -6090,8 +6090,8 @@ Xiuyan Manchu Autonomous County		R2769682	123.28	40.28	6	475
 Madimba Territory		R5327844	15.03	-4.15	32	475	
 Nantou County		R2497975	120.69	23.90	53	475	
 Kurashiki		R3938622	133.77	34.59	18	475	
-Killeen metro area	Killeen	M28660	-98.19	31.13	4	475	m
-Springfield metro area	Springfield	M44180	-93.18	37.44	4	475	m
+Killeen metro area	Killeen	M28660	-98.20	31.14	4	475	m
+Springfield metro area	Springfield	M44180	-93.20	37.43	4	475	m
 Lhasa District		R2745212	91.12	29.65	6	474	
 arrondissement of Torcy		R1641413	2.65	48.85	2	474	
 Iloilo City		R3499101	122.57	10.70	23	474	p
@@ -6108,8 +6108,8 @@ Mbarara District		R3498063	30.55	-0.55	82	473
 Ningjin County		R5679929	116.80	37.64	6	473	
 Vila Velha		R1825815	-40.29	-20.34	5	473	p
 Sai Kung District		R8189562	114.27	22.38	6	473	
-Lansing metro area	Lansing	M29620	-84.55	42.67	4	473	m
-Visalia metro area	Visalia	M47300	-118.36	36.30	4	473	m
+Lansing metro area	Lansing	M29620	-84.61	42.71	4	473	m
+Visalia metro area	Visalia	M47300	-118.38	36.30	4	473	m
 Kikwit metro area	Kikwit	U2639	18.80	-5.04	32	473	m
 Chimborazo Province		R108860	-78.72	-1.98	13	472	
 Yunlong District		R3218571	117.22	34.25	6	472	
@@ -6189,7 +6189,7 @@ Astrakhan Urban Okrug		R1853865	48.02	46.33	0	466
 Cherokee Nation		R8116055	-94.99	35.85	4	466	
 Mandaluyong		R2284209	121.03	14.58	23	466	
 Gangdong District		R2419944	127.12	37.53	63	466	
-Springfield metro area	Springfield	M44140	-72.67	42.17	4	466	m
+Springfield metro area	Springfield	M44140	-72.67	42.18	4	466	m
 Dali metro area	Dali	U1027	100.22	25.67	6	466	m
 Östergötland		R3711945	15.63	58.42	35	465	
 Longgang		R10320333	120.55	27.58	6	465	
@@ -6221,6 +6221,7 @@ Wushan County		R2692018	109.87	31.08	6	462
 Wuyi County		R3411907	119.81	28.90	6	462	
 Manado		R14907638	124.84	1.49	56	462	
 Kanazawa		R4800041	136.66	36.56	18	462	p
+Winston-Salem metro area	Winston-Salem	U8679	-80.26	36.10	4	462	m
 Kirehe District		R171655	30.73	-2.25	71	461	
 Lanús Partido		R1421519	-58.40	-34.70	24	461	
 Xundian Hui and Yi Autonomous County		R2723833	103.26	25.56	6	461	
@@ -6267,11 +6268,11 @@ Biharamulo District		R1600822	31.46	-2.77	42	457
 Sitti Zone		R3293965	42.00	10.25	88	457	
 Pinggu District	Pinggu	R2988900	117.10	40.14	6	457	m
 Amagasaki		R901520	135.41	34.73	18	456	
-York County		R417442	-76.73	39.92	4	456	
+York County	York	R417442	-76.73	39.92	4	456	m
 Imphal East district		R2027871	93.95	24.80	29	456	
 Pingguo City		R2773980	107.57	23.33	6	456	
 Middlesex County		R3353089	-81.50	43.00	76	456	
-York metro area	York	M49620	-76.78	40.03	4	456	m
+York metro area	York	M49620	-76.80	40.06	4	456	m
 Mulhouse metro area	Mulhouse	U3195	7.34	47.73	2	456	m
 Koblenz metro area	Koblenz	U3222	7.50	50.42	3	456	m
 Zhuhai metro area	Zhuhai	U6018	113.55	22.20	6	456	m
@@ -6340,7 +6341,7 @@ North Sinai Governorate		R3060792	33.60	30.50	50	450
 Grenoble-Alpes Métropole		R2102885	5.73	45.19	2	450	
 Ilha do Governador		R5519132	-43.21	-22.81	5	450	
 Xixia County		R2991438	111.48	33.30	6	450	
-Waterbury metro area	Waterbury	M47930	-73.10	41.46	4	450	m
+Waterbury metro area	Waterbury	M47930	-73.09	41.46	4	450	m
 Bamenda metro area	Bamenda	U785	10.15	5.96	90	450	m
 Belgorod metro area	Belgorod	U7426	36.60	50.60	0	450	m
 Liberec Region		R442455	15.00	50.70	75	449	
@@ -6364,7 +6365,7 @@ arrondissement of Bobigny		R1637468	2.44	48.91	2	448
 Eslamshahr		R6557252	51.23	35.55	83	448	
 Maheshtala		R21295711	88.25	22.51	29	448	
 Fort Wayne metro area	Fort Wayne	M23060	-85.14	41.08	4	448	m
-Santa Maria metro area	Santa Maria	M42200	-120.19	34.83	4	448	m
+Santa Maria metro area	Santa Maria	M42200	-120.14	34.82	4	448	m
 Yunxi County		R2137350	110.42	32.99	6	447	
 Huojia County		R3237004	113.65	35.26	6	447	
 Hainan Tibetan Autonomous Prefecture		R2707863	100.62	36.27	6	447	
@@ -6445,7 +6446,7 @@ Kayunga District		R3498104	32.87	1.00	82	439
 Zhongli District		R1526714	121.22	24.96	53	439	
 Wanrong County		R3224222	110.83	35.42	6	439	
 Kasserine Governorate		R1434949	8.83	35.17	70	439	
-Salinas metro area	Salinas	M41500	-121.14	36.33	4	439	m
+Salinas metro area	Salinas	M41500	-121.22	36.35	4	439	m
 Montes Claros		R314620	-43.86	-16.73	5	438	
 Kullu district		R364055	77.11	31.96	29	438	
 Souk Ahras Province		R1283457	8.00	36.38	16	438	
@@ -6513,7 +6514,7 @@ Ongniud Banner		R2753360	119.02	42.93	6	433
 Canton of Lucerne	LU;Lucerne	R1685677	8.12	47.08	85	433	m
 Tahoua Department		R3219403	5.38	14.81	98	433	
 arrondissement of Argenteuil		R1633384	2.25	48.95	2	433	
-Salem metro area	Salem	M41420	-122.65	44.92	4	433	m
+Salem metro area	Salem	M41420	-122.64	44.92	4	433	m
 Huaxian metro area	Huaxian	U1573	114.53	35.61	6	433	m
 Krasnoselsky District		R363103	30.14	59.83	0	432	
 Dutse		R3703242	9.33	11.70	26	432	
@@ -6536,7 +6537,7 @@ Zanjan		R6639091	48.48	36.67	83	431
 Carabayllo District		R1944701	-77.03	-11.85	44	431	
 Vinnytsia urban hromada	Vinnytsia	R12411968	28.47	49.24	28	431	m
 Arrondissement of Charleroi		R2336710	4.45	50.41	47	431	
-Youngstown metro area	Youngstown	M49660	-80.88	41.04	4	431	m
+Youngstown metro area	Youngstown	M49660	-80.89	41.02	4	431	m
 Lausanne metro area	Lausanne	U7974	6.54	46.57	85	431	m
 Avignon metro area	Avignon	U3179	4.91	43.96	2	431	m
 Catamarca Province		R153545	-65.78	-28.47	24	430	
@@ -6559,7 +6560,7 @@ Matjhabeng Local Municipality		R593823	26.73	-27.97	11	429
 Tanout Department		R3218901	8.88	14.97	98	429	
 Phalombe District		R7347098	35.70	-15.82	54	429	
 Vestfold og Telemark		R10487008	9.00	59.50	78	429	
-Reading metro area	Reading	M39740	-76.10	40.48	4	429	m
+Reading metro area	Reading	M39740	-76.10	40.49	4	429	m
 arrondissement of Saint-Étienne	Saint-Étienne	R1686642	4.39	45.43	2	428	m
 Errachidia Province		R1709112	-4.42	31.93	46	428	
 Cusco		R8524735	-71.98	-13.52	44	428	
@@ -6613,7 +6614,7 @@ Kamianske Raion		R11945945	34.12	48.48	28	423
 Skopje		R6966465	21.43	42.00	171	423	p
 Sainyabūlī		R5831663	101.75	19.25	118	423	
 Manchester metro area	Manchester	M31700	-71.66	42.96	4	423	m
-Wilmington metro area	Wilmington	M48900	-78.20	34.23	4	423	m
+Wilmington metro area	Wilmington	M48900	-78.21	34.25	4	423	m
 Thoubal district		R2027937	93.98	24.65	29	422	
 Donghu District		R3170007	115.85	28.70	6	422	
 Sololá Department		R214713	-91.19	14.77	64	422	
@@ -6639,7 +6640,7 @@ Badong County		R2983956	110.34	31.05	6	421
 Municipio Simón Bolívar		R10962000	-64.61	10.02	10	421	
 Gumi		R7816731	128.35	36.21	63	421	
 Cameron County		R1828370	-97.45	26.15	4	421	
-Brownsville metro area	Brownsville	M15180	-97.51	26.00	4	421	m
+Brownsville metro area	Brownsville	M15180	-97.48	26.04	4	421	m
 Bharatpur metro area	Bharatpur	U3941	77.51	27.22	29	421	m
 Trabzon metro area	Trabzon	U8245	39.64	41.01	7	421	m
 Fejér County		R22255	18.58	47.17	25	420	
@@ -6704,7 +6705,7 @@ Thiaroye Arrondissement		R12989398	-17.33	14.75	108	416
 Simao District		R2716233	100.98	22.78	6	416	
 Märkischer Kreis		R1831015	7.71	51.26	3	416	
 Indragiri Hulu		R7830589	102.32	-0.55	56	416	
-Gulfport metro area	Gulfport	M25060	-89.33	30.34	4	416	m
+Gulfport metro area	Gulfport	M25060	-89.19	30.36	4	416	m
 拖船镇 metro area	拖船镇	U2191	115.72	28.20	6	416	m
 Resistencia metro area	Resistencia	U199	-59.00	-27.43	24	416	m
 Godhra metro area	Godhra	U3703	73.63	22.79	29	416	m
@@ -6716,7 +6717,7 @@ Chiquimula Department		R214702	-89.54	14.80	64	415
 Mobile County		R1848791	-88.21	30.79	4	415	
 Anyang County		R4485471	114.30	36.20	6	415	
 Surkhet District		R4586369	81.78	28.52	107	415	
-Mobile metro area	Mobile	M33660	-88.04	30.79	4	415	m
+Mobile metro area	Mobile	M33660	-88.09	30.74	4	415	m
 Sakarya metro area	Sakarya	U8183	30.45	40.79	7	415	m
 Ljubljana metro area	Ljubljana	U7679	14.51	46.05	110	415	m
 Amersfoort metro area	Amersfoort	U6479	5.46	52.19	61	415	m
@@ -6800,7 +6801,7 @@ Seocho District		R2414779	127.03	37.48	63	408
 El Tarf Province		R1455600	8.32	36.77	16	408	
 Manbij		R7641251	37.95	36.53	68	408	
 Guangning County		R3205799	112.43	23.63	6	408	
-Lafayette metro area	Lafayette	M29180	-92.09	30.18	4	408	m
+Lafayette metro area	Lafayette	M29180	-92.10	30.08	4	408	m
 Haian metro area	Haian	U2285	120.45	32.53	6	408	m
 Bathinda metro area	Bathinda	U3563	74.93	30.24	29	408	m
 Kamina metro area	Kamina	U2673	25.00	-8.73	32	408	m
@@ -6820,7 +6821,7 @@ Municipio Girardot		R2689580	-67.58	10.35	10	407
 Quillacollo Province		R4503261	-66.50	-17.50	105	407	
 Pemba Island		R3019029	39.73	-5.22	42	407	
 Siak		R7833359	102.01	0.97	56	407	
-Asheville metro area	Asheville	M11700	-82.57	35.61	4	407	m
+Asheville metro area	Asheville	M11700	-82.57	35.63	4	407	m
 Shanxian metro area	Shanxian	U1760	116.08	34.81	6	407	m
 Province of Avellino		R40715	14.79	40.92	9	406	
 Genesee County		R359764	-83.71	43.02	4	406	
@@ -6845,7 +6846,7 @@ Buzău County		R2355511	26.77	45.27	58	405
 Outaouais		R8100164	-75.08	45.78	76	405	
 Logone-et-Chari		R2750412	14.83	12.08	90	405	
 Niwari district		R9531113	78.67	25.31	29	405	
-Savannah metro area	Savannah	M42340	-81.31	32.15	4	405	m
+Savannah metro area	Savannah	M42340	-81.29	32.14	4	405	m
 Purwodadi metro area	Purwodadi	U5353	110.92	-7.09	56	405	m
 Ijebu Ode		R3718474	3.92	6.82	26	404	
 Odunpazarı		R1238924	30.53	39.76	7	404	
@@ -6938,7 +6939,7 @@ Ludian County		R2402646	103.55	27.20	6	398
 Dongzhi County		R3164666	117.02	30.10	6	398	
 Cajamarca Province		R1896113	-78.52	-7.16	44	398	
 Anchorage metro area	Anchorage	M11260	-149.89	61.22	4	398	m
-Beaumont metro area	Beaumont	M13140	-93.97	30.18	4	398	m
+Beaumont metro area	Beaumont	M13140	-93.99	30.16	4	398	m
 Tarn		R7442	2.11	43.91	2	397	
 Vitória da Conquista		R362423	-40.84	-14.87	5	397	
 Hirakata		R358609	135.65	34.81	18	397	
@@ -6981,7 +6982,7 @@ Diadema		R298242	-46.62	-23.69	5	393
 Botoșani County		R2256729	26.82	47.84	58	393	
 Tharaka Nithi County		R3495562	38.00	-0.30	113	393	
 Mentougou District		R2988898	116.10	39.94	6	393	
-Shreveport metro area	Shreveport	M43340	-93.55	32.33	4	393	m
+Shreveport metro area	Shreveport	M43340	-93.55	32.35	4	393	m
 Sariwon metro area	Sariwon	U6934	125.76	38.50	57	393	m
 Barmer metro area	Barmer	U3476	71.40	25.77	29	393	m
 Elazig metro area	Elazig	U8249	39.21	38.64	7	393	m
@@ -7115,8 +7116,8 @@ Orleans Parish		R1836428	-90.05	29.97	4	384
 Hengshan County		R3156146	112.86	27.24	6	384	
 Dongxiang District		R3182595	116.60	28.23	6	384	
 Nuevo Laredo Municipality		R5606099	-99.67	27.47	43	384	
-Davenport metro area	Davenport	M19340	-90.56	41.60	4	384	m
-Tallahassee metro area	Tallahassee	M45220	-84.33	30.27	4	384	m
+Davenport metro area	Davenport	M19340	-90.54	41.60	4	384	m
+Tallahassee metro area	Tallahassee	M45220	-84.32	30.24	4	384	m
 Buraydah metro area	Buraydah	U7602	43.94	26.36	112	384	m
 Forsyth County		R2528699	-80.26	36.13	4	383	
 Bariadi District		R1600761	34.50	-2.75	42	383	
@@ -7135,7 +7136,7 @@ Cotabato City		R3821368	124.25	7.22	23	383
 Capital Regional District	CRD	R2217554	-123.37	48.43	76	383	
 Talomo		R19143671	125.57	7.06	23	383	
 Jacobabad Tehsil	Jacobabad	R16412961	68.44	28.28	86	383	m
-Eugene metro area	Eugene	M21660	-122.67	43.97	4	383	m
+Eugene metro area	Eugene	M21660	-122.69	43.98	4	383	m
 Valletta metro area	Valletta	U6085	14.43	35.91	152	383	m
 Ratlam metro area	Ratlam	U3824	75.06	23.36	29	383	m
 Province of Lucca		R42614	10.52	43.85	9	382	
@@ -7218,8 +7219,8 @@ Haliliye		R1747584	38.80	37.17	7	376
 Northern Governorate		R2522303	50.48	26.12	125	376	
 Bucha Raion		R11913603	29.94	50.54	28	376	
 Huntington metro area	Huntington	M26580	-82.66	38.29	4	376	m
-Naples metro area	Naples	M34940	-81.63	26.08	4	376	m
-Ocala metro area	Ocala	M36100	-82.10	29.33	4	376	m
+Naples metro area	Naples	M34940	-81.59	26.03	4	376	m
+Ocala metro area	Ocala	M36100	-82.09	29.33	4	376	m
 嘉祥县 metro area	嘉祥县	U1735	116.39	35.45	6	376	m
 沂水县 metro area	沂水县	U1922	118.62	35.77	6	376	m
 Deux-Sèvres		R7455	-0.46	46.33	2	375	
@@ -7313,7 +7314,7 @@ Manendragarh-Chirmiri-Bharatpur district		R14769062	82.20	23.22	29	370
 Mingshui County		R2755370	125.90	47.18	6	370	
 Lengshuijiang		R3070605	111.43	27.69	6	370	
 Aguata		R3715506	7.10	6.01	26	370	
-Atlantic City metro area	Atlantic City	M12100	-74.65	39.37	4	370	m
+Atlantic City metro area	Atlantic City	M12100	-74.68	39.35	4	370	m
 Sirsa metro area	Sirsa	U3591	75.06	29.56	29	370	m
 City of Leicester		R162353	-1.13	52.63	21	369	
 Karasunsky District		R916830	39.00	45.03	0	369	
@@ -7322,7 +7323,7 @@ Malmö Municipality	Malmö	R935416	13.02	55.56	35	369	m
 Ouham Prefecture		R2954787	18.00	7.00	126	369	
 Mianning County		R2786743	102.17	28.55	6	369	
 Sovetsky raion, Krasnoyarsk		R5854093	92.98	56.07	0	369	
-Peoria metro area	Peoria	M37900	-89.47	40.74	4	369	m
+Peoria metro area	Peoria	M37900	-89.46	40.75	4	369	m
 Bankura metro area	Bankura	U5119	87.06	23.24	29	369	m
 Haimen metro area	Haimen	U2341	121.22	31.92	6	369	m
 Kafanchan metro area	Kafanchan	U6767	8.32	9.60	26	369	m
@@ -7384,7 +7385,7 @@ Cabuyao		R1552431	121.12	14.28	23	365
 Mambéré-Kadéï		R2954783	16.00	4.50	126	365	
 Aïn Sebaâ – Hay Mohammadi		R4742974	-7.54	33.60	46	365	
 Gakenke District		R1711192	29.78	-1.70	71	365	
-Hickory metro area	Hickory	M25860	-81.46	35.83	4	365	m
+Hickory metro area	Hickory	M25860	-81.45	35.85	4	365	m
 Gaborone metro area	Gaborone	U407	25.91	-24.66	77	365	m
 Ipswich metro area	Ipswich	U8472	1.14	52.11	21	365	m
 Gütersloh		R62379	8.33	51.92	3	364	
@@ -7604,7 +7605,7 @@ Malvinas Argentinas Partido		R2430452	-58.63	-34.45	24	351
 Horry County		R2532510	-78.98	33.91	4	351	
 Mukdahan		R2934603	104.73	16.55	79	351	
 Lubbock metro area	Lubbock	M31180	-101.84	33.59	4	351	m
-Myrtle Beach metro area	Myrtle Beach	M34820	-79.18	33.96	4	351	m
+Myrtle Beach metro area	Myrtle Beach	M34820	-79.17	33.93	4	351	m
 Safi metro area	Safi	U6253	-9.22	32.30	46	351	m
 Junagadh metro area	Junagadh	U3490	70.47	21.56	29	351	m
 Hamburg-Mitte		R3132918	9.93	53.56	3	350	
@@ -7789,8 +7790,8 @@ Tanza		R1491111	120.85	14.39	23	339
 Fatick Department		R12989767	-16.41	14.33	108	339	
 Chemba District		R13015748	35.69	-5.34	42	339	
 Malmö		R10663667	13.00	55.58	35	339	p
-Gainesville metro area	Gainesville	M23540	-82.62	29.56	4	339	m
-Rockford metro area	Rockford	M40420	-89.14	42.32	4	339	m
+Gainesville metro area	Gainesville	M23540	-82.65	29.55	4	339	m
+Rockford metro area	Rockford	M40420	-89.14	42.31	4	339	m
 Pangkalpinang metro area	Pangkalpinang	U5319	106.11	-2.10	56	339	m
 Tambov metro area	Tambov	U7441	41.44	52.73	0	339	m
 Shivpuri metro area	Shivpuri	U4071	77.66	25.43	29	339	m
@@ -7923,7 +7924,7 @@ Dabu County		R3233736	116.69	24.36	6	331
 Jiangling County		R2709807	112.41	30.03	6	331	
 Hisor District (Tajikistan)		R3281935	68.55	38.53	39	331	
 San Salvador		R6462027	-89.19	13.70	121	331	p
-Boulder metro area	Boulder	M14500	-105.41	40.02	4	331	m
+Boulder metro area	Boulder	M14500	-105.40	40.02	4	331	m
 Saga metro area	Saga	U5815	130.30	33.26	18	331	m
 Ribeirão das Neves		R368780	-44.09	-19.77	5	330	
 São Vicente		R297995	-46.39	-23.97	5	330	
@@ -7956,7 +7957,7 @@ Hurungwe		R7857103	29.59	-16.41	166	329
 Sanmin District		R2106383	120.33	22.66	53	329	
 Merangin		R13758060	102.13	-2.07	56	329	
 Columbus metro area	Columbus	M17980	-84.76	32.33	4	329	m
-Greeley metro area	Greeley	M24540	-104.61	40.28	4	329	m
+Greeley metro area	Greeley	M24540	-104.64	40.27	4	329	m
 Satara metro area	Satara	U3906	74.02	17.69	29	329	m
 Spartanburg County		R1357015	-81.99	34.93	4	328	
 Aral		R2748887	81.26	40.52	6	328	
@@ -7974,7 +7975,7 @@ Baarin Left Banner		R2753353	119.38	43.98	6	328
 Gouré Department		R3218897	10.27	13.98	98	328	
 Khowai district		R9519814	91.67	23.99	29	328	
 Göttingen district		R6679859	9.92	51.50	3	328	
-Green Bay metro area	Green Bay	M24580	-88.14	44.85	4	328	m
+Green Bay metro area	Green Bay	M24580	-88.00	44.75	4	328	m
 Amethi metro area	Amethi	U4590	81.81	26.16	29	328	m
 Mons metro area	Mons	U359	3.87	50.47	47	328	m
 Aberdeen metro area	Aberdeen	U8426	-2.10	57.15	21	328	m
@@ -8027,7 +8028,7 @@ Durham County		R2528696	-78.87	36.04	4	325
 Enbekshi District		R5551117	69.60	42.30	30	325	
 Kaluga		R1926754	36.27	54.53	0	325	
 arrondissement of Lorient		R1652956	-3.25	47.83	2	325	
-South Bend metro area	South Bend	M43780	-86.22	41.69	4	325	m
+South Bend metro area	South Bend	M43780	-86.24	41.67	4	325	m
 Dandong metro area	Dandong	U6890	124.41	40.11	57	325	m
 Kielce metro area	Kielce	U7335	20.66	50.90	15	325	m
 Ann Arbor metro area	Ann Arbor	U8685	-83.73	42.28	4	325	m
@@ -8118,7 +8119,7 @@ Liulin County		R3263820	110.90	37.43	6	321
 Doctor Manuel Belgrano Department		R3558182	-65.33	-24.17	24	321	
 Al-Hawiga District		R11069463	43.77	35.32	102	321	
 Sinjhoro Taluka		R16420778	68.80	26.02	86	321	
-Clarksville metro area	Clarksville	M17300	-87.44	36.67	4	321	m
+Clarksville metro area	Clarksville	M17300	-87.44	36.66	4	321	m
 Mannheim		R62691	8.47	49.49	3	320	p
 Suzano		R298085	-46.31	-23.54	5	320	
 Winnie Madikizela-Mandela Local Municipality		R88487	29.40	-31.57	11	320	
@@ -8405,7 +8406,7 @@ Sariwon		R5455246	125.76	38.50	57	308	p
 Le'an County		R3182598	115.83	27.38	6	308	
 Samarra District		R11065730	43.41	34.26	102	308	
 Tai Po District	TP	R9159737	114.16	22.45	6	308	
-Kingsport metro area	Kingsport	M28700	-82.66	36.52	4	308	m
+Kingsport metro area	Kingsport	M28700	-82.65	36.51	4	308	m
 Krishnagiri metro area	Krishnagiri	U4659	78.21	12.53	29	308	m
 Tlemcen metro area	Tlemcen	U38	-1.31	34.93	16	308	m
 Madhubani metro area	Madhubani	U5006	86.09	26.37	29	308	m
@@ -8481,7 +8482,7 @@ Binagadi raion		R11825936	49.82	40.48	127	304
 Maktaaral District		R3407205	68.58	40.75	30	304	
 Chibombo District		R10663281	27.73	-14.83	150	304	
 Rosselló		R13433228	2.82	42.67	2	304	
-Kennewick metro area	Kennewick	M28420	-119.01	46.37	4	304	m
+Kennewick metro area	Kennewick	M28420	-119.01	46.36	4	304	m
 Udupi metro area	Udupi	U4154	74.74	13.36	29	304	m
 Cabo Frio metro area	Cabo Frio	U657	-42.02	-22.88	5	304	m
 Pittsburgh		R188553	-80.00	40.44	4	303	p
@@ -9490,7 +9491,7 @@ Yakima County		R1153323	-120.74	46.46	4	257
 Kyivskyi Raion		R2944314	30.73	46.40	28	257	
 Unguja North Region		R1614022	39.33	-5.92	42	257	
 Municipio VI		R1462351	12.63	41.87	9	257	
-Winston-Salem		R180101	-80.26	36.10	4	257	
+Winston-Salem		R180101	-80.26	36.10	4	257	p
 Burdur Province		R2319368	30.08	37.42	7	257	
 City of Derby		R142308	-1.47	52.92	21	257	
 Irving		R5748832	-96.95	32.81	4	257	

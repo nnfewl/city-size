@@ -41,7 +41,8 @@ describe('metro-area outlines', () => {
     // Drawn by us from the Census definition: Los Angeles County + Orange County.
     expect(la[2]).toBe('M31080');
     const km2 = outlineArea(shard(shardOf(la[2]))[la[2]].outline) / 1e6;
-    expect(km2).toBeGreaterThan(13_000);
-    expect(km2).toBeLessThan(16_000); // the city alone is ~1,300 km²
+    // Land only (Census outlines stop at the shore): the Census gives ~12,560 km² of land.
+    expect(km2).toBeGreaterThan(12_000);
+    expect(km2).toBeLessThan(13_500); // the city alone is ~1,300 km²
   });
 });

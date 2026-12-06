@@ -2,14 +2,19 @@
 Draw metro areas ourselves from their official definitions: a metro area is a list of counties
 (or municipalities), so its outline is the union of theirs.
 
-United States: Metropolitan Statistical Areas, US Census Bureau delineation file (public domain):
+United States: Metropolitan Statistical Areas, US Census Bureau (public domain), 2023:
+    the delineation file (which counties make up each metro area)
     https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx
-County outlines from OpenStreetMap (via Nominatim), matched by FIPS code through Wikidata.
+    the cartographic county outlines, trimmed at the shoreline (no lake or sea in Chicago's area)
+    https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip
+County populations from Wikidata, by FIPS code (cached in the work dir).
 
-Needs shapely (scripts/requirements.txt). Everything fetched is cached in the work dir.
+Needs shapely and pyshp (scripts/requirements.txt).
 """
-import csv, json, os, re, time, urllib.parse, urllib.request, zipfile
+import csv, os, re, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
+
+import shapefile
 
 from shapely.geometry import MultiPolygon, Polygon, shape
 from shapely.ops import unary_union
@@ -17,9 +22,7 @@ from shapely.ops import unary_union
 UA = {'User-Agent': 'city-size-build/0.1 (official metros)'}
 NS = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
 COUNTIES_Q = 'SELECT ?fips ?osm ?pop WHERE { ?c wdt:P882 ?fips ; wdt:P402 ?osm . OPTIONAL { ?c wdt:P1082 ?pop } }'
-# Consolidated city-counties: Wikidata links OSM to the city item only (same boundary; checked
-# against the relation's nist:fips_code).
-COUNTY_OSM_EXTRA = {'08031': 'R1411339', '06075': 'R111968'}  # Denver, San Francisco
+# Consolidated city-counties Wikidata gives no population under the county's FIPS code.
 COUNTY_POP_EXTRA = {'08031': 715_522, '06075': 873_965}  # 2020 Census
 SIMPLIFY_DEG = 0.004  # ~400 m: county lines stay recognisable, files stay small
 
@@ -48,43 +51,24 @@ def us_msas(xlsx):
     return out
 
 
-def _county_osm(work):
+def _county_pop(work):
     path = os.path.join(work, 'us-counties.csv')
     if not os.path.exists(path):
         url = 'https://query.wikidata.org/sparql?' + urllib.parse.urlencode({'query': COUNTIES_Q})
         with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, 'Accept': 'text/csv'}), timeout=300) as r:
             open(path, 'wb').write(r.read())
-    osm, pop = dict(COUNTY_OSM_EXTRA), dict(COUNTY_POP_EXTRA)
+    pop = dict(COUNTY_POP_EXTRA)
     for r in csv.DictReader(open(path, encoding='utf-8')):
-        if r['osm'].isdigit() and re.fullmatch(r'\d{5}', r['fips']):
-            osm.setdefault(r['fips'], f"R{r['osm']}")
-            if r['pop']:
-                pop[r['fips']] = max(pop.get(r['fips'], 0), float(r['pop']))
-    return osm, pop
+        if re.fullmatch(r'\d{5}', r['fips']) and r['pop']:
+            pop[r['fips']] = max(pop.get(r['fips'], 0), float(r['pop']))
+    return pop
 
 
-def _outlines(ids, work):
-    """OSM relation → GeoJSON geometry, from Nominatim (50 per request, 1 request/second), cached."""
-    cache_dir = os.path.join(work, 'osm-outlines')
-    os.makedirs(cache_dir, exist_ok=True)
-    have = lambda i: os.path.exists(os.path.join(cache_dir, f'{i}.json'))
-    missing = [i for i in ids if not have(i)]
-    for k in range(0, len(missing), 50):
-        batch = missing[k : k + 50]
-        url = 'https://nominatim.openstreetmap.org/lookup?' + urllib.parse.urlencode(
-            {'osm_ids': ','.join(batch), 'format': 'jsonv2', 'polygon_geojson': 1, 'polygon_threshold': 0.001}
-        )
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-            items = json.load(r)
-        for it in items:
-            if it.get('osm_type') == 'relation':
-                json.dump(it.get('geojson'), open(os.path.join(cache_dir, f"R{it['osm_id']}.json"), 'w'))
-        for i in batch:  # remember misses too
-            if not have(i):
-                json.dump(None, open(os.path.join(cache_dir, f'{i}.json'), 'w'))
-        time.sleep(1.1)
-        print(f'  outlines {min(k + 50, len(missing))}/{len(missing)}', flush=True)
-    return {i: json.load(open(os.path.join(cache_dir, f'{i}.json'))) for i in ids}
+def census_counties(shp_zip):
+    """FIPS (GEOID) → county shape (lng/lat, NAD83 ≈ WGS84 at this scale)."""
+    reader = shapefile.Reader(shp_zip)
+    geoid = [f[0] for f in reader.fields[1:]].index('GEOID')
+    return {sr.record[geoid]: shape(sr.shape.__geo_interface__) for sr in reader.iterShapeRecords()}
 
 
 def _rings(geom):
@@ -99,22 +83,21 @@ def _rings(geom):
     return out
 
 
-def build_us(xlsx, work, min_pop=300_000):
+def build_us(xlsx, shp_zip, work, min_pop=300_000):
     """US metro areas of min_pop+ people, each drawn as the union of its counties' outlines."""
     msas = us_msas(xlsx)
-    osm, pop = _county_osm(work)
+    pop = _county_pop(work)
+    counties = census_counties(shp_zip)
     big = {code: m for code, m in msas.items() if sum(pop.get(f, 0) for f in m['counties']) >= min_pop}
-    ids = sorted({osm[f] for m in big.values() for f in m['counties'] if f in osm})
-    geoms = _outlines(ids, work)
     out, skipped = [], []
     for code, m in big.items():
-        parts = [geoms.get(osm.get(f)) for f in m['counties']]
+        parts = [counties.get(f) for f in m['counties']]
         if not all(parts):  # a county we can't draw: drawing the rest would be a wrong outline
             skipped.append(m['title'])
             continue
-        union = unary_union([shape(g).buffer(0) for g in parts]).simplify(SIMPLIFY_DEG, preserve_topology=True)
+        union = unary_union([g.buffer(0) for g in parts]).simplify(SIMPLIFY_DEG, preserve_topology=True)
         city = re.split(r'[-,]', m['title'])[0].strip()
         state = m['title'].rsplit(',', 1)[1].strip().split('-')[0]
         out.append({'id': f'M{code}', 'title': m['title'], 'city': city, 'state': state, 'pop': int(sum(pop.get(f, 0) for f in m['counties'])), 'outline': _rings(union)})
-    print(f'US: {len(out)} metro areas drawn from {len(ids)} county outlines; skipped (county outline missing): {skipped}')
+    print(f'US: {len(out)} metro areas drawn from Census county outlines; skipped (county missing): {skipped}')
     return out

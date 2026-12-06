@@ -5,7 +5,7 @@ Build src/data/places.tsv: the in-browser search index (see src/place-index.ts).
 Every Wikidata item with 200,000+ people, an OpenStreetMap relation (P402) and a location,
 plus every sovereign state. Wikidata is CC0. Run from the repo root:
 
-    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx] [--fua GHS_FUA_….gpkg]
+    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip] [--fua GHS_FUA_….gpkg]
 
 Downloads go to workdir (default: a temp dir) and are reused if present. Five SPARQL queries, about a minute.
 
@@ -108,7 +108,7 @@ def main():
         del args[i : i + 2]
         return value
 
-    fua, us_xlsx = option('--fua'), option('--us-metros')
+    fua, us_xlsx, us_shp = option('--fua'), option('--us-metros'), option('--us-counties')
     work = args[0] if args else tempfile.mkdtemp(prefix='places-')
     rows = sparql(PLACES_Q, os.path.join(work, 'places.csv'))
     countries = {qid(r['item']) for r in sparql(COUNTRIES_Q, os.path.join(work, 'countries.csv'))}
@@ -186,7 +186,7 @@ def main():
     if us_xlsx:
         import official_metros
 
-        drawn = official_metros.build_us(us_xlsx, work)
+        drawn = official_metros.build_us(us_xlsx, us_shp, work)
         add_drawn_metros(drawn, 'United States', seen, metros, shards, country_index, country_names)
     if fua:
         add_urban_areas(urban_areas.read(fua), seen, qid_of, metros, cores, shards)

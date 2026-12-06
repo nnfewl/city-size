@@ -1,1 +1,2 @@
 shapely>=2
+pyshp>=2

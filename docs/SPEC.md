@@ -162,8 +162,8 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
   (Community of Madrid, Metropolitan City of Rome, Istanbul Province);
 - **drawn by us** from official definitions where a country publishes them: the United States'
   Metropolitan Statistical Areas (Census Bureau, 2023) are lists of counties, so each metro is
-  the union of its counties' OSM outlines (Los Angeles = LA County + Orange County). Ids "M" +
-  CBSA code; `scripts/official_metros.py`, run with `--us-metros list1_2023.xlsx` (needs shapely:
+  the union of its counties' Census outlines (Los Angeles = LA County + Orange County). Ids "M" +
+  CBSA code; `scripts/official_metros.py`, run with `--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip` (needs shapely and pyshp:
   `python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt`);
 - else the GHSL Functional Urban Area (the city and its commuting zone), when it holds
   25%+ more people than the city: ids "U…", outlines bundled in `src/data/urban/` (32 shards,
