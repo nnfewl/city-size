@@ -104,17 +104,23 @@ export function translateOutline(o: Outline, from: LngLat, to: LngLat): Outline 
   );
 }
 
+/** Web Mercator northing, metres (before scale correction). */
+const mercY = (lat: number) => EARTH_RADIUS * Math.log(Math.tan(Math.PI / 4 + toRad(Math.max(-85, Math.min(85, lat))) / 2));
+
 /**
- * Ground box, centred on `anchor`, that holds the whole mainland (metres): twice its farthest
- * reach east-west and north-south. Panes centre on the anchor, so this is what must fit.
+ * Box, centred on `anchor`, that holds the whole mainland on screen, in metres at the anchor's
+ * scale (divide by m/px for pixels). Measured in Mercator, as the pane draws it: far from the
+ * anchor's latitude a shape is drawn bigger than its ground size (Greenland's north end ~3×).
  */
 export function extentAround(o: Outline, anchor: LngLat): { width: number; height: number } {
+  const k = Math.cos(toRad(anchor[1]));
+  const y0 = mercY(anchor[1]);
   let east = 0;
   let north = 0;
   for (const ring of mainPolygon(o))
     for (const [lng, lat] of ring) {
-      east = Math.max(east, Math.abs(toRad(lng - anchor[0]) * EARTH_RADIUS * Math.cos(toRad(lat))));
-      north = Math.max(north, Math.abs(toRad(lat - anchor[1]) * EARTH_RADIUS));
+      east = Math.max(east, Math.abs(toRad(lng - anchor[0]) * EARTH_RADIUS * k));
+      north = Math.max(north, Math.abs(mercY(lat) - y0) * k);
     }
   return { width: 2 * east, height: 2 * north };
 }

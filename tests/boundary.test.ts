@@ -94,8 +94,23 @@ describe('fitScale and groundSize', () => {
     const o: Outline = [[sq(0, 0, 1, 1)]];
     const centred = extentAround(o, [0.5, 0.5]);
     const corner = extentAround(o, [0, 0]);
-    expect(corner.height / centred.height).toBeCloseTo(2, 6);
+    expect(corner.height / centred.height).toBeCloseTo(2, 2);
     expect(corner.width / centred.width).toBeCloseTo(2, 2);
+  });
+
+  it('extentAround measures as Mercator draws: the poleward side is stretched', () => {
+    // 60-84°N around 72°N: the ground half-heights are equal, but on screen the north half is far taller.
+    const o: Outline = [[sq(-50, 60, -20, 84)]];
+    const e = extentAround(o, [-35, 72]);
+    const rad = (d: number) => (d * Math.PI) / 180;
+    const y = (lat: number) => Math.log(Math.tan(Math.PI / 4 + rad(lat) / 2));
+    const k = Math.cos(rad(72));
+    // Twice the farther (northern) reach, in metres at 72°N's scale: 1.63× the ground height.
+    expect(e.height / (2 * k * (y(84) - y(72)) * 6378137)).toBeCloseTo(1, 6);
+    expect(e.height / (rad(24) * 6378137)).toBeCloseTo(1.63, 2);
+    // Near the equator Mercator is almost true to the ground.
+    const eq = extentAround([[sq(0, -1, 1, 1)]], [0.5, 0]);
+    expect(eq.height / ((2 * Math.PI) / 180 * 6378137)).toBeCloseTo(1, 3);
   });
 
   it('measures the mainland in metres', () => {

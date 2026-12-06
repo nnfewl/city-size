@@ -1,5 +1,5 @@
 import type { Map as MlMap } from 'maplibre-gl';
-import { distanceMeters } from '../scale';
+import { distanceMeters, metersPerPixel } from '../scale';
 import type { LngLat, PlaceLabel } from '../state';
 import { formatLatLng } from './format';
 import { h, svg } from './dom';
@@ -7,6 +7,8 @@ import { icons } from './icons';
 
 /** Beyond this distance from where a name was searched, the name no longer describes the view. */
 export const STALE_AFTER_M = 15_000;
+/** …or this many screen pixels, whichever is more: 150 km is nothing when the view spans a continent. */
+export const STALE_AFTER_PX = 80;
 
 export function formatDistance(m: number): string {
   if (m < 10_000) return `${(m / 1000).toFixed(1)} km`;
@@ -58,12 +60,17 @@ export class Plate {
     this.render();
   }
 
+  private staleAfter(): number {
+    const c = this.map.getCenter();
+    return Math.max(STALE_AFTER_M, STALE_AFTER_PX * metersPerPixel(this.map.getZoom(), c.lat));
+  }
+
   /** The label's name if the map is still at that place, else undefined. */
   get currentPlaceName(): string | undefined {
     if (!this.label) return undefined;
     const c = this.map.getCenter();
     const a = this.label.anchor;
-    return !a || distanceMeters(a, [c.lng, c.lat]) <= STALE_AFTER_M ? this.label.name : undefined;
+    return !a || distanceMeters(a, [c.lng, c.lat]) <= this.staleAfter() ? this.label.name : undefined;
   }
 
   setLabel(label: PlaceLabel | undefined): void {
@@ -91,7 +98,7 @@ export class Plate {
 
     const anchor = this.label?.anchor;
     const away = anchor ? distanceMeters(anchor, center) : 0;
-    const stale = away > STALE_AFTER_M;
+    const stale = away > this.staleAfter();
     this.titleEl.classList.toggle('is-stale', stale);
     this.recentreBtn.hidden = !stale;
     const detail = stale ? `${formatDistance(away)} from ${this.label!.name}` : (this.label?.detail ?? '');
