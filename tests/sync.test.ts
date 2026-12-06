@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import type { Pane } from '../src/pane';
 import { displacementMeters, metersPerPixel, zoomFor } from '../src/scale';
-import { computeSync, fitScale } from '../src/sync';
+import { Store, type ViewState } from '../src/state';
+import { computeSync, fitScale, Sync } from '../src/sync';
 
 const SYD: [number, number] = [151.2093, -33.8688];
 const VAN: [number, number] = [-123.1207, 49.2827];
@@ -36,6 +38,60 @@ describe('computeSync', () => {
     expect(r.followers[0].zoom).toBeCloseTo(19, 9);
     expect(r.driverZoom).toBeCloseTo(18, 0);
     expect(metersPerPixel(r.driverZoom!, oslo[1])).toBeCloseTo(r.metersPerPixel, 9);
+  });
+});
+
+describe('style zoom limit', () => {
+  it('computeSync clamps to a lower max zoom (satellite stops at 15)', () => {
+    const r = computeSync({ prevDriverCenter: SYD, driverCenter: SYD, driverZoom: 17, followerCenters: [VAN], linked: true, maxZoom: 15 });
+    // Sydney is the lower latitude, so it hits the limit first: it sits at exactly 15.
+    expect(r.driverZoom).toBeCloseTo(15, 9);
+    expect(r.metersPerPixel).toBeCloseTo(metersPerPixel(15, SYD[1]), 9);
+    expect(r.followers[0].zoom).toBeLessThan(15);
+  });
+
+  /** A pane whose map remembers jumps and its zoom limit. */
+  const fakePane = (index: number, center: [number, number], zoom: number) => {
+    const state = { center, zoom, maxZoom: 19 };
+    const map = {
+      on: vi.fn(),
+      getCenter: () => ({ lng: state.center[0], lat: state.center[1] }),
+      getZoom: () => state.zoom,
+      setMaxZoom: (z: number) => {
+        state.maxZoom = z;
+        state.zoom = Math.min(state.zoom, z);
+      },
+      jumpTo: (o: { center?: [number, number]; zoom?: number }) => {
+        if (o.center) state.center = o.center;
+        if (o.zoom !== undefined) state.zoom = Math.min(o.zoom, state.maxZoom);
+      },
+    };
+    return { pane: { index, map } as unknown as Pane, state };
+  };
+
+  const setup = (zoom: number) => {
+    const mpp = metersPerPixel(zoom, SYD[1]);
+    const a = fakePane(0, SYD, zoom);
+    const b = fakePane(1, VAN, zoomFor(mpp, VAN[1]));
+    const state: ViewState = { metersPerPixel: mpp, linked: true, styleId: 'satellite', rings: false, panes: [{ center: SYD }, { center: VAN }] };
+    const store = new Store(state);
+    return { sync: new Sync([a.pane, b.pane], store), store, a, b };
+  };
+
+  it('Sync.setMaxZoom pulls both panes back to the same true scale', () => {
+    const { sync, store, a, b } = setup(18);
+    expect(sync.setMaxZoom(15)).toBe(true);
+    expect(a.state.maxZoom).toBe(15);
+    expect(a.state.zoom).toBeCloseTo(15, 9);
+    expect(metersPerPixel(b.state.zoom, VAN[1])).toBeCloseTo(store.state.metersPerPixel, 9);
+    expect(store.state.metersPerPixel).toBeCloseTo(metersPerPixel(15, SYD[1]), 9);
+  });
+
+  it('Sync.setMaxZoom leaves the view alone when already within the limit', () => {
+    const { sync, store } = setup(12);
+    const before = store.state.metersPerPixel;
+    expect(sync.setMaxZoom(15)).toBe(false);
+    expect(store.state.metersPerPixel).toBe(before);
   });
 });
 

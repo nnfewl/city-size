@@ -8,13 +8,17 @@ export type StyleMeta = {
   label: string;
   /** Chrome theme that reads best over this base map. */
   theme: 'light' | 'dark';
+  /** Deepest useful zoom, when the imagery runs out before the app's own limit. */
+  maxZoom?: number;
 };
 
 export const STYLES: readonly StyleMeta[] = [
   { id: 'streets', label: 'Streets', theme: 'light' },
   { id: 'light', label: 'Light', theme: 'light' },
   { id: 'dark', label: 'Dark', theme: 'dark' },
-  { id: 'satellite', label: 'Satellite', theme: 'dark' },
+  // Sentinel-2 is 10 m a pixel. Zoom 15 is 2.4-3.4 m a screen pixel at city latitudes:
+  // past ~3x magnification the image is only blur, so stop there.
+  { id: 'satellite', label: 'Satellite', theme: 'dark', maxZoom: 15 },
   { id: 'terrain', label: 'Terrain', theme: 'light' },
 ];
 
@@ -35,7 +39,8 @@ const VECTOR_STYLE_URL: Record<'streets' | 'light' | 'dark', string> = {
    2018+ mosaics are CC BY-NC-SA: fine for personal use. If this goes commercial,
    switch to the 2016 mosaic (CC BY) or paid imagery. */
 export const SATELLITE_YEAR = 2025;
-export const SATELLITE_MAX_ZOOM = 14;
+/** The mosaic's deepest tile level (256 px tiles, ~10 m); MapLibre overzooms past it. */
+const MOSAIC_MAX_ZOOM = 14;
 const SATELLITE_TILES = `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-${SATELLITE_YEAR}_3857/default/g/{z}/{y}/{x}.jpg`;
 const SATELLITE_ATTRIBUTION =
   `<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless - https://s2maps.eu</a> ` +
@@ -91,7 +96,7 @@ function buildSatellite(liberty: StyleSpecification): StyleSpecification {
         type: 'raster',
         tiles: [SATELLITE_TILES],
         tileSize: 256,
-        maxzoom: SATELLITE_MAX_ZOOM,
+        maxzoom: MOSAIC_MAX_ZOOM,
         attribution: SATELLITE_ATTRIBUTION,
       },
       ...sources,

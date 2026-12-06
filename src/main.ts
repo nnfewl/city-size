@@ -3,7 +3,7 @@ import '@fontsource-variable/geist-mono';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import './maplibre-setup';
-import { createPane } from './pane';
+import { createPane, MAX_ZOOM, MIN_ZOOM } from './pane';
 import { metersPerPixel, zoomFor } from './scale';
 import { bindUrl, parseHash, Store, type ViewState } from './state';
 import { DEFAULT_STYLE, isStyleId, resolveStyle, STYLES, styleMeta, type StyleId } from './styles';
@@ -33,10 +33,12 @@ const DEFAULT_STATE: ViewState = {
   ],
 };
 
+const maxZoomFor = (id: StyleId) => styleMeta(id).maxZoom ?? MAX_ZOOM;
+
 const parsed = parseHash(location.hash, DEFAULT_STATE, isStyleId);
 const store = new Store({
   ...parsed,
-  metersPerPixel: fitScale(parsed.metersPerPixel, parsed.panes.map((p) => p.center[1])),
+  metersPerPixel: fitScale(parsed.metersPerPixel, parsed.panes.map((p) => p.center[1]), MIN_ZOOM, maxZoomFor(parsed.styleId)),
 });
 bindUrl(store);
 const appEl = document.getElementById('app')!;
@@ -57,9 +59,11 @@ const panes = store.state.panes.map(({ center }, index) =>
     center,
     zoom: zoomFor(store.state.metersPerPixel, center[1]),
     style: initialStyle,
+    maxZoom: maxZoomFor(store.state.styleId),
   }),
 );
 const sync = new Sync(panes, store);
+sync.setMaxZoom(maxZoomFor(store.state.styleId));
 
 // Pane cards follow the store. Recentre jumps a pane back to its named place (that pane only).
 panes.forEach((p, i) => (p.plate.onRecentre = (anchor) => sync.reposition([{ index: i, center: anchor }])));
@@ -140,6 +144,7 @@ async function pickStyle(id: StyleId) {
     if (req !== styleRequest) return; // a newer pick won
     panes.forEach((p) => p.map.setStyle(style, { diff: false }));
     store.update({ styleId: id });
+    if (sync.setMaxZoom(maxZoomFor(id))) toast(`${styleMeta(id).label} imagery stops at 10 m a pixel: zoomed out to its limit`, 2600);
     applyTheme(id);
     renderNotes();
   } catch {

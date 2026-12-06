@@ -22,10 +22,11 @@ type PaneOptions = {
   center: [number, number];
   zoom: number;
   style: StyleSpecification | string;
+  maxZoom?: number;
 };
 
 /** Create one map pane: north-up, flat, with a metric ruler. */
-export function createPane({ index, parent, center, zoom, style }: PaneOptions): Pane {
+export function createPane({ index, parent, center, zoom, style, maxZoom = MAX_ZOOM }: PaneOptions): Pane {
   const root = document.createElement('section');
   root.className = 'pane';
   root.dataset.pane = String(index);
@@ -44,7 +45,7 @@ export function createPane({ index, parent, center, zoom, style }: PaneOptions):
     center,
     zoom,
     minZoom: MIN_ZOOM,
-    maxZoom: MAX_ZOOM,
+    maxZoom,
     // §7: rotation and tilt break the same-scale guarantee.
     bearing: 0,
     pitch: 0,

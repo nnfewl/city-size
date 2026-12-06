@@ -20,6 +20,8 @@ export type SyncInput = {
   driverZoom: number;
   followerCenters: LngLat[];
   linked: boolean;
+  /** Deepest zoom any pane may use (the active style's limit). */
+  maxZoom?: number;
 };
 
 export type SyncResult = {
@@ -30,13 +32,13 @@ export type SyncResult = {
 };
 
 /** Pure driver → follower step (spec §6). */
-export function computeSync({ prevDriverCenter, driverCenter, driverZoom, followerCenters, linked }: SyncInput): SyncResult {
+export function computeSync({ prevDriverCenter, driverCenter, driverZoom, followerCenters, linked, maxZoom = MAX_ZOOM }: SyncInput): SyncResult {
   const driverLat = clampLat(driverCenter[1]);
   const { dx, dy } = displacementMeters(prevDriverCenter, [driverCenter[0], driverLat]);
   const centers = followerCenters.map((c) => (linked ? offsetByMeters(c, dx, dy) : c));
 
   const raw = metersPerPixel(driverZoom, driverLat);
-  const mpp = fitScale(raw, [driverLat, ...centers.map((c) => c[1])]);
+  const mpp = fitScale(raw, [driverLat, ...centers.map((c) => c[1])], MIN_ZOOM, maxZoom);
   const clamped = Math.abs(mpp - raw) > raw * 1e-12;
 
   return {
@@ -55,6 +57,7 @@ const centerOf = (map: MlMap): LngLat => {
 export class Sync {
   private isSyncing = false;
   private last: LngLat[];
+  private maxZoom = MAX_ZOOM;
 
   constructor(
     private panes: Pane[],
@@ -79,6 +82,7 @@ export class Sync {
       driverZoom: driver.getZoom(),
       followerCenters: followers.map((p) => this.last[p.index]),
       linked: this.store.state.linked,
+      maxZoom: this.maxZoom,
     });
 
     this.apply(() => {
@@ -97,9 +101,21 @@ export class Sync {
    */
   reposition(moves: { index: number; center: LngLat }[]): void {
     for (const m of moves) this.last[m.index] = [m.center[0], clampLat(m.center[1])];
-    const mpp = fitScale(this.store.state.metersPerPixel, this.last.map((c) => c[1]));
+    const mpp = fitScale(this.store.state.metersPerPixel, this.last.map((c) => c[1]), MIN_ZOOM, this.maxZoom);
     this.apply(() => this.panes.forEach((p) => p.map.jumpTo({ center: this.last[p.index], zoom: zoomFor(mpp, this.last[p.index][1]) })));
     this.commit(mpp);
+  }
+
+  /**
+   * Change the deepest zoom (per style). If the panes are past it, the shared scale is
+   * pulled back so every pane stays at the same true scale. Returns true when it was.
+   */
+  setMaxZoom(maxZoom: number): boolean {
+    const before = this.store.state.metersPerPixel;
+    this.maxZoom = maxZoom;
+    this.apply(() => this.panes.forEach((p) => p.map.setMaxZoom(maxZoom)));
+    this.reposition([]);
+    return this.store.state.metersPerPixel > before * (1 + 1e-9);
   }
 
   /** Re-read every pane after the maps settle (e.g. on first load). */
