@@ -16,12 +16,14 @@ export type IndexedPlace = {
   center: LngLat;
   country?: string;
   population: number;
-  isCountry: boolean;
+  /** metro: the whole city people mean (Greater Paris); core: the city proper inside one (Paris, 105 km²). */
+  role: 'country' | 'metro' | 'core' | 'place';
 };
 
 /**
  * One place per line, tab-separated:
- * name, aliases (";"), OSM id (R…), lng, lat, country index, population in thousands, "c" if a country.
+ * name, aliases (";"), OSM id (R…), lng, lat, country index, population in thousands, and a role:
+ * "c" country, "m" whole city (curated, scripts/metros.json), "p" the city proper inside one.
  * The first line lists the country names, also tab-separated.
  */
 export function parseIndex(text: string): IndexedPlace[] {
@@ -30,7 +32,7 @@ export function parseIndex(text: string): IndexedPlace[] {
   const out: IndexedPlace[] = [];
   for (const line of lines) {
     const [name, aliasField, osm, lng, lat, c, pop, flag] = line.split('\t');
-    if (!name || !/^[RW]\d+$/.test(osm ?? '')) continue;
+    if (!name || !/^[RWU]\d+$/.test(osm ?? '')) continue;
     const aliases = aliasField ? aliasField.split(';') : [];
     out.push({
       name,
@@ -40,7 +42,7 @@ export function parseIndex(text: string): IndexedPlace[] {
       center: [Number(lng), Number(lat)],
       country: c ? countries[Number(c)] : undefined,
       population: (Number(pop) || 0) * 1000,
-      isCountry: flag === 'c',
+      role: flag === 'c' ? 'country' : flag === 'm' ? 'metro' : flag === 'p' ? 'core' : 'place',
     });
   }
   return out;
@@ -68,12 +70,13 @@ export function nearPrefix(q: string, word: string): boolean {
 
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 
-export function toIndexResult(p: IndexedPlace): SearchResult {
+export function toIndexResult(p: IndexedPlace, score?: number): SearchResult {
   return {
     id: p.osm,
     center: p.center,
-    label: { name: p.name, detail: p.isCountry ? undefined : p.country, anchor: p.center, osm: p.osm },
-    kind: p.isCountry ? 'country' : `${compact.format(p.population)} people`,
+    label: { name: p.name, detail: p.role === 'country' ? undefined : p.country, anchor: p.center, osm: p.osm },
+    kind: p.role === 'country' ? 'country' : p.role === 'core' ? 'city proper' : `${compact.format(p.population)} people`,
+    score,
   };
 }
 
@@ -90,9 +93,12 @@ export class PlaceIndex {
     const hits: { p: IndexedPlace; score: number }[] = [];
     for (const p of this.places) {
       let score = 0;
-      for (let k = 0; k < p.keys.length && score < 3; k++) {
-        // The name itself counts a little more than an alias.
-        const s = foldedScore(p.keys[k], q) * 2 - (k > 0 ? 1 : 0);
+      for (let k = 0; k < p.keys.length; k++) {
+        const t = foldedScore(p.keys[k], q);
+        if (!t) continue;
+        // The name counts a little more than an alias; but a whole city, found by its city's
+        // name ("paris" → Greater Paris), counts more than the city proper it contains.
+        const s = t * 2 + (p.role === 'metro' ? 1 : k > 0 ? -1 : 0);
         if (s > score) score = s;
       }
       if (score > 0) hits.push({ p, score });
@@ -102,7 +108,7 @@ export class PlaceIndex {
       for (const p of this.places)
         if (p.keys.some((key) => key.split(WORD_BREAK).some((w) => nearPrefix(q, w)))) hits.push({ p, score: 0 });
     hits.sort((a, b) => b.score - a.score || b.p.population - a.p.population);
-    return hits.slice(0, limit).map((h) => toIndexResult(h.p));
+    return hits.slice(0, limit).map((h) => toIndexResult(h.p, h.score / 2));
   }
 }
 

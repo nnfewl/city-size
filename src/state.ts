@@ -83,7 +83,7 @@ function parseLabel(v: string | null): PlaceLabel | undefined {
   const label: PlaceLabel = { name: name.slice(0, 120), detail: detail?.slice(0, 160) || undefined };
   const a = parseLatLng(anchor ?? null);
   if (a) label.anchor = a;
-  if (osm && /^[RW]\d{1,12}$/.test(osm)) label.osm = osm;
+  if (osm && /^[RWU]\d{1,12}$/.test(osm)) label.osm = osm;
   return label;
 }
 

@@ -14,6 +14,8 @@ export type SearchResult = {
   label: PlaceLabel;
   /** e.g. "city", "suburb", "house" */
   kind: string;
+  /** How well it matched the query, when the source knows better than the name alone (index aliases). */
+  score?: number;
 };
 
 type NominatimItem = {

@@ -9,6 +9,9 @@ const TSV = [
   'São Paulo\tSao Paulo\tR298285\t-46.633\t-23.551\t3\t11451\t',
   'Munich\tMünchen\tR62428\t11.575\t48.137\t2\t1512\t',
   'London\t\tR7485368\t-81.25\t42.98\t\t422\t',
+  'Greater Paris\tParis;Grand Paris\tR5814660\t2.35\t48.86\t\t7160\tm',
+  'Paris\t\tR7444\t2.35\t48.86\t\t2100\tp',
+  'Paris\t\tR130722\t-95.56\t33.66\t1\t25\t',
   'broken line',
 ].join('\n');
 
@@ -16,7 +19,7 @@ describe('PlaceIndex', () => {
   const index = new PlaceIndex(parseIndex(TSV));
 
   it('parses places, countries and skips bad lines', () => {
-    expect(index.size).toBe(6);
+    expect(index.size).toBe(9);
   });
   it('matches names and aliases from the first letters, biggest first', () => {
     expect(index.search('lond').map((r) => r.label.osm)).toEqual(['R7485368', 'R175342']);
@@ -24,6 +27,20 @@ describe('PlaceIndex', () => {
     expect(index.search('munchen')[0].label.name).toBe('Munich');
     expect(index.search('sao')[0].label).toMatchObject({ name: 'São Paulo', detail: 'Brazil', osm: 'R298285' });
   });
+  it('means the whole city: "paris" is Greater Paris first, then the city proper', () => {
+    const out = index.search('paris');
+    expect(out.map((r) => r.label.osm)).toEqual(['R5814660', 'R7444', 'R130722']);
+    expect(out[1].kind).toBe('city proper');
+    expect(index.search('par')[0].label.name).toBe('Greater Paris');
+  });
+
+  it('finds bundled metro areas (U ids) by their city\'s name', () => {
+    const la = new PlaceIndex(
+      parseIndex('United States\nLos Angeles metro area\tLos Angeles\tU8487\t-118.24\t34.05\t0\t15700\tm\nLos Angeles\t\tR207359\t-118.24\t34.05\t0\t3900\tp\n'),
+    );
+    expect(la.search('los angeles').map((r) => r.label.osm)).toEqual(['U8487', 'R207359']);
+  });
+
   it('says what a place is: a country, or how many people', () => {
     expect(index.search('united')[0].kind).toBe('country');
     expect(index.search('munich')[0].kind).toBe('1.5M people');

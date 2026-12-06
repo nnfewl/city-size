@@ -30,6 +30,7 @@ import { SceneLayer } from './ui/scene-layer';
 import { SearchBox } from './ui/search-box';
 import { StyleSwitcher } from './ui/style-switcher';
 import { toast } from './ui/toast';
+import { isUrbanId, urbanArea } from './urban';
 
 // A like-for-like pair: both are metropolitan areas. (Nominatim's plain "Vancouver" is the
 // 115 km² city proper, which would make Sydney look ~100× bigger.)
@@ -152,15 +153,23 @@ async function loadPlaces(): Promise<void> {
   const req = ++placeRequest;
   const labels = store.state.panes.map((p) => p.label);
   const ids = labels.flatMap((l) => (l?.osm ? [l.osm] : []));
+  const osmIds = ids.filter((id) => !isUrbanId(id));
   let found = new Map<string, Boundary | null>();
   if (ids.length === labels.length && store.state.outlines) result.loading(labels.map((l) => l!.name));
   try {
-    if (ids.length) found = await nominatim.lookup(ids);
+    if (osmIds.length) found = await nominatim.lookup(osmIds);
   } catch {
     // Offline or rate-limited: no outlines this time; the maps still work.
   }
   const next = await Promise.all(
     labels.map(async (l): Promise<Place | null> => {
+      if (l && isUrbanId(l.osm)) {
+        // A metro area from the bundled GHSL data: its own outline and area, no lookup.
+        const urban = await urbanArea(l.osm).catch(() => null);
+        if (!urban) return null;
+        const center = l.anchor ?? focusOf(urban.outline);
+        return { boundary: { osm: l.osm, center, label: l, outline: urban.outline }, area: urban.km2 * 1e6, official: true, anchor: center };
+      }
       const boundary = l?.osm ? found.get(l.osm) : null;
       if (!l || !boundary) return null;
       const official = boundary.wikidata ? await wikidata.area(boundary.wikidata) : null;

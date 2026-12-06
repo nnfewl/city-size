@@ -73,15 +73,16 @@ export function merge(local: SearchResult[], remote: SearchResult[], query: stri
     })
     .map((r, i) => {
       const w = placeWeight(r.kind);
-      let s = foldedScore(fold(r.label.name), q);
+      let s = r.score ?? foldedScore(fold(r.label.name), q);
       // A typo match from the index is a big place misspelt ("bangok"): worth more than nothing.
       if (s === 0 && i < local.length) s = 0.5;
       // A small place only leads on an exact name ("Bath"), not on a prefix ("Bangok-ri").
       else if (w > 0 && w <= SMALL_PLACE && s < 3) s -= 2;
-      return { r, i, s, w };
+      return { r, i, s, w, indexed: i < local.length ? 1 : 0 };
     })
-    // Places before streets and buildings; then the closer name match; then the bigger place.
-    .sort((a, b) => Math.sign(b.w) - Math.sign(a.w) || b.s - a.s || b.w - a.w || a.i - b.i)
+    // Places before streets and buildings; then the closer name match; then the index's places
+    // (200k+ people) before the server's Paris, Kentucky; then the bigger place.
+    .sort((a, b) => Math.sign(b.w) - Math.sign(a.w) || b.s - a.s || b.indexed - a.indexed || b.w - a.w || a.i - b.i)
     .slice(0, max)
     .map((x) => x.r);
 }

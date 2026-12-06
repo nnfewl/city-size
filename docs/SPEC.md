@@ -152,6 +152,19 @@ OpenFreeMap is a free, as-is service and may change, so keep its URLs in this co
 
 ## 10. Search
 
+**A city means the whole city**: the place people mean by its name, never the city proper
+inside it. "Paris" is Greater Paris, "Vancouver" is Metro Vancouver, "Los Angeles" is the Los
+Angeles metro area; the city proper is still offered, below, tagged "city proper". In order:
+
+- a hand-checked official boundary (`scripts/metros.json`: Greater Paris, Metro Vancouver, …),
+  or one the city already has (New York City's five boroughs, Greater London, Greater Sydney);
+- an existing entry the size of the whole urban area that carries the city's name
+  (Community of Madrid, Metropolitan City of Rome, Istanbul Province);
+- else the GHSL Functional Urban Area (the city and its commuting zone), when it holds
+  25%+ more people than the city: ids "U…", outlines bundled in `src/data/urban/` (32 shards,
+  loaded on demand), areas from the dataset. Built with
+  `python3 scripts/build-places.py [workdir] --fua GHS_FUA_UCDB2015_GLOBE_R2019A_54009_1K_V1_0.gpkg`.
+
 Search as you type, in three layers:
 
 1. **Local index** (`src/data/places.tsv`, built by `scripts/build-places.py` from Wikidata, CC0):

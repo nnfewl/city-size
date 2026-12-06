@@ -22,6 +22,12 @@ describe('merge and highlight', () => {
     expect(merge([bathinda], [bath], 'bath')[0].id).toBe('R4');
   });
 
+  it("puts the index's places before the server's at an equally good match", () => {
+    const paris: SearchResult = { id: 'R7444', center: [2.35, 48.86], label: { name: 'Paris', osm: 'R7444' }, kind: 'city proper', score: 3 };
+    const kentucky: SearchResult = { id: 'R1', center: [-84.25, 38.21], label: { name: 'Paris', osm: 'R1' }, kind: 'city' };
+    expect(merge([paris], [kentucky], 'paris')[0].id).toBe('R7444');
+  });
+
   it('treats the same name within ~30 km as one place', () => {
     const near = { ...r('London', 'R175342', 'R175342'), center: [-0.12, 51.5] as [number, number] };
     const city = { ...r('London', 'R65606', 'R65606'), center: [-0.1, 51.52] as [number, number] };

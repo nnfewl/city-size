@@ -85,6 +85,7 @@ const KIND_WEIGHT: Record<string, number> = {
 /** > 0 for places (index results say "country" or "1.5M people"), 0 for streets, buildings and the rest. */
 export function placeWeight(kind: string): number {
   if (kind === 'country') return 9;
+  if (kind === 'city proper') return 6;
   const people = kind.match(/^([\d.]+)([KMB]?) people$/);
   // Index places (200k+ people): 6 for 200k, 7 for ~2M, up to 8.
   if (people) return Math.min(8, 1 + Math.log10(Number(people[1]) * { '': 1, K: 1e3, M: 1e6, B: 1e9 }[people[2]]!));

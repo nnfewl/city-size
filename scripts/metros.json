@@ -1,0 +1,365 @@
+[
+ {
+  "city": "Paris",
+  "name": "Greater Paris",
+  "osm": "R5814660",
+  "aliases": [
+   "Grand Paris"
+  ],
+  "country": "France",
+  "center": [
+   2.37,
+   48.83
+  ],
+  "population": 7163419,
+  "wikidata": "Q16665915",
+  "cityWikidata": "Q90"
+ },
+ {
+  "city": "Milan",
+  "name": "Metropolitan City of Milan",
+  "osm": "R44881",
+  "aliases": [
+   "Greater Milan",
+   "Milano"
+  ],
+  "country": "Italy",
+  "center": [
+   9.11,
+   45.45
+  ],
+  "population": 3247623,
+  "wikidata": "Q18288155",
+  "cityWikidata": "Q490"
+ },
+ {
+  "city": "Naples",
+  "name": "Metropolitan City of Naples",
+  "osm": "R40600",
+  "aliases": [
+   "Greater Naples",
+   "Napoli"
+  ],
+  "country": "Italy",
+  "center": [
+   14.46,
+   40.79
+  ],
+  "population": 3107006,
+  "wikidata": "Q18241891",
+  "cityWikidata": "Q2634"
+ },
+ {
+  "city": "Barcelona",
+  "name": "Barcelona Metropolitan Area",
+  "osm": "R18205773",
+  "aliases": [
+   "Greater Barcelona"
+  ],
+  "country": "Spain",
+  "center": [
+   2.07,
+   41.4
+  ],
+  "population": 5093585,
+  "wikidata": "Q249489",
+  "cityWikidata": "Q1492"
+ },
+ {
+  "city": "Manchester",
+  "name": "Greater Manchester",
+  "osm": "R88084",
+  "aliases": [],
+  "country": "United Kingdom",
+  "center": [
+   -2.34,
+   53.51
+  ],
+  "population": 2867800,
+  "wikidata": "Q23099",
+  "cityWikidata": "Q18125"
+ },
+ {
+  "city": "Brussels",
+  "name": "Brussels-Capital Region",
+  "osm": "R2404020",
+  "aliases": [
+   "Bruxelles",
+   "Brussel"
+  ],
+  "country": "Belgium",
+  "center": [
+   4.38,
+   50.84
+  ],
+  "population": 1219970,
+  "wikidata": "Q90870",
+  "cityWikidata": "Q239"
+ },
+ {
+  "city": "Lyon",
+  "name": "Lyon Metropolis",
+  "osm": "R4850450",
+  "aliases": [
+   "Greater Lyon"
+  ],
+  "country": "France",
+  "center": [
+   4.86,
+   45.75
+  ],
+  "population": 1436354,
+  "wikidata": "Q16665897",
+  "cityWikidata": "Q456"
+ },
+ {
+  "city": "Marseille",
+  "name": "Aix-Marseille-Provence",
+  "osm": "R5826733",
+  "aliases": [
+   "Greater Marseille"
+  ],
+  "country": "France",
+  "center": [
+   5.29,
+   43.47
+  ],
+  "population": 1898950,
+  "wikidata": "Q16665884",
+  "cityWikidata": "Q23482"
+ },
+ {
+  "city": "Montreal",
+  "name": "Montreal (island)",
+  "osm": "R8508277",
+  "aliases": [
+   "Montréal"
+  ],
+  "country": "Canada",
+  "center": [
+   -73.6,
+   45.55
+  ],
+  "population": 2004265,
+  "wikidata": "Q2826806",
+  "cityWikidata": "Q340"
+ },
+ {
+  "city": "Osaka",
+  "name": "Osaka Prefecture",
+  "osm": "R341906",
+  "aliases": [],
+  "country": "Japan",
+  "center": [
+   135.49,
+   34.62
+  ],
+  "population": 8826684,
+  "wikidata": "Q122723",
+  "cityWikidata": "Q35765"
+ },
+ {
+  "city": "Johannesburg",
+  "name": "City of Johannesburg",
+  "osm": "R594508",
+  "aliases": [
+   "Joburg"
+  ],
+  "country": "South Africa",
+  "center": [
+   27.92,
+   -26.21
+  ],
+  "population": 4949347,
+  "wikidata": "Q2346838",
+  "cityWikidata": "Q34647"
+ },
+ {
+  "city": "Cape Town",
+  "name": "City of Cape Town",
+  "osm": "R79604",
+  "aliases": [],
+  "country": "South Africa",
+  "center": [
+   18.55,
+   -33.91
+  ],
+  "population": 3740026,
+  "wikidata": "Q1185115",
+  "cityWikidata": "Q5465"
+ },
+ {
+  "city": "São Paulo",
+  "name": "Greater São Paulo",
+  "osm": "R2661855",
+  "aliases": [
+   "Sao Paulo"
+  ],
+  "country": "Brazil",
+  "center": [
+   -46.38,
+   -23.62
+  ],
+  "population": 20850000,
+  "wikidata": "Q1415666",
+  "cityWikidata": "Q174"
+ },
+ {
+  "city": "Rio de Janeiro",
+  "name": "Greater Rio de Janeiro",
+  "osm": "R10588599",
+  "aliases": [
+   "Rio"
+  ],
+  "country": "Brazil",
+  "center": [
+   -43.08,
+   -22.64
+  ],
+  "population": 11900000,
+  "wikidata": "Q2720540",
+  "cityWikidata": "Q8678"
+ },
+ {
+  "city": "Lisbon",
+  "name": "Lisbon Metropolitan Area",
+  "osm": "R5404272",
+  "aliases": [
+   "Lisboa",
+   "Greater Lisbon"
+  ],
+  "country": "Portugal",
+  "center": [
+   -8.93,
+   38.63
+  ],
+  "population": 2899670,
+  "wikidata": "Q2392329",
+  "cityWikidata": "Q597"
+ },
+ {
+  "city": "Mexico City",
+  "name": "Greater Mexico City",
+  "osm": "R16948653",
+  "aliases": [
+   "CDMX"
+  ],
+  "country": "Mexico",
+  "center": [
+   -99.07,
+   19.5
+  ],
+  "population": 21905000,
+  "wikidata": "Q665894",
+  "cityWikidata": "Q1489"
+ },
+ {
+  "city": "Mumbai",
+  "name": "Mumbai Metropolitan Region",
+  "osm": "R13312356",
+  "aliases": [
+   "Bombay",
+   "MMR"
+  ],
+  "country": "India",
+  "center": [
+   73.15,
+   19.08
+  ],
+  "population": 22885000,
+  "wikidata": "Q3621720",
+  "cityWikidata": "Q1156"
+ },
+ {
+  "city": "Manila",
+  "name": "Metro Manila",
+  "osm": "R147488",
+  "aliases": [],
+  "country": "Philippines",
+  "center": [
+   121.03,
+   14.57
+  ],
+  "population": 14001751,
+  "wikidata": "Q13580",
+  "cityWikidata": "Q1461"
+ },
+ {
+  "city": "Lima",
+  "name": "Lima Metropolitan Area",
+  "osm": "R12933390",
+  "aliases": [],
+  "country": "Peru",
+  "center": [
+   -76.91,
+   -12.05
+  ],
+  "population": 10740153,
+  "wikidata": "Q3773144",
+  "cityWikidata": "Q2868"
+ },
+ {
+  "city": "Amsterdam",
+  "name": "Amsterdam Metropolitan Area",
+  "osm": "R11938211",
+  "aliases": [
+   "Greater Amsterdam"
+  ],
+  "country": "Netherlands",
+  "center": [
+   4.98,
+   52.43
+  ],
+  "population": 2915114,
+  "wikidata": "Q1028418",
+  "cityWikidata": "Q727"
+ },
+ {
+  "city": "Budapest",
+  "name": "Budapest Metropolitan Area",
+  "osm": "R1689859",
+  "aliases": [
+   "Greater Budapest"
+  ],
+  "country": "Hungary",
+  "center": [
+   18.82,
+   47.53
+  ],
+  "population": 2500000,
+  "wikidata": "Q339373",
+  "cityWikidata": "Q1781"
+ },
+ {
+  "city": "Porto",
+  "name": "Greater Porto",
+  "osm": "R17665252",
+  "aliases": [
+   "Oporto"
+  ],
+  "country": "Portugal",
+  "center": [
+   -8.45,
+   41.13
+  ],
+  "population": 1550000,
+  "wikidata": "Q126279728",
+  "cityWikidata": "Q36433"
+ },
+ {
+  "city": "Vancouver",
+  "name": "Metro Vancouver",
+  "osm": "R2218280",
+  "aliases": [
+   "Greater Vancouver"
+  ],
+  "country": "Canada",
+  "center": [
+   -122.96,
+   49.26
+  ],
+  "population": 2463431,
+  "wikidata": "Q1061069",
+  "cityWikidata": "Q24639"
+ }
+]

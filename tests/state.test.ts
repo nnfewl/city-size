@@ -61,6 +61,8 @@ describe('URL hash', () => {
     expect(parse('#v=1&a=1,2&an=Here').panes[0].label).toEqual({ name: 'Here', detail: undefined });
     expect(parse('#v=1&a=1,2&an=Here||1.5,2.5').panes[0].label).toEqual({ name: 'Here', detail: undefined, anchor: [2.5, 1.5] });
     expect(parse('#v=1&a=1,2&an=Here|There|bogus').panes[0].label).toEqual({ name: 'Here', detail: 'There' });
+    // A metro area from the bundled GHSL data survives a shared link.
+    expect(parse('#v=1&a=1,2&an=Los%20Angeles%20metro%20area||34.05,-118.24|U8487').panes[0].label?.osm).toBe('U8487');
     expect(parse('#v=1&a=1,2&an=Here|||R42').panes[0].label).toEqual({ name: 'Here', detail: undefined, osm: 'R42' });
     expect(parse('#v=1&a=1,2&an=Here|||N42').panes[0].label?.osm).toBeUndefined();
   });
