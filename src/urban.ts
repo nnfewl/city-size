@@ -10,7 +10,7 @@ type Shard = Record<string, { outline: Outline }>;
 const shards = import.meta.glob<Shard>('./data/urban/*.json', { import: 'default' });
 export const SHARDS = 32;
 
-export const isUrbanId = (id: string | undefined): id is string => !!id && /^U\d+$/.test(id);
+export const isUrbanId = (id: string | undefined): id is string => !!id && /^[UM]\d+$/.test(id);
 
 export function shardOf(id: string): string {
   return `./data/urban/${String(Number(id.slice(1)) % SHARDS).padStart(2, '0')}.json`;

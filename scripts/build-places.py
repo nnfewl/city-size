@@ -5,11 +5,13 @@ Build src/data/places.tsv: the in-browser search index (see src/place-index.ts).
 Every Wikidata item with 200,000+ people, an OpenStreetMap relation (P402) and a location,
 plus every sovereign state. Wikidata is CC0. Run from the repo root:
 
-    python3 scripts/build-places.py [workdir] [--fua GHS_FUA_….gpkg]
+    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx] [--fua GHS_FUA_….gpkg]
 
 Downloads go to workdir (default: a temp dir) and are reused if present. Five SPARQL queries, about a minute.
 
-A city means the whole city: with --fua (GHSL Functional Urban Areas, see urban_areas.py) each
+A city means the whole city. With --us-metros (US Census metro definitions, see
+official_metros.py; needs shapely, scripts/requirements.txt) each US metro area is drawn as the
+union of its counties and ranked above its main city. With --fua (GHSL Functional Urban Areas, see urban_areas.py) each
 city's metro area is added and ranked above it ("Los Angeles" → Los Angeles metro area), and
 its outline written to src/data/urban/. Hand-checked official boundaries (metros.json, below)
 take precedence: Greater Sydney, Metro Vancouver, Greater Paris.
@@ -98,11 +100,15 @@ def clean(s):
 
 def main():
     args = sys.argv[1:]
-    fua = None
-    if '--fua' in args:
-        i = args.index('--fua')
-        fua = args[i + 1]
+    def option(name):
+        if name not in args:
+            return None
+        i = args.index(name)
+        value = args[i + 1]
         del args[i : i + 2]
+        return value
+
+    fua, us_xlsx = option('--fua'), option('--us-metros')
     work = args[0] if args else tempfile.mkdtemp(prefix='places-')
     rows = sparql(PLACES_Q, os.path.join(work, 'places.csv'))
     countries = {qid(r['item']) for r in sparql(COUNTRIES_Q, os.path.join(work, 'countries.csv'))}
@@ -176,8 +182,19 @@ def main():
         pop = int(float(f"{(m['population'] or 0):.3g}"))
         seen[('metro', m['osm'])] = (pop, '\t'.join([m['name'], ';'.join(aliases), m['osm'], f"{m['center'][0]:.2f}", f"{m['center'][1]:.2f}", str(country_index[m['country']]), str(pop // 1000), 'm']))
 
+    shards = [{} for _ in range(URBAN_SHARDS)]
+    if us_xlsx:
+        import official_metros
+
+        drawn = official_metros.build_us(us_xlsx, work)
+        add_drawn_metros(drawn, 'United States', seen, metros, shards, country_index, country_names)
     if fua:
-        add_urban_areas(urban_areas.read(fua), seen, qid_of, metros, cores, country_index, country_names)
+        add_urban_areas(urban_areas.read(fua), seen, qid_of, metros, cores, shards)
+    if us_xlsx or fua:
+        os.makedirs(URBAN_DIR, exist_ok=True)
+        for i, shard in enumerate(shards):
+            with open(os.path.join(URBAN_DIR, f'{i:02}.json'), 'w', encoding='utf-8') as fh:
+                json.dump(shard, fh, separators=(',', ':'))
 
     lines = sorted(seen.values(), key=lambda x: -x[0])  # biggest first: ties in the browser keep this order
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -192,7 +209,43 @@ def _fold(s):
     return ' '.join(''.join(c for c in s if not unicodedata.combining(c)).lower().replace('-', ' ').split())
 
 
-def add_urban_areas(areas, seen, qid_of, metros, cores, country_index, country_names):
+def add_drawn_metros(drawn, country, seen, metros, shards, country_index, country_names):
+    """Metro areas we drew from official definitions: each above its main city, found by its name."""
+    if country not in country_index:
+        country_index[country] = len(country_names)
+        country_names.append(country)
+    rows = {k: row.split('\t') for k, (_, row) in seen.items() if k[0] != 'metro'}
+    added = 0
+    for m in drawn:
+        rings = [p[0] for p in m['outline']]
+        inside = lambda lng, lat: any(urban_areas.point_in_ring((lng, lat), r) for r in rings)
+        n = _fold(m['city'])
+        here = [k for k, f in rows.items() if f[7] != 'c' and inside(float(f[3]), float(f[4]))]
+        if any(rows[k][2] in WHOLE_OSM for k in here):
+            continue  # New York City is already the whole city people mean
+        city = max((k for k in here if _fold(rows[k][0]) == n), key=lambda k: seen[k][0], default=None)
+        for k in here:  # one whole city per name: ours replaces Wikidata's "… metropolitan area" entries
+            f = rows[k]
+            if k != city and f[7] == 'm' and n in _fold(f[0]):
+                f[7] = ''
+                seen[k] = (seen[k][0], '\t'.join(f))
+        if city:
+            f = rows[city]
+            f[7] = 'p'
+            seen[city] = (seen[city][0], '\t'.join(f))
+            lng, lat = f[3], f[4]
+        else:
+            main = max(rings, key=urban_areas.ring_area)
+            lng, lat = f'{sum(x for x, _ in main) / len(main):.2f}', f'{sum(y for _, y in main) / len(main):.2f}'
+        pop = int(float(f"{m['pop']:.3g}"))
+        seen[('metro', m['id'])] = (pop, '\t'.join([f"{m['city']} metro area", m['city'], m['id'], lng, lat, str(country_index[country]), str(pop // 1000), 'm']))
+        shards[int(m['id'][1:]) % URBAN_SHARDS][m['id']] = {'outline': m['outline']}
+        metros.append({'center': [float(lng), float(lat)]})  # GHSL leaves these cities alone
+        added += 1
+    print(f'{country}: {added} metro areas drawn from official definitions')
+
+
+def add_urban_areas(areas, seen, qid_of, metros, cores, shards):
     """
     Make each city's name find its whole city. For every GHSL urban area:
     - an official boundary already covers it (curated, New York City, Greater London): leave it;
@@ -206,7 +259,6 @@ def add_urban_areas(areas, seen, qid_of, metros, cores, country_index, country_n
     curated = [m['center'] for m in metros]
     whole_osm = WHOLE_OSM
     used = set()  # (name, country): GHSL also names satellite towns' areas after the province ("Dhaka")
-    shards = [{} for _ in range(URBAN_SHARDS)]
     added = promoted = 0
 
     def touch(k, flag=None, alias=None):
@@ -264,10 +316,6 @@ def add_urban_areas(areas, seen, qid_of, metros, cores, country_index, country_n
         seen[('metro', a['id'])] = (mpop, '\t'.join([f'{city} metro area', city, a['id'], lng, lat, country, str(mpop // 1000), 'm']))
         shards[int(a['id'][1:]) % URBAN_SHARDS][a['id']] = {'outline': a['outline']}
         added += 1
-    os.makedirs(URBAN_DIR, exist_ok=True)
-    for i, shard in enumerate(shards):
-        with open(os.path.join(URBAN_DIR, f'{i:02}.json'), 'w', encoding='utf-8') as fh:
-            json.dump(shard, fh, separators=(',', ':'))
     print(f'GHSL: {added} metro areas added (outlines in {URBAN_DIR}/), {promoted} existing entries made the whole city')
 
 

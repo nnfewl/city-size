@@ -38,7 +38,7 @@ export const PAIRS: readonly Pair[] = [
     id: 'singapore-la',
     title: 'Singapore vs Los Angeles',
     a: p('Singapore', 'R536780', [103.82, 1.357], 'Southeast Asia'),
-    b: p('Los Angeles metro area', 'U8487', [-118.24, 34.05], 'United States'),
+    b: p('Los Angeles metro area', 'M31080', [-118.24, 34.05], 'United States'),
   },
   {
     id: 'edmonton-sao-paulo',

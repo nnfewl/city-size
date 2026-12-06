@@ -32,7 +32,7 @@ export function parseIndex(text: string): IndexedPlace[] {
   const out: IndexedPlace[] = [];
   for (const line of lines) {
     const [name, aliasField, osm, lng, lat, c, pop, flag] = line.split('\t');
-    if (!name || !/^[RWU]\d+$/.test(osm ?? '')) continue;
+    if (!name || !/^[RWUM]\d+$/.test(osm ?? '')) continue;
     const aliases = aliasField ? aliasField.split(';') : [];
     out.push({
       name,

@@ -7,7 +7,7 @@ describe('pairs', () => {
     expect(new Set(PAIRS.map((p) => p.id)).size).toBe(PAIRS.length);
     for (const pair of PAIRS)
       for (const place of [pair.a, pair.b]) {
-        expect(place.osm).toMatch(/^[RU]\d+$/);
+        expect(place.osm).toMatch(/^[RUM]\d+$/);
         expect(Math.abs(place.center[0])).toBeLessThanOrEqual(180);
         expect(Math.abs(place.center[1])).toBeLessThan(85);
       }

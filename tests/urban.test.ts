@@ -14,6 +14,7 @@ const rows = places
 describe('metro-area outlines', () => {
   it('recognises metro-area ids', () => {
     expect(isUrbanId('U8487')).toBe(true);
+    expect(isUrbanId('M31080')).toBe(true);
     expect(isUrbanId('R207359')).toBe(false);
     expect(isUrbanId(undefined)).toBe(false);
   });
@@ -37,6 +38,10 @@ describe('metro-area outlines', () => {
     const la = rows.find((f) => f[0] === 'Los Angeles metro area')!;
     expect(la[1].split(';')).toContain('Los Angeles');
     expect(la[7]).toBe('m');
-    expect(outlineArea(shard(shardOf(la[2]))[la[2]].outline) / 1e6).toBeGreaterThan(5000); // the city alone is ~1,300 km²
+    // Drawn by us from the Census definition: Los Angeles County + Orange County.
+    expect(la[2]).toBe('M31080');
+    const km2 = outlineArea(shard(shardOf(la[2]))[la[2]].outline) / 1e6;
+    expect(km2).toBeGreaterThan(13_000);
+    expect(km2).toBeLessThan(16_000); // the city alone is ~1,300 km²
   });
 });
