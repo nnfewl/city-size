@@ -140,7 +140,7 @@ All keyless.
 - Raster source: `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-{YEAR}_3857/default/g/{z}/{y}/{x}.jpg`. Note the `{y}/{x}` order. `tileSize: 256`, `maxzoom: 14`.
 - `YEAR` is a config constant. 2025 is the newest mosaic available (checked 2026-12-05; 2026 returns 404).
 - Labels: fetch the Liberty style JSON and keep only its `symbol` layers (plus the sources, glyphs and sprite they need), with the raster layer underneath.
-- When a pane's zoom is above 14, show a small "Low-res imagery at this zoom" note in that pane.
+- ~~When a pane's zoom is above 14, show a small "Low-res imagery at this zoom" note in that pane.~~ Replaced (deviation): from zoom 11 up, each pane overlays the newest locally clear Sentinel-2 L2A scene, cut and toned per view by Microsoft Planetary Computer (keyless), and its note names the satellite and capture date. The EOX mosaic stays underneath and below zoom 11. See `src/scene.ts`.
 - Attribution (exact wording required): `Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data {YEAR})`
 - Licence: the 2018+ mosaics are non-commercial (CC BY-NC-SA), which is fine for personal use. If this ever goes commercial, switch to the 2016 mosaic (CC BY) or paid imagery.
 

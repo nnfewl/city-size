@@ -36,8 +36,10 @@ npm run build    # static site in dist/
 
 ## Data
 
-OpenFreeMap / OpenStreetMap (vector maps), EOX Sentinel-2 cloudless 2025 (satellite,
-CC BY-NC-SA, non-commercial), Mapzen/AWS Terrain Tiles (hillshade), Nominatim (search).
+OpenFreeMap / OpenStreetMap (vector maps), EOX Sentinel-2 cloudless 2025 (satellite
+when zoomed out, CC BY-NC-SA, non-commercial), Copernicus Sentinel-2 L2A scenes via
+Microsoft Planetary Computer (satellite from zoom 11: the newest locally clear scene,
+dated on each pane), Mapzen/AWS Terrain Tiles (hillshade), Nominatim (search).
 On-map credits are turned off for personal use. Credits stay on each source in
 `src/styles.ts`; turn the attribution control back on in `src/pane.ts` before hosting
 this publicly.

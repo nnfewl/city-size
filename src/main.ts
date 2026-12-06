@@ -8,6 +8,7 @@ import { metersPerPixel, zoomFor } from './scale';
 import { bindUrl, parseHash, Store, type ViewState } from './state';
 import { DEFAULT_STYLE, isStyleId, resolveStyle, STYLES, styleMeta, type StyleId } from './styles';
 import { assignHomes, HomeStore } from './homes';
+import { SceneClient } from './scene';
 import { NominatimClient } from './search';
 import { fitScale, Sync } from './sync';
 import { Dock } from './ui/dock';
@@ -16,7 +17,7 @@ import { icons } from './ui/icons';
 import { Hinge } from './ui/hinge';
 import { HomeMenu } from './ui/home-menu';
 import { bindHomeMarkers } from './ui/home-markers';
-import { LowResNote } from './ui/lowres-note';
+import { SceneLayer } from './ui/scene-layer';
 import { SearchBox } from './ui/search-box';
 import { StyleSwitcher } from './ui/style-switcher';
 import { toast } from './ui/toast';
@@ -110,13 +111,14 @@ const goHomeAll = () => {
   sendHome(assigned.flatMap((home, index) => (home ? [{ index, home }] : [])));
 };
 
-// Low-res imagery notes (satellite above z14).
-const notes = panes.map((p) => {
-  const note = new LowResNote(p.map);
-  p.overlay.append(note.el);
-  return note;
+// Satellite: the newest clear Sentinel-2 scene over each pane, with its date.
+const sceneClient = new SceneClient();
+const scenes = panes.map((p) => {
+  const layer = new SceneLayer(p.map, sceneClient);
+  p.overlay.append(layer.note);
+  return layer;
 });
-const renderNotes = () => notes.forEach((n) => n.setActive(store.state.styleId === 'satellite'));
+const renderNotes = () => scenes.forEach((s) => s.setActive(store.state.styleId === 'satellite'));
 renderNotes();
 
 // Style switching: both panes, camera untouched.
@@ -206,5 +208,5 @@ window.addEventListener('keydown', (e) => {
 
 if (import.meta.env.DEV) {
   // Debug handle for manual and scripted checks; stripped from production builds.
-  (window as unknown as { __cs: unknown }).__cs = { panes, store, sync, searches, homes };
+  (window as unknown as { __cs: unknown }).__cs = { panes, store, sync, searches, homes, scenes };
 }
