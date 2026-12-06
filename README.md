@@ -19,6 +19,7 @@ npm run build    # static site in dist/
 
 - **Change city:** type in a pane's search box and press Enter, then pick a result.
 - **Zoom/pan** either map; the other follows at the same scale.
+- **Outlines and the answer:** cities, regions and countries show their outline, plus the other pane's outline moved over at true size (dashed). The bar above the dock says how many times bigger one is; `F` fits both.
 - **Hinge** on the divider: link/unlink panning, swap panes.
 - **Dock** at the bottom: base map style, distance rings, and the shared scale.
 - **Home pins:** use the house button on a card to set home at the centre dot. `H` sends each pane to its home. Homes are saved only in this browser.
@@ -32,6 +33,7 @@ npm run build    # static site in dist/
 | `X` | Swap panes |
 | `R` | Distance rings on / off |
 | `H` | Send both panes home |
+| `F` | Fit both places |
 | `1`–`5` | Streets · Light · Dark · Satellite · Terrain |
 
 ## Data
@@ -39,7 +41,8 @@ npm run build    # static site in dist/
 OpenFreeMap / OpenStreetMap (vector maps), EOX Sentinel-2 cloudless 2025 (satellite
 when zoomed out, CC BY-NC-SA, non-commercial), Copernicus Sentinel-2 L2A scenes via
 Microsoft Planetary Computer (satellite from zoom 11: the newest locally clear scene,
-dated on each pane), Mapzen/AWS Terrain Tiles (hillshade), Nominatim (search).
+dated on each pane), Mapzen/AWS Terrain Tiles (hillshade), Nominatim (search and outlines), Wikidata (official
+areas: OSM country outlines include coastal waters, so their own area runs high).
 On-map credits are turned off for personal use. Credits stay on each source in
 `src/styles.ts`; turn the attribution control back on in `src/pane.ts` before hosting
 this publicly.

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   areaFromClaims,
   boundsOf,
+  extentAround,
   fitScale,
   focusOf,
   formatArea,
@@ -87,6 +88,14 @@ describe('fitScale and groundSize', () => {
     const big = { width: 80_000, height: 20_000 };
     expect(fitScale([small, big], 800, 600, 1)).toBe(100);
     expect(fitScale([small, big], 800, 600)).toBeCloseTo(100 / 0.78, 6);
+  });
+
+  it('extentAround doubles the farthest reach from an off-centre anchor', () => {
+    const o: Outline = [[sq(0, 0, 1, 1)]];
+    const centred = extentAround(o, [0.5, 0.5]);
+    const corner = extentAround(o, [0, 0]);
+    expect(corner.height / centred.height).toBeCloseTo(2, 6);
+    expect(corner.width / centred.width).toBeCloseTo(2, 2);
   });
 
   it('measures the mainland in metres', () => {

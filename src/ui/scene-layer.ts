@@ -15,6 +15,7 @@ import {
   type SceneClient,
 } from '../scene';
 import { h, svg } from './dom';
+import { OUTLINE_LAYERS } from './outlines';
 import { icons } from './icons';
 
 const SOURCE = 'scene';
@@ -172,9 +173,10 @@ export class SceneLayer {
         source.updateImage({ url: shown.url, coordinates });
       } else {
         this.map.addSource(SOURCE, { type: 'image', url: shown.url, coordinates });
-        // Above the mosaic, below labels.
-        const firstSymbol = this.map.getStyle().layers.find((l) => l.type === 'symbol')?.id;
-        this.map.addLayer({ id: LAYER, type: 'raster', source: SOURCE, paint: { 'raster-fade-duration': 0 } }, firstSymbol);
+        // Above the mosaic; below place outlines and labels.
+        const before =
+          OUTLINE_LAYERS.find((id) => this.map.getLayer(id)) ?? this.map.getStyle().layers.find((l) => l.type === 'symbol')?.id;
+        this.map.addLayer({ id: LAYER, type: 'raster', source: SOURCE, paint: { 'raster-fade-duration': 0 } }, before);
       }
       this.setVisible(true);
     } catch {

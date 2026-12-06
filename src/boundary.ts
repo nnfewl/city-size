@@ -104,6 +104,21 @@ export function translateOutline(o: Outline, from: LngLat, to: LngLat): Outline 
   );
 }
 
+/**
+ * Ground box, centred on `anchor`, that holds the whole mainland (metres): twice its farthest
+ * reach east-west and north-south. Panes centre on the anchor, so this is what must fit.
+ */
+export function extentAround(o: Outline, anchor: LngLat): { width: number; height: number } {
+  let east = 0;
+  let north = 0;
+  for (const ring of mainPolygon(o))
+    for (const [lng, lat] of ring) {
+      east = Math.max(east, Math.abs(toRad(lng - anchor[0]) * EARTH_RADIUS * Math.cos(toRad(lat))));
+      north = Math.max(north, Math.abs(toRad(lat - anchor[1]) * EARTH_RADIUS));
+    }
+  return { width: 2 * east, height: 2 * north };
+}
+
 /** The shared scale (m/px) that fits every size in a pane of `px` × `py` pixels, with padding. */
 export function fitScale(sizes: { width: number; height: number }[], px: number, py: number, padding = 0.78): number {
   return Math.max(...sizes.map((s) => Math.max(s.width / (px * padding), s.height / (py * padding))));

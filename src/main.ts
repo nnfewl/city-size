@@ -1,15 +1,17 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import './maplibre-setup';
+import { extentAround, fitScale as fitToShapes, outlineArea, translateOutline, WikidataAreas } from './boundary';
 import { createPane, MAX_ZOOM, MIN_ZOOM } from './pane';
 import { metersPerPixel, zoomFor } from './scale';
-import { bindUrl, parseHash, Store, type ViewState } from './state';
+import { bindUrl, parseHash, Store, type LngLat, type ViewState } from './state';
 import { DEFAULT_STYLE, isStyleId, resolveStyle, STYLES, styleMeta, type StyleId } from './styles';
 import { assignHomes, HomeStore } from './homes';
 import { SceneClient } from './scene';
-import { NominatimClient } from './search';
+import { NominatimClient, type Boundary } from './search';
 import { fitScale, Sync } from './sync';
 import { Dock } from './ui/dock';
 import { h, svg } from './ui/dom';
@@ -17,19 +19,29 @@ import { icons } from './ui/icons';
 import { Hinge } from './ui/hinge';
 import { HomeMenu } from './ui/home-menu';
 import { bindHomeMarkers } from './ui/home-markers';
+import { OutlineLayer } from './ui/outlines';
+import { ResultBar } from './ui/result';
 import { SceneLayer } from './ui/scene-layer';
 import { SearchBox } from './ui/search-box';
 import { StyleSwitcher } from './ui/style-switcher';
 import { toast } from './ui/toast';
 
+// A like-for-like pair: both are metropolitan areas. (Nominatim's plain "Vancouver" is the
+// 115 km² city proper, which would make Sydney look ~100× bigger.)
 const DEFAULT_STATE: ViewState = {
-  metersPerPixel: metersPerPixel(9, -33.8688), // Sydney at zoom 9 (~127 m/px)
+  metersPerPixel: metersPerPixel(8.2, -33.8688), // Sydney at zoom 8.2 (~220 m/px): both metros fit
   linked: true,
   styleId: DEFAULT_STYLE,
   rings: true,
   panes: [
-    { center: [151.2093, -33.8688], label: { name: 'Sydney', detail: 'New South Wales, Australia', anchor: [151.2093, -33.8688] } },
-    { center: [-123.1207, 49.2827], label: { name: 'Vancouver', detail: 'British Columbia, Canada', anchor: [-123.1207, 49.2827] } },
+    {
+      center: [151.2093, -33.8688],
+      label: { name: 'Greater Sydney', detail: 'New South Wales, Australia', anchor: [151.2093, -33.8688], osm: 'R5750005' },
+    },
+    {
+      center: [-123.1207, 49.2827],
+      label: { name: 'Metro Vancouver', detail: 'British Columbia, Canada', anchor: [-123.1207, 49.2827], osm: 'R2218280' },
+    },
   ],
 };
 
@@ -115,6 +127,67 @@ const goHomeAll = () => {
   sendHome(assigned.flatMap((home, index) => (home ? [{ index, home }] : [])));
 };
 
+// Place outlines and the size comparison. Each pane draws its own place, plus the other
+// pane's place moved onto its anchor at true ground size. Areas: Wikidata, else the outline.
+type Place = { boundary: Boundary; area: number; official: boolean; anchor: LngLat };
+const wikidata = new WikidataAreas();
+const outlines = panes.map((p) => new OutlineLayer(p.map));
+let places: (Place | null)[] = panes.map(() => null);
+let placeRequest = 0;
+
+async function loadPlaces(): Promise<void> {
+  const req = ++placeRequest;
+  const labels = store.state.panes.map((p) => p.label);
+  const ids = labels.flatMap((l) => (l?.osm ? [l.osm] : []));
+  let found = new Map<string, Boundary | null>();
+  if (ids.length === labels.length) result.loading(labels.map((l) => l!.name));
+  try {
+    if (ids.length) found = await nominatim.lookup(ids);
+  } catch {
+    // Offline or rate-limited: no outlines this time; the maps still work.
+  }
+  const next = await Promise.all(
+    labels.map(async (l): Promise<Place | null> => {
+      const boundary = l?.osm ? found.get(l.osm) : null;
+      if (!l || !boundary) return null;
+      const official = boundary.wikidata ? await wikidata.area(boundary.wikidata) : null;
+      return { boundary, area: official ?? outlineArea(boundary.outline), official: official !== null, anchor: l.anchor ?? boundary.center };
+    }),
+  );
+  if (req !== placeRequest) return;
+  places = next;
+  renderPlaces();
+}
+
+function renderPlaces(): void {
+  panes.forEach((_, i) => {
+    const own = places[i];
+    const other = places[1 - i];
+    const anchor = own?.anchor ?? store.state.panes[i].label?.anchor ?? store.state.panes[i].center;
+    outlines[i].set({
+      own: own?.boundary.outline ?? null,
+      ghost: other ? translateOutline(other.boundary.outline, other.anchor, anchor) : null,
+    });
+  });
+  const [a, b] = places.map((p, i) => p && { name: store.state.panes[i].label?.name ?? p.boundary.label.name, area: p.area, official: p.official });
+  result.set(a, b);
+}
+
+/** Frame both places: the scale that fits the larger, each pane centred on its own place. */
+function fitBoth(): void {
+  const shown = places.flatMap((p, index) => (p ? [{ index, p }] : []));
+  if (!shown.length) return toast('Search for a city, region or country to see its outline', 2400);
+  const { clientWidth, clientHeight } = panes[0].map.getContainer();
+  const sizes = shown.map(({ p }) => extentAround(p.boundary.outline, p.anchor));
+  store.update({ metersPerPixel: fitToShapes(sizes, clientWidth, clientHeight) });
+  sync.reposition(shown.map(({ index, p }) => ({ index, center: p.anchor })));
+}
+
+const result = new ResultBar(fitBoth);
+const placeKey = (s: ViewState) => s.panes.map((p) => `${p.label?.osm ?? ''}@${p.label?.anchor?.join(',') ?? ''}`).join('|');
+store.subscribe((s, prev) => placeKey(s) !== placeKey(prev) && void loadPlaces());
+void loadPlaces();
+
 // Satellite: the newest clear Sentinel-2 scene over each pane, with its date.
 const sceneClient = new SceneClient();
 const scenes = panes.map((p) => {
@@ -194,7 +267,7 @@ const actions = {
   },
 };
 const hinge = new Hinge(store, actions);
-appEl.append(hinge.el, dock.el);
+appEl.append(hinge.el, result.el, dock.el);
 
 // Keyboard shortcuts (ignored while typing).
 window.addEventListener('keydown', (e) => {
@@ -206,6 +279,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'x' || e.key === 'X') actions.swap();
   else if (e.key === 'r' || e.key === 'R') toggleRings();
   else if (e.key === 'h' || e.key === 'H') goHomeAll();
+  else if (e.key === 'f' || e.key === 'F') fitBoth();
   else if (n >= 1 && n <= STYLES.length) void pickStyle(STYLES[n - 1].id);
   else return;
   e.preventDefault();
@@ -213,5 +287,5 @@ window.addEventListener('keydown', (e) => {
 
 if (import.meta.env.DEV) {
   // Debug handle for manual and scripted checks; stripped from production builds.
-  (window as unknown as { __cs: unknown }).__cs = { panes, store, sync, searches, homes, scenes };
+  (window as unknown as { __cs: unknown }).__cs = { panes, store, sync, searches, homes, scenes, places: () => places };
 }

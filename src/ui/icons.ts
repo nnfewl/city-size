@@ -19,5 +19,6 @@ export const icons = {
   home: icon('<path d="M2.5 7.25L8 2.75l5.5 4.5"/><path d="M4 6.25v6.5a.5.5 0 00.5.5h2.25V10h2.5v3.25h2.25a.5.5 0 00.5-.5v-6.5"/>'),
   homeFilled: `<svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.1L1.9 7.1a.6.6 0 00.76.93L3.4 7.4v5.35c0 .62.5 1.1 1.1 1.1h2.4V10.6h2.2v3.25h2.4c.6 0 1.1-.5 1.1-1.1V7.4l.74.62a.6.6 0 00.76-.93z" fill="currentColor"/></svg>`,
   close: icon('<path d="M4 4l8 8M12 4l-8 8"/>'),
+  fit: icon('<path d="M2.5 6V3.5a1 1 0 011-1H6M10 2.5h2.5a1 1 0 011 1V6M13.5 10v2.5a1 1 0 01-1 1H10M6 13.5H3.5a1 1 0 01-1-1V10"/><path d="M5.5 8h5M8 5.5v5" opacity=".6"/>'),
   info: icon('<circle cx="8" cy="8" r="5.75"/><path d="M8 7.25v3.5M8 5.25v.01"/>'),
 } as const;
