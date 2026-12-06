@@ -152,10 +152,21 @@ OpenFreeMap is a free, as-is service and may change, so keep its URLs in this co
 
 ## 10. Search
 
-- Nominatim: `https://nominatim.openstreetmap.org/search?q={query}&format=jsonv2&limit=5`
-- **Search runs on Enter only.** The public Nominatim server does not allow search-as-you-type.
-- Max 1 request per second; cache results in memory.
-- Show up to 5 results. Picking one moves that pane's centre there.
+Search as you type, in three layers:
+
+1. **Local index** (`src/data/places.tsv`, built by `scripts/build-places.py` from Wikidata, CC0):
+   every country and every place of 200,000+ people with an OSM boundary, with aliases
+   ("NYC", "München"). Loaded on first focus, matched in memory on every keystroke:
+   accent/case-insensitive word starts, one typo forgiven from 4 letters, ranked by match then population.
+2. **Photon** (`https://photon.komoot.io/api/`), built for type-ahead, for everything else
+   (suburbs, small towns, streets, addresses): 200 ms after the last keystroke, from 2 characters,
+   stale requests aborted, results cached, biased gently towards the pane's centre, re-ranked
+   client-side (match, then kind of place). While a request runs, the previous answer is filtered locally.
+3. **Nominatim** only on Enter if Photon fails. Its policy forbids autocomplete on the public
+   server; it is also used, 1 request/second, for outlines by OSM id.
+
+- Show up to 7 results, one per OSM object. Enter takes the highlighted (or top) result.
+- An empty box shows the last 6 picks (this browser only).
 - **Searching never changes the scale**, only the centre, and it never moves the other pane (see §6).
 
 ## 11. URL state
@@ -193,7 +204,9 @@ src/
   scale.ts    // pure math (unit tested)
   sync.ts     // driver/follower logic
   styles.ts   // style ids, URLs, satellite builder
-  search.ts   // Nominatim client
+  search.ts   // Nominatim client (Enter fallback, outlines)
+  photon.ts   // type-ahead client + ranking
+  place-index.ts // in-memory index of big places
   ui/         // toolbar, search box, notes
 tests/
   scale.test.ts

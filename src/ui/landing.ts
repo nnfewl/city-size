@@ -57,14 +57,21 @@ export class Landing {
         'div.landing-step',
         {},
         h('p.landing-step-label.mono', {}, h('span', {}, '01'), ' / Compare'),
+        // One card, two rows, like a "from / to" form: each place gets the full width.
         h(
-          'div.landing-fields',
+          'div.landing-compare',
           {},
-          h('div.landing-field', {}, h('span.plate-badge.is-a', { 'aria-hidden': 'true' }, 'A'), a.el),
-          h('span.landing-with', {}, 'with'),
-          h('div.landing-field', {}, h('span.plate-badge', { 'aria-hidden': 'true' }, 'B'), b.el),
-          go,
+          // Markers drawn like the map draws them: your place solid orange, the other dashed.
+          h('div.landing-field', {}, h('span.landing-marker.is-own', { 'aria-hidden': 'true' }), a.el),
+          h(
+            'div.landing-field',
+            {},
+            // An SVG ring: a CSS dashed border on a 12 px circle only fits three dashes.
+            svg('<svg class="landing-marker is-other" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-dasharray="2.6 1.33"/></svg>'),
+            b.el,
+          ),
         ),
+        h('div.landing-actions', {}, go, h('span.landing-hint', {}, 'Start typing: cities appear as you type')),
       ),
       h(
         'div.landing-step',

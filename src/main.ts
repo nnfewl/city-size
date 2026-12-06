@@ -13,6 +13,8 @@ import { DEFAULT_STYLE, isStyleId, resolveStyle, STYLES, styleMeta, type StyleId
 import { assignHomes, HomeStore } from './homes';
 import { SceneClient } from './scene';
 import { NominatimClient, type Boundary, type SearchResult } from './search';
+import { PlaceSearch } from './photon';
+import { loadPlaceIndex } from './place-index';
 import { fitScale, Sync } from './sync';
 import { Dock } from './ui/dock';
 import { h, svg } from './ui/dom';
@@ -90,6 +92,8 @@ renderLabels();
 
 // Search: moves only that pane's centre; never the scale, never the other pane.
 const nominatim = new NominatimClient();
+// Typing: the in-memory index answers instantly, Photon fills in the rest (Nominatim on Enter if it fails).
+const placeSearch = new PlaceSearch(nominatim);
 const SEARCH_SHORTCUTS = ['/', '⇧/'];
 const pickPlace = (i: number, r: SearchResult) => {
   store.update((s) => ({ panes: s.panes.map((ps, j) => (j === i ? { ...ps, label: r.label } : ps)) }));
@@ -99,7 +103,9 @@ const searches = panes.map((p, i) => {
   const box = new SearchBox({
     paneLetter: String.fromCharCode(65 + i),
     shortcut: SEARCH_SHORTCUTS[i],
-    client: nominatim,
+    search: placeSearch,
+    index: loadPlaceIndex,
+    near: () => store.state.panes[i].center,
     onPick: (r) => pickPlace(i, r),
   });
   p.plate.searchSlot.append(box.el);
@@ -301,7 +307,8 @@ const landingSearches = panes.map(
     new SearchBox({
       paneLetter: String.fromCharCode(65 + i),
       shortcut: SEARCH_SHORTCUTS[i],
-      client: nominatim,
+      search: placeSearch,
+      index: loadPlaceIndex,
       placeholder: i === 0 ? 'Your city' : 'Any other place',
       keepPick: true,
       onPick: (r) => pickPlace(i, r),
