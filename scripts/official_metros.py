@@ -101,3 +101,35 @@ def build_us(xlsx, shp_zip, work, min_pop=300_000):
         out.append({'id': f'M{code}', 'title': m['title'], 'city': city, 'state': state, 'pop': int(sum(pop.get(f, 0) for f in m['counties'])), 'outline': _rings(union)})
     print(f'US: {len(out)} metro areas drawn from Census county outlines; skipped (county missing): {skipped}')
     return out
+
+
+# Australia: Greater Capital City Statistical Areas (ABS, ASGS Edition 3, 2021, CC BY 4.0), the
+# official whole-city boundaries (Greater Sydney takes in the Blue Mountains):
+#     https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/GCCSA_2021_AUST_SHP_GDA2020.zip
+# Populations: 2021 Census usual residents, by GCCSA (ABS). Ids "M9000" + state code.
+AU_POP_2021 = {
+    '1GSYD': 5_231_147,
+    '2GMEL': 4_917_750,
+    '3GBRI': 2_526_238,
+    '4GADE': 1_387_290,
+    '5GPER': 2_116_647,
+    '6GHOB': 247_068,
+    '7GDAR': 139_902,
+}
+
+
+def build_au(shp_zip):
+    """The Greater Capital Cities, as the ABS draws them, simplified like the rest."""
+    reader = shapefile.Reader(shp_zip)
+    names = [f[0] for f in reader.fields[1:]]
+    out = []
+    for sr in reader.iterShapeRecords():
+        rec = dict(zip(names, sr.record))
+        code = rec['GCC_CODE21']
+        if code not in AU_POP_2021:
+            continue
+        geom = shape(sr.shape.__geo_interface__).buffer(0).simplify(SIMPLIFY_DEG, preserve_topology=True)
+        name = rec['GCC_NAME21']
+        out.append({'id': f'M9000{rec["STE_CODE21"]}', 'name': name, 'city': name.removeprefix('Greater '), 'pop': AU_POP_2021[code], 'outline': _rings(geom)})
+    print(f'Australia: {len(out)} Greater Capital City areas')
+    return out

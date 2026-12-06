@@ -5,7 +5,7 @@ Build src/data/places.tsv: the in-browser search index (see src/place-index.ts).
 Every Wikidata item with 200,000+ people, an OpenStreetMap relation (P402) and a location,
 plus every sovereign state. Wikidata is CC0. Run from the repo root:
 
-    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip] [--fua GHS_FUA_….gpkg]
+    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip] [--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip] [--fua GHS_FUA_….gpkg]
 
 Downloads go to workdir (default: a temp dir) and are reused if present. Five SPARQL queries, about a minute.
 
@@ -108,7 +108,7 @@ def main():
         del args[i : i + 2]
         return value
 
-    fua, us_xlsx, us_shp = option('--fua'), option('--us-metros'), option('--us-counties')
+    fua, us_xlsx, us_shp, au_shp = option('--fua'), option('--us-metros'), option('--us-counties'), option('--au-gccsa')
     work = args[0] if args else tempfile.mkdtemp(prefix='places-')
     rows = sparql(PLACES_Q, os.path.join(work, 'places.csv'))
     countries = {qid(r['item']) for r in sparql(COUNTRIES_Q, os.path.join(work, 'countries.csv'))}
@@ -183,14 +183,16 @@ def main():
         seen[('metro', m['osm'])] = (pop, '\t'.join([m['name'], ';'.join(aliases), m['osm'], f"{m['center'][0]:.2f}", f"{m['center'][1]:.2f}", str(country_index[m['country']]), str(pop // 1000), 'm']))
 
     shards = [{} for _ in range(URBAN_SHARDS)]
-    if us_xlsx:
+    if us_xlsx or au_shp:
         import official_metros
-
+    if us_xlsx:
         drawn = official_metros.build_us(us_xlsx, us_shp, work)
         add_drawn_metros(drawn, 'United States', seen, metros, shards, country_index, country_names)
+    if au_shp:
+        add_drawn_metros(official_metros.build_au(au_shp), 'Australia', seen, metros, shards, country_index, country_names)
     if fua:
         add_urban_areas(urban_areas.read(fua), seen, qid_of, metros, cores, shards)
-    if us_xlsx or fua:
+    if us_xlsx or au_shp or fua:
         os.makedirs(URBAN_DIR, exist_ok=True)
         for i, shard in enumerate(shards):
             with open(os.path.join(URBAN_DIR, f'{i:02}.json'), 'w', encoding='utf-8') as fh:
@@ -238,9 +240,9 @@ def add_drawn_metros(drawn, country, seen, metros, shards, country_index, countr
             main = max(rings, key=urban_areas.ring_area)
             lng, lat = f'{sum(x for x, _ in main) / len(main):.2f}', f'{sum(y for _, y in main) / len(main):.2f}'
         pop = int(float(f"{m['pop']:.3g}"))
-        seen[('metro', m['id'])] = (pop, '\t'.join([f"{m['city']} metro area", m['city'], m['id'], lng, lat, str(country_index[country]), str(pop // 1000), 'm']))
+        seen[('metro', m['id'])] = (pop, '\t'.join([m.get('name') or f"{m['city']} metro area", m['city'], m['id'], lng, lat, str(country_index[country]), str(pop // 1000), 'm']))
         shards[int(m['id'][1:]) % URBAN_SHARDS][m['id']] = {'outline': m['outline']}
-        metros.append({'center': [float(lng), float(lat)]})  # GHSL leaves these cities alone
+        metros.append({'center': [float(lng), float(lat)], 'rings': rings})  # GHSL leaves these alone
         added += 1
     print(f'{country}: {added} metro areas drawn from official definitions')
 
@@ -257,6 +259,7 @@ def add_urban_areas(areas, seen, qid_of, metros, cores, shards):
     rows = {k: row.split('\t') for k, (_, row) in seen.items() if k[0] != 'metro'}
     pops = {k: pop for k, (pop, _) in seen.items()}
     curated = [m['center'] for m in metros]
+    drawn = [r for m in metros for r in m.get('rings', [])]
     whole_osm = WHOLE_OSM
     used = set()  # (name, country): GHSL also names satellite towns' areas after the province ("Dhaka")
     added = promoted = 0
@@ -277,6 +280,9 @@ def add_urban_areas(areas, seen, qid_of, metros, cores, shards):
         inside = lambda lng, lat: urban_areas.point_in_ring((lng, lat), main)
         if any(inside(*c) for c in curated):
             continue
+        mid = (sum(x for x, _ in main) / len(main), sum(y for _, y in main) / len(main))
+        if any(urban_areas.point_in_ring(mid, r) for r in drawn):
+            continue  # inside a metro we drew from its official definition (Greater Brisbane)
         here = [k for k, f in rows.items() if f[7] in ('', 'p', 'm') and inside(float(f[3]), float(f[4]))]
         if any(rows[k][2] in whole_osm for k in here):
             continue

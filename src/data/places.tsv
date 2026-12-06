@@ -570,7 +570,7 @@ Tai'an		R3486494	117.08	36.20	6	5470
 Dazhou		R2787741	107.49	31.22	6	5470	
 Greater Accra Region	Accra	R1991849	0.00	5.75	116	5460	m
 Hyōgo Prefecture		R356912	135.18	34.69	18	5450	
-Sydney		R5750005	151.21	-33.87	100	5450	
+Sydney		R5750005	151.21	-33.87	100	5450	p
 Dubai metro area	Dubai	U8383	55.31	25.27	151	5440	m
 Hokkaido Prefecture		R3795658	141.35	43.06	18	5430	
 Suihua		R2755376	126.98	46.64	6	5420	
@@ -583,7 +583,7 @@ Davao Region		R3936842	125.58	7.08	23	5390
 Dar es Salaam Region	Dar es Salaam	R7202037	39.25	-6.75	42	5380	m
 Hokkaidō		R6679920	142.79	43.46	18	5380	
 Qiqihar		R2755137	123.95	47.34	6	5370	
-Melbourne		R4246124	144.96	-37.81	100	5350	
+Melbourne		R4246124	144.96	-37.81	100	5350	p
 Ilocos Region		R1552186	120.32	16.62	23	5340	
 Ankara Province	Ankara	R223422	32.86	39.93	7	5320	m
 Valencian Community		R349043	-0.75	39.50	8	5320	
@@ -601,6 +601,7 @@ Riyadh governorate	Riyadh	R12423679	46.72	24.70	112	5250	m
 Lucknow metro area	Lucknow	U4425	80.99	26.88	29	5240	m
 Palestine	PSE	R1703814	35.25	32.00		5230	c
 Yorkshire		R8484939	-1.08	53.96	21	5230	
+Greater Sydney	Sydney	M90001	151.21	-33.87	100	5230	m
 Provence-Alpes-Côte d'Azur		R8654	6.00	44.00	2	5220	
 Ogun State		R3718463	3.37	7.12	26	5220	
 Chiapas		R2556679	-92.45	16.53	43	5220	
@@ -652,6 +653,7 @@ East Midlands		R151279	-0.75	52.98	21	4930
 Milan metropolitan area		R17665342	9.19	45.47	9	4930	
 Gezira		R3774674	33.50	14.50	128	4930	
 Xiaogan		R3216406	113.91	30.93	6	4920	
+Greater Melbourne	Melbourne	M90002	144.96	-37.81	100	4920	m
 Algiers metro area	Algiers	U68	3.13	36.67	16	4920	m
 Negros Island Region	NIR	R17733978	123.00	10.00	23	4900	
 Guntur district		R2022220	80.45	16.30	29	4890	
@@ -1380,6 +1382,7 @@ Gilan Province		R241472	49.59	37.28	83	2530
 West Jakarta		R7626001	106.73	-6.18	56	2530	
 Longhua District		R5664193	114.02	22.66	6	2530	
 Béni Mellal-Khénifra		R4734547	-6.35	32.46	46	2530	
+Greater Brisbane	Brisbane	M90003	152.73	-27.42	100	2530	m
 Tunis metro area	Tunis	U8142	10.23	36.80	70	2530	m
 Conakry metro area	Conakry	U3384	-13.71	9.51	147	2530	m
 Nasarawa State		R3720495	8.30	8.53	26	2520	
@@ -1624,7 +1627,6 @@ Balrampur district		R1958964	82.18	27.43	29	2150
 Ordos City		R2752781	110.00	39.81	6	2150	
 Brazzaville		R16370691	15.27	-4.27	143	2150	
 Kushtia District		R9517082	89.22	23.92	38	2150	
-Brisbane metro area	Brisbane	U251	152.98	-27.50	100	2150	m
 Lara		R272744	-69.86	10.07	10	2140	
 Gaza Strip	Gaza	R1473938	34.40	31.45	87	2140	m
 Havana Province	Havana	R1854615	-82.40	23.10	97	2140	m
@@ -1645,6 +1647,7 @@ Central District		R1400928	34.87	31.93	84	2120
 New Mexico		R162014	-106.00	34.00	4	2120	
 Haiphong		R1902682	106.67	20.80	73	2120	
 Moulvibazar District		R9514617	91.83	24.50	38	2120	
+Greater Perth	Perth	M90005	115.90	-32.18	100	2120	m
 Mongala		R192821	21.52	2.15	32	2110	
 Bengkulu		R2390837	102.28	-3.82	56	2110	
 North Hwanghae Province		R356442	125.76	38.51	57	2110	
@@ -2029,7 +2032,6 @@ Changshu		R4591597	120.73	31.65	6	1680
 Kampala		R10546821	32.58	0.31	82	1680	p
 Providence metro area	Providence	M39300	-71.28	41.59	4	1680	m
 Madiun metro area	Madiun	U5358	111.47	-7.76	56	1680	m
-Perth metro area	Perth	U235	115.95	-31.96	100	1680	m
 Liverpool metro area	Liverpool	U8404	-2.92	53.42	21	1680	m
 Cheshire		R8765828	-2.51	53.23	21	1670	
 Pidu District		R3581605	103.90	30.80	6	1670	
@@ -2383,7 +2385,7 @@ Porto Alegre		R242397	-51.23	-30.03	5	1390	p
 Barwani district		R1976212	74.92	22.02	29	1390	
 Kayseri		R154451	35.49	38.72	7	1390	
 Kayseri Province		R154451	35.50	38.74	7	1390	
-Adelaide		R11381689	138.60	-34.93	100	1390	
+Adelaide		R11381689	138.60	-34.93	100	1390	p
 Bathinda District		R1948503	74.94	30.21	29	1390	
 Tonkpi		R1609818	-7.55	7.40	115	1390	
 Upper Nile		R2190518	32.67	9.53	117	1390	
@@ -2401,6 +2403,7 @@ Gandhinagar district		R1950886	72.65	23.21	29	1390
 Panjin		R2771970	122.06	41.12	6	1390	
 Fuqing		R3263966	119.37	25.72	6	1390	
 Bobai County		R2776349	109.97	22.28	6	1390	
+Greater Adelaide	Adelaide	M90004	138.60	-34.93	100	1390	m
 Ahwaz metro area	Ahwaz	U5547	48.74	31.33	83	1390	m
 Sylhet metro area	Sylhet	U331	91.94	24.91	38	1390	m
 New Hampshire		R67213	-71.50	44.00	4	1380	
@@ -3708,7 +3711,6 @@ Wuchang City		R2755763	127.50	44.83	6	881
 Province of Monza and Brianza		R251419	9.27	45.58	9	880	
 Gasabo District		R3963733	30.13	-1.88	71	880	
 Weishi County		R4568279	114.19	34.41	6	880	
-Concord metro area	Concord	U8490	-121.98	37.86	4	880	m
 Guyana		R287083	-59.32	5.73		879	c
 Thiès Department		R12982306	-16.87	14.73	108	879	
 Hà Nam		R1901010	105.97	20.53	73	878	
@@ -4524,7 +4526,6 @@ Gazakh-Tovuz Economic Region		R11819150	45.84	40.99	127	688
 Wenshang County		R3286957	116.49	35.73	6	688	
 Tongnan District		R2194821	105.83	30.18	6	688	
 Sheopur district		R1973955	76.70	25.67	29	688	
-Albany metro area	Albany	U8723	-73.89	42.76	4	688	m
 Hanzhong metro area	Hanzhong	U1123	107.00	33.07	6	688	m
 Pauri Garhwal district		R374972	78.74	29.80	29	687	
 Khmelnytskyi Raion		R11921572	27.02	49.43	28	687	
@@ -4920,7 +4921,6 @@ Enyang District		R8022755	106.64	31.79	6	620
 Coyoacán		R5605709	-99.16	19.35	43	620	
 Jackson metro area	Jackson	M27140	-90.36	32.70	4	620	m
 Zucheng metro area	Zucheng	U1970	119.50	36.05	6	620	m
-Ogden metro area	Ogden	U8543	-111.93	41.18	4	620	m
 Düsseldorf		R62539	6.78	51.23	3	619	p
 Indre-et-Loire		R7408	0.67	47.25	2	619	
 Jaén Province		R348998	-3.50	38.00	8	619	
@@ -5211,7 +5211,6 @@ Yizhang County		R3123969	112.95	25.40	6	580
 Jharsuguda district		R1984035	84.02	21.85	29	580	
 Viti Levu		R4097004	178.00	-17.80	168	580	
 Kon Tum		R1879515	107.92	14.75	73	580	
-Provo metro area	Provo	U8540	-111.80	40.24	4	580	m
 Wanning		R2784620	110.40	18.80	6	579	
 Zlín Region		R442449	17.70	49.20	75	579	
 Lin County		R3263818	110.99	37.95	6	579	
@@ -5695,7 +5694,6 @@ Jhelum metro area	Jhelum	U7125	73.72	32.96	86	523	m
 Maipú		R168259	-70.77	-33.52	60	522	
 Guangrao County		R5678408	118.37	37.07	6	522	
 Bengkalis		R7834374	102.08	1.49	56	522	
-Lakeland metro area	Lakeland	U8625	-81.94	28.05	4	522	m
 MBour metro area	MBour	U7622	-17.00	14.43	108	522	m
 Una district		R364144	76.19	31.58	29	521	
 Buca district		R1269254	27.17	38.39	7	521	
@@ -5790,7 +5788,6 @@ Taobei District		R2763759	122.85	45.62	6	510
 Ilemela District		R12698855	32.92	-2.58	42	510	
 Pensacola metro area	Pensacola	M37860	-87.43	30.56	4	510	m
 Deoghar metro area	Deoghar	U5077	86.69	24.51	29	510	m
-Youngstown metro area	Youngstown	U8695	-80.68	41.09	4	510	m
 Nong Bua Lamphu		R1925819	102.38	17.17	79	509	
 Qingtian		R3218862	120.29	28.14	6	509	
 Penglai District		R11246458	120.73	37.82	6	509	
@@ -6144,7 +6141,6 @@ Mykolaiv		R11622860	32.00	46.98	28	470
 Blackburn metro area	Blackburn	U8418	-2.31	53.83	21	470	m
 Changji/Sanji metro area	Changji/Sanji	U940	87.27	44.03	6	470	m
 Vigo metro area	Vigo	U7815	-8.73	42.24	8	470	m
-Canton metro area	Canton	U8691	-81.41	40.78	4	470	m
 Yangcheon District		R2414780	126.87	37.52	63	469	
 arrondissement of Aix-en-Provence		R1686391	5.33	43.50	2	469	
 Matagalpa Department		R2194958	-85.92	12.93	132	469	
@@ -6221,7 +6217,6 @@ Wushan County		R2692018	109.87	31.08	6	462
 Wuyi County		R3411907	119.81	28.90	6	462	
 Manado		R14907638	124.84	1.49	56	462	
 Kanazawa		R4800041	136.66	36.56	18	462	p
-Winston-Salem metro area	Winston-Salem	U8679	-80.26	36.10	4	462	m
 Kirehe District		R171655	30.73	-2.25	71	461	
 Lanús Partido		R1421519	-58.40	-34.70	24	461	
 Xundian Hui and Yi Autonomous County		R2723833	103.26	25.56	6	461	
@@ -6268,7 +6263,7 @@ Biharamulo District		R1600822	31.46	-2.77	42	457
 Sitti Zone		R3293965	42.00	10.25	88	457	
 Pinggu District	Pinggu	R2988900	117.10	40.14	6	457	m
 Amagasaki		R901520	135.41	34.73	18	456	
-York County	York	R417442	-76.73	39.92	4	456	m
+York County		R417442	-76.73	39.92	4	456	
 Imphal East district		R2027871	93.95	24.80	29	456	
 Pingguo City		R2773980	107.57	23.33	6	456	
 Middlesex County		R3353089	-81.50	43.00	76	456	
@@ -6400,7 +6395,6 @@ Wulian County		R5656045	119.21	35.75	6	444
 Dezful County		R6555015	48.77	32.57	83	444	
 Ensenada Municipality		R5605781	-116.00	31.52	43	444	
 Pidie		R8931187	96.11	5.08	56	444	
-Boise metro area	Boise	U8536	-116.24	43.61	4	444	m
 Macapá	MCP	R331473	-51.07	0.03	5	443	p
 La Vega Province		R3420314	-70.53	19.22	48	443	
 Bila Tserkva Raion		R11913383	30.19	49.65	28	443	
@@ -7000,7 +6994,6 @@ Sejong		R2349795	127.28	36.49	63	392
 Bandipore district		R9544369	74.65	34.42	29	392	
 Tláhuac		R5606536	-99.00	19.27	43	392	
 Shangcai metro area	Shangcai	U1713	114.27	33.27	6	392	m
-Pensacola metro area	Pensacola	U8599	-87.21	30.48	4	392	m
 Csongrád-Csanád County		R22265	20.25	46.42	25	391	
 Fang County		R3206790	110.74	32.05	6	391	
 Ushetu District		R13015767	32.41	-4.11	42	391	
@@ -7298,7 +7291,6 @@ Linxiang District		R2726304	100.09	23.89	6	371
 Mbeya District		R1600808	33.34	-8.93	42	371	
 Podor Department		R3046984	-14.96	16.66	108	371	
 Parroquia Miguel Peña		R10833241	-68.03	10.14	10	371	
-Springfield metro area	Springfield	U8595	-93.28	37.17	4	371	m
 Sasaram metro area	Sasaram	U4919	84.05	24.97	29	371	m
 Jönköping County		R54374	14.20	57.75	35	370	
 Suwayda Governorate		R184887	36.80	32.80	68	370	
@@ -7586,7 +7578,6 @@ Huailai County		R3295552	115.52	40.40	6	352
 Khan Yunis Governorate		R4731199	34.30	31.35	87	352	
 Muaro Jambi		R14940956	103.52	-1.45	56	352	
 Castellón de la Plana metro area	Castellón de la Plana	U7865	-0.13	39.99	8	352	m
-Killeen metro area	Killeen	U8563	-97.64	30.98	4	352	m
 梁山县 metro area	梁山县	U1687	116.12	35.77	6	352	m
 Milton Keynes metro area	Milton Keynes	U8449	-0.78	52.04	21	352	m
 Honolulu		R119231	-157.86	21.30	4	351	
@@ -7625,7 +7616,6 @@ Holguin		R5904276	-76.26	20.89	97	350
 Lemba		R10089740	15.32	-4.40	32	350	
 Pala metro area	Pala	U864	14.92	9.36	123	350	m
 Burhanpur metro area	Burhanpur	U4073	76.22	21.31	29	350	m
-Shreveport metro area	Shreveport	U8579	-93.72	32.50	4	350	m
 Province of Pesaro and Urbino		R42455	12.91	43.91	9	349	
 Qingyunpu District		R3170019	115.91	28.64	6	349	
 Yongshan County		R2402060	103.64	28.24	6	349	
@@ -8031,7 +8021,6 @@ arrondissement of Lorient		R1652956	-3.25	47.83	2	325
 South Bend metro area	South Bend	M43780	-86.24	41.67	4	325	m
 Dandong metro area	Dandong	U6890	124.41	40.11	57	325	m
 Kielce metro area	Kielce	U7335	20.66	50.90	15	325	m
-Ann Arbor metro area	Ann Arbor	U8685	-83.73	42.28	4	325	m
 Bonn		R62508	7.10	50.74	3	324	
 Northumberland		R88066	-2.00	55.17	21	324	
 Gutian County		R3277229	118.85	26.62	6	324	
@@ -8301,7 +8290,6 @@ Saidpur Upazila	Saidpur	R9526074	88.89	25.78	38	313	m
 Singrauli metro area	Singrauli	U4791	82.69	24.20	29	313	m
 Donghai metro area	Donghai	U2038	118.80	34.55	6	313	m
 Yizhen metro area	Yizhen	U2224	119.18	32.31	6	313	m
-Eugene metro area	Eugene	U8525	-123.16	44.04	4	313	m
 Province of Pescara		R41778	14.21	42.46	9	312	
 Ostalbkreis		R62708	10.10	48.87	3	312	
 Newark		R170486	-74.17	40.74	4	312	
@@ -9491,7 +9479,7 @@ Yakima County		R1153323	-120.74	46.46	4	257
 Kyivskyi Raion		R2944314	30.73	46.40	28	257	
 Unguja North Region		R1614022	39.33	-5.92	42	257	
 Municipio VI		R1462351	12.63	41.87	9	257	
-Winston-Salem		R180101	-80.26	36.10	4	257	p
+Winston-Salem		R180101	-80.26	36.10	4	257	
 Burdur Province		R2319368	30.08	37.42	7	257	
 City of Derby		R142308	-1.47	52.92	21	257	
 Irving		R5748832	-96.95	32.81	4	257	
@@ -9746,6 +9734,7 @@ Bole		R2751052	82.07	44.90	6	247
 Chishui		R2778808	105.69	28.59	6	247	
 Khomeyni Shahr		R8209097	51.54	32.69	83	247	
 Sarai Alamgir Tehsil		R16108322	73.75	32.90	86	247	
+Greater Hobart	Hobart	M90006	147.43	-42.86	100	247	m
 Sächsische Schweiz-Osterzgebirge District		R62485	13.83	50.90	3	246	
 Northampton		R11755384	-0.90	52.23	21	246	p
 Swansea		R87944	-4.00	51.58	21	246	p
@@ -9993,7 +9982,7 @@ Naic		R1491193	120.77	14.32	23	237
 Swindon		R110212	-1.74	51.57	21	236	p
 Shiroro		R3718406	6.68	10.12	26	236	
 Saratoga County		R1428790	-73.87	43.11	4	236	
-Boise		R121360	-116.24	43.61	4	236	p
+Boise		R121360	-116.24	43.61	4	236	
 Pak Kret		R2688301	100.50	13.91	79	236	
 Novo Hamburgo		R242616	-51.13	-29.68	5	236	p
 Longli County		R2777420	106.98	26.45	6	236	
@@ -11023,6 +11012,7 @@ Covasna County		R2248621	26.03	45.90	58	200
 Samoa	SAM	R1872673	-172.22	-13.74		200	c
 Sanhan District		R9132383	44.31	15.23	41	200	
 Saint Lucia		R550728	-60.97	13.88		168	c
+Greater Darwin	Darwin	M90007	131.08	-12.47	100	140	m
 Kiribati		R571178	173.03	1.47		135	c
 Seychelles	SEY	R536765	52.77	-7.10		120	c
 Grenada	GRN	R550727	-61.70	12.10		114	c

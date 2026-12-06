@@ -43,7 +43,7 @@ const DEFAULT_STATE: ViewState = {
   panes: [
     {
       center: [151.2093, -33.8688],
-      label: { name: 'Greater Sydney', detail: 'New South Wales, Australia', anchor: [151.2093, -33.8688], osm: 'R5750005' },
+      label: { name: 'Greater Sydney', detail: 'New South Wales, Australia', anchor: [151.2093, -33.8688], osm: 'M90001' },
     },
     {
       center: [-123.1207, 49.2827],

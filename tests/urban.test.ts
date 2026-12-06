@@ -34,6 +34,14 @@ describe('metro-area outlines', () => {
     }
   });
 
+  it('draws Greater Sydney as the ABS defines it, Blue Mountains included', () => {
+    const syd = rows.find((f) => f[0] === 'Greater Sydney' && f[2].startsWith('M'))!;
+    expect(syd[1].split(';')).toContain('Sydney');
+    const km2 = outlineArea(shard(shardOf(syd[2]))[syd[2]].outline) / 1e6;
+    expect(km2).toBeGreaterThan(12_000); // ABS: 12,368.7 km²; the OSM outline was 4,811
+    expect(km2).toBeLessThan(12_800);
+  });
+
   it('means the whole Los Angeles: the metro area, not the city', () => {
     const la = rows.find((f) => f[0] === 'Los Angeles metro area')!;
     expect(la[1].split(';')).toContain('Los Angeles');

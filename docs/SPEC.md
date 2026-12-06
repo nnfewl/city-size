@@ -165,6 +165,9 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
   the union of its counties' Census outlines (Los Angeles = LA County + Orange County). Ids "M" +
   CBSA code; `scripts/official_metros.py`, run with `--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip` (needs shapely and pyshp:
   `python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt`);
+- Australia's Greater Capital City Statistical Areas (ABS, 2021: Greater Sydney, Melbourne,
+  Brisbane, Perth, Adelaide, Hobart, Darwin), simplified like the rest, run with
+  `--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip`; ids "M9000" + state code;
 - else the GHSL Functional Urban Area (the city and its commuting zone), when it holds
   25%+ more people than the city: ids "U…", outlines bundled in `src/data/urban/` (32 shards,
   loaded on demand).
