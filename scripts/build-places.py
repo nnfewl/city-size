@@ -5,7 +5,7 @@ Build src/data/places.tsv: the in-browser search index (see src/place-index.ts).
 Every Wikidata item with 200,000+ people, an OpenStreetMap relation (P402) and a location,
 plus every sovereign state. Wikidata is CC0. Run from the repo root:
 
-    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip --us-pop cbsa-est2024-alldata.csv,prc-cbsa-est2024.csv] [--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip --au-pop abs-erp-gccsa.csv] [--ca-cma lcma000b21a_e.zip --ca-pop 98100005-eng.zip] [--eu-fua URAU_RG_100K_2024_4326_FUA.geojson --eu-cities URAU_RG_100K_2024_4326_CITIES.geojson --eu-pop urb_lpop1.json --eu-city-pop urb_cpop1.json --eu-lau LAU_RG_01M_2024_4326.gpkg] [--fua GHS_FUA_….gpkg]
+    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip --us-pop cbsa-est2024-alldata.csv,prc-cbsa-est2024.csv] [--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip --au-pop abs-erp-gccsa.csv] [--ca-cma lcma000b21a_e.zip --ca-pop 98100005-eng.zip] [--eu-fua URAU_RG_100K_2024_4326_FUA.geojson --eu-cities URAU_RG_100K_2024_4326_CITIES.geojson --eu-pop urb_lpop1.json --eu-city-pop urb_cpop1.json --eu-lau LAU_RG_01M_2024_4326.gpkg] [--th-bmr cache-dir] [--fua GHS_FUA_….gpkg]
 
 Downloads go to workdir (default: a temp dir) and are reused if present. Five SPARQL queries, about a minute.
 
@@ -115,6 +115,7 @@ def main():
     fua, us_xlsx, us_shp, au_shp, ca_shp = option('--fua'), option('--us-metros'), option('--us-counties'), option('--au-gccsa'), option('--ca-cma')
     us_pop, au_pop, ca_pop = option('--us-pop'), option('--au-pop'), option('--ca-pop')
     eu_fua, eu_cities, eu_pop, eu_city_pop, eu_lau = option('--eu-fua'), option('--eu-cities'), option('--eu-pop'), option('--eu-city-pop'), option('--eu-lau')
+    th_bmr = option('--th-bmr')  # a cache dir: the six provinces' OSM outlines and the sea, fetched once
     work = args[0] if args else tempfile.mkdtemp(prefix='places-')
     rows = sparql(PLACES_Q, os.path.join(work, 'places.csv'))
     countries = {qid(r['item']) for r in sparql(COUNTRIES_Q, os.path.join(work, 'countries.csv'))}
@@ -189,7 +190,7 @@ def main():
         seen[('metro', m['osm'])] = (pop, '\t'.join([m['name'], ';'.join(aliases), m['osm'], f"{m['center'][0]:.2f}", f"{m['center'][1]:.2f}", str(country_index[m['country']]), str(pop // 1000), 'm']))
 
     shards = [{} for _ in range(URBAN_SHARDS)]
-    if us_xlsx or au_shp or ca_shp or eu_fua:
+    if us_xlsx or au_shp or ca_shp or eu_fua or th_bmr:
         import official_metros
     if us_xlsx:
         drawn = official_metros.build_us(us_xlsx, us_shp, us_pop.split(','))
@@ -200,13 +201,15 @@ def main():
         add_drawn_metros(official_metros.build_ca(ca_shp, ca_pop), 'Canada', seen, metros, shards, country_index, country_names)
     if eu_fua:
         add_drawn_metros(official_metros.build_eu(eu_fua, eu_cities, eu_pop, eu_city_pop, eu_lau), 'Europe', seen, metros, shards, country_index, country_names)
+    if th_bmr:
+        add_drawn_metros(official_metros.build_th(th_bmr), 'Thailand', seen, metros, shards, country_index, country_names)
     if fua:
         areas = urban_areas.read(fua)
         cn_q = {qid(r['item']) for r in sparql(CN_CITIES_Q, os.path.join(work, 'cn-cities.csv'))}
         cn_cities = {f'R{osm}' for q, it in items.items() if q in cn_q for osm in it['osm']}
         add_china_urban_areas([a for a in areas if a['iso'] == 'CHN'], seen, metros, shards, country_index, cn_cities)
         add_urban_areas([a for a in areas if a['iso'] != 'CHN'], seen, qid_of, metros, cores, shards)
-    if us_xlsx or au_shp or ca_shp or eu_fua or fua:
+    if us_xlsx or au_shp or ca_shp or eu_fua or th_bmr or fua:
         # Light outlines (drawn at once), in shards; the official metros' sharp ones (loaded next), a file each.
         os.makedirs(URBAN_DIR, exist_ok=True)
         for i, shard in enumerate(shards):

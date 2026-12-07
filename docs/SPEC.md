@@ -199,6 +199,13 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
   25%+ more people than the city: ids "U…", outlines bundled in `src/data/urban/` (32 shards,
   loaded on demand).
 
+**Thailand**: Bangkok's whole city is the Bangkok Metropolitan Region ("Bangkok and Vicinities":
+Bangkok, Samut Prakan, Nonthaburi, Pathum Thani, Nakhon Pathom, Samut Sakhon), id M6764001:
+the six provinces' OpenStreetMap boundaries, unioned and trimmed to the coast with sea polygons
+from the base map's tiles (`scripts/sea-from-tiles.mjs`); 7,712 km² drawn vs 7,762 km² official.
+Population 10,906,861, registered, 31 Dec 2024 (DOPA, via NSO Statistical Yearbook 2025, Table 1.5).
+Built with `--th-bmr <cache dir>`.
+
 **Outline detail**: each outline draws twice. A light one comes first (official metros simplified
 to ~400 m, OpenStreetMap places to ~100 m), then the sharp one replaces it: official metros at
 ~30 m with coordinates to ~10 m (`src/data/urban-fine/<id>.json`, one file each, typically 4 KB

@@ -17,18 +17,17 @@ coordinates to ~10 m: smooth at any size the demo shows it.
 """
 import json
 import os
-import subprocess
 import sys
-import time
-import urllib.request
 
 from shapely.geometry import MultiPolygon, Polygon, shape
 from shapely.ops import unary_union
 
+sys.path.insert(0, os.path.dirname(__file__))
+import official_metros  # noqa: E402
+
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 OUT = os.path.join(ROOT, 'src/data/demo-outlines.ts')
 FINE = os.path.join(ROOT, 'src/data/urban-fine')
-UA = 'city-size-build/0.1 (home-lab)'
 FETCH_DEG = 0.0001  # ~10 m from Nominatim
 SIMPLIFY_DEG = 0.0005  # ~50 m in the file: finer can't be seen at the demo's size (150-250 m a pixel)
 
@@ -41,7 +40,7 @@ CITIES = [
     ('calgary', 'Calgary metro area', 'M8825'),
     ('london', 'Greater London', ['R175342']),
     ('manchester', 'Greater Manchester', ['R88084']),
-    ('bangkok', 'Bangkok Metropolitan Region', ['R92277', 'R1908796', 'R1908797', 'R1908815', 'R1908816', 'R1908788']),
+    ('bangkok', 'Bangkok Metropolitan Region', 'bangkok-region'),
     ('mexicoCity', 'Greater Mexico City', ['R16948653']),
     ('mumbai', 'Mumbai Metropolitan Region', ['R13312356']),
     ('saoPaulo', 'Greater São Paulo', ['R2661855']),
@@ -50,41 +49,17 @@ CITIES = [
     ('rio', 'Greater Rio de Janeiro', ['R10588599']),
 ]
 
-# Regions whose OSM boundary runs out to sea, trimmed to the coast (west, south, east, north).
-SEA = {'bangkok': (99.9, 13.1, 101.2, 13.9)}
-
 PAIRS = [('moscow', 'mexicoCity'), ('berlin', 'bangkok'), ('london', 'mumbai'), ('edmonton', 'saoPaulo'),
          ('manchester', 'lima'), ('calgary', 'manila'), ('kyiv', 'rio')]
 
 
 def osm_shape(osm_id, cache):
-    """One OSM relation's outline at ~10 m, cached on disk (Nominatim: one request a second)."""
-    path = os.path.join(cache, f'{osm_id}.json')
-    if not os.path.exists(path):
-        url = f'https://nominatim.openstreetmap.org/lookup?osm_ids={osm_id}&format=jsonv2&polygon_geojson=1&polygon_threshold={FETCH_DEG}'
-        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=120) as r:
-            data = r.read()
-        with open(path, 'wb') as f:
-            f.write(data)
-        time.sleep(1.1)
-    items = json.load(open(path, encoding='utf-8'))
-    if not items:
-        sys.exit(f'{osm_id}: not found')
-    return shape(items[0]['geojson']).buffer(0)
+    return official_metros.osm_boundary(osm_id, cache, FETCH_DEG)
 
 
 def drawn_shape(metro_id):
     rings = json.load(open(os.path.join(FINE, f'{metro_id}.json'), encoding='utf-8'))
     return unary_union([Polygon(p[0], p[1:]) for p in rings]).buffer(0)
-
-
-def without_sea(geom, var, cache):
-    """Cut the sea out, with sea polygons from the base map's tiles (sea-from-tiles.mjs)."""
-    path = os.path.join(cache, f'sea-{var}.geojson')
-    if not os.path.exists(path):
-        subprocess.run(['node', os.path.join(ROOT, 'scripts/sea-from-tiles.mjs'), *map(str, SEA[var]), path], check=True, cwd=ROOT)
-    sea = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open(path, encoding='utf-8'))['features']])
-    return geom.difference(sea.buffer(0.0002))  # and the thin slivers along the shore
 
 
 def largest_ring(geom):
@@ -98,9 +73,10 @@ def main():
     os.makedirs(cache, exist_ok=True)
     lines = []
     for var, name, source in CITIES:
-        geom = drawn_shape(source) if isinstance(source, str) else unary_union([osm_shape(i, cache) for i in source])
-        if var in SEA:
-            geom = without_sea(geom, var, cache)
+        if source == 'bangkok-region':
+            geom = official_metros.bangkok_region(cache)  # as the app draws it
+        else:
+            geom = drawn_shape(source) if isinstance(source, str) else unary_union([osm_shape(i, cache) for i in source])
         ring = largest_ring(geom)
         print(f'{name}: {len(ring)} points')
         lines.append(f'const {var}: DemoCity = {{ name: {json.dumps(name, ensure_ascii=False)}, outline: {json.dumps(ring, separators=(",", ":"))} }};')

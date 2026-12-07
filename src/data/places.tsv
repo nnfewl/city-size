@@ -191,7 +191,6 @@ Southern Federal District		R1059500	42.00	47.00	0	16600
 Siberian Federal District		R1221148	83.00	55.00	0	16500	
 Kashmir		R14101768	76.00	34.50	6	16300	
 Central-West Region		R3359944	-53.52	-14.78	5	16300	
-Bangkok metro area	Bangkok	U8088	100.52	13.75	79	16300	m
 State of Mexico		R1376489	-99.63	19.35	43	16200	
 Kano State		R3710302	8.50	11.50	26	16100	
 Rangpur Division		R3921211	89.00	25.83	38	15800	
@@ -270,6 +269,7 @@ Lagos State	Lagos	R3718182	3.75	6.58	26	11000
 Haiti	HAI	R307829	-72.80	19.00		11000	c
 Linyi		R2801712	118.35	35.10	6	11000	a
 Czech Republic		R51684	15.00	50.00		10900	c
+Bangkok Metropolitan Region	Bangkok	M6764001	100.52	13.75	79	10900	m
 Dominican Republic	RD	R307828	-70.20	18.80		10800	c
 Surabaya metro area	Surabaya	U5374	112.74	-7.25	56	10800	m
 Georgia		R161957	-83.50	33.00	4	10700	

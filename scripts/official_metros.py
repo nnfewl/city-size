@@ -14,7 +14,7 @@ Populations: Census Bureau metro-area estimates, vintage 2024 (July 1, 2024), st
 Also Australia (ABS), Canada (Statistics Canada) and Europe (Eurostat), below. Needs shapely, pyshp
 and pyogrio (scripts/requirements.txt).
 """
-import csv, io, re, zipfile
+import csv, io, json, os, re, zipfile
 import xml.etree.ElementTree as ET
 
 import shapefile
@@ -305,3 +305,55 @@ def build_eu(fua_geojson, cities_geojson, pop_json, city_pop_json, lau_gpkg=None
         })
     print(f'Europe: {len(out)} functional urban areas of {min_pop:,}+ people; no population: {unknown}')
     return out
+
+
+# Thailand: the Bangkok Metropolitan Region (Bangkok and Vicinities: Bangkok and the five provinces
+# around it), as the National Statistical Office groups it. Drawn as the union of the six
+# provinces' OpenStreetMap boundaries (© OpenStreetMap contributors, ODbL), trimmed to the coast
+# (the coastal provinces' OSM boundaries run out into the Gulf; the sea comes from the base map's
+# own tiles, scripts/sea-from-tiles.mjs). Population: registered population, 31 Dec 2024,
+# Department of Provincial Administration, as printed in the NSO Statistical Yearbook Thailand 2025,
+# Table 1.5 ("Bangkok and Vicinities"; the six provinces add up to it):
+#     https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/1/T%201.5%202025.pdf
+TH_BMR_OSM = ['R92277', 'R1908815', 'R1908796', 'R1908797', 'R1908788', 'R1908816']  # Bangkok, Samut Prakan, Nonthaburi, Pathum Thani, Nakhon Pathom, Samut Sakhon
+TH_BMR_POP = 10_906_861
+TH_BMR_BOX = (99.9, 13.1, 101.2, 13.9)  # west, south, east, north: the sea to cut out
+
+
+def osm_boundary(osm_id, cache, threshold=0.0001):
+    """An OSM relation's outline from Nominatim at ~10 m, cached in `cache` (one request a second)."""
+    import time
+    import urllib.request
+    path = os.path.join(cache, f'{osm_id}.json')
+    if not os.path.exists(path):
+        url = f'https://nominatim.openstreetmap.org/lookup?osm_ids={osm_id}&format=jsonv2&polygon_geojson=1&polygon_threshold={threshold}'
+        req = urllib.request.Request(url, headers={'User-Agent': 'city-size-build/0.1 (home-lab)'})
+        with urllib.request.urlopen(req, timeout=120) as r, open(path, 'wb') as f:
+            f.write(r.read())
+        time.sleep(1.1)
+    items = json.load(open(path, encoding='utf-8'))
+    if not items:
+        raise SystemExit(f'{osm_id}: not found on Nominatim')
+    return shape(items[0]['geojson']).buffer(0)
+
+
+def land_only(geom, box, cache, name):
+    """`geom` without the sea in `box` (sea polygons from the base map's tiles, cached)."""
+    import subprocess
+    path = os.path.join(cache, f'sea-{name}.geojson')
+    if not os.path.exists(path):
+        script = os.path.join(os.path.dirname(__file__), 'sea-from-tiles.mjs')
+        subprocess.run(['node', script, *map(str, box), path], check=True, cwd=os.path.join(os.path.dirname(__file__), '..'))
+    sea = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open(path, encoding='utf-8'))['features']])
+    return geom.difference(sea.buffer(0.0002))  # and the thin slivers along the shore
+
+
+def bangkok_region(cache):
+    os.makedirs(cache, exist_ok=True)
+    return land_only(unary_union([osm_boundary(i, cache) for i in TH_BMR_OSM]), TH_BMR_BOX, cache, 'bangkok')
+
+
+def build_th(cache):
+    m = {'id': 'M6764001', 'city': 'Bangkok', 'name': 'Bangkok Metropolitan Region', 'pop': TH_BMR_POP, **_draw(bangkok_region(cache))}
+    print('Thailand: the Bangkok Metropolitan Region')
+    return [m]
