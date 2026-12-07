@@ -173,6 +173,15 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
   run with `--ca-cma lcma000b21a_e.zip`; ids "M8" + CMA code. Vancouver stays Metro Vancouver
   (curated). Their areas run 1–7% above StatCan's "land area", which leaves out inland lakes and
   rivers; the outline, like any city boundary, takes them in;
+- Europe's functional urban areas of 300,000+ people (Eurostat Urban Audit 2024, EU-OECD
+  definition: the city and its commuting zone, built from whole municipalities; EU, EFTA, no UK),
+  run with `--eu-fua URAU_RG_100K_2024_4326_FUA.geojson --eu-pop urb_lpop1.json --eu-lau
+  LAU_RG_01M_2024_4326.gpkg`; ids "M7" + country (letters as 000-675) + area number. Populations
+  from Eurostat, latest year; Austria publishes none, so its areas count the 2024 population of
+  the municipalities inside (the same method matches Eurostat to 0.1% elsewhere). Eurostat names
+  are local ("Wien"): each finds its city through Wikidata's local name (P1705) and shows the
+  English one ("Vienna metro area"). Cities with a hand-checked boundary (Greater Paris, Milan,
+  Barcelona, Lisbon, Amsterdam, …) keep it;
 - else the GHSL Functional Urban Area (the city and its commuting zone), when it holds
   25%+ more people than the city: ids "U…", outlines bundled in `src/data/urban/` (32 shards,
   loaded on demand).

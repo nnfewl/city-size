@@ -1,2 +1,3 @@
 shapely>=2
 pyshp>=2
+pyogrio>=0.7  # GeoPackage reading, for --eu-lau

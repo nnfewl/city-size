@@ -9,8 +9,8 @@ United States: Metropolitan Statistical Areas, US Census Bureau (public domain),
     https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip
 County populations from Wikidata, by FIPS code (cached in the work dir).
 
-Also Australia (ABS) and Canada (Statistics Canada), below. Needs shapely and pyshp
-(scripts/requirements.txt).
+Also Australia (ABS), Canada (Statistics Canada) and Europe (Eurostat), below. Needs shapely, pyshp
+and pyogrio (scripts/requirements.txt).
 """
 import csv, os, re, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
@@ -204,4 +204,90 @@ def build_ca(shp_zip):
         city = CA_CITY.get(code) or pieces[0][0].split(' / ')[0]
         out.append({'id': f'M8{code}', 'city': city, 'pop': CA_POP_2021[code], 'outline': _rings(geom)})
     print(f'Canada: {len(out)} census metropolitan areas')
+    return out
+
+
+# Europe: functional urban areas (Eurostat / GISCO Urban Audit 2024, © EuroGeographics for the
+# administrative boundaries), the EU-OECD definition: a city and its commuting zone, built from
+# whole municipalities, the European counterpart of a US metro area. EU, EFTA, no UK:
+#     https://gisco-services.ec.europa.eu/distribution/v2/urau/geojson/URAU_RG_100K_2024_4326_FUA.geojson
+# Populations: Eurostat urb_lpop1 (population on 1 January, latest year given):
+#     https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/urb_lpop1?format=JSON&indic_ur=DE1001V&lang=EN
+# Austria publishes none there, so we count its areas ourselves: the 2024 population of each
+# municipality whose centre lies inside (GISCO LAU 2024; matches Eurostat's figures to 0.1%
+# where both exist and municipalities are small, as Austria's are):
+#     https://gisco-services.ec.europa.eu/distribution/v2/lau/gpkg/LAU_RG_01M_2024_4326.gpkg
+# Ids "M7" + country (two letters as 000-675) + the area's number: DE001F (Berlin) → M7081001.
+# Names are local ("Wien", "Bruxelles/Brussel"): each finds its city by name or alias.
+# English names where the local one finds nothing (Wikidata's local name for Genoa is Ligurian).
+EU_NAME = {
+    'IT001F': 'Rome', 'EL001F': 'Athens', 'EL002F': 'Thessaloniki', 'NL017F': 'The Hague', 'SE002F': 'Gothenburg', 'DK002F': 'Aarhus',
+    'IT006F': 'Genoa', 'IT027F': 'Padua', 'ES008F': 'Las Palmas de Gran Canaria', 'ES010F': 'Palma', 'DE098F': 'Oldenburg',
+}
+EU_COUNTRY = {
+    'AT': 'Austria', 'BE': 'Belgium', 'BG': 'Bulgaria', 'CH': 'Switzerland', 'CY': 'Cyprus', 'CZ': 'Czech Republic',
+    'DE': 'Germany', 'DK': 'Denmark', 'EE': 'Estonia', 'EL': 'Greece', 'ES': 'Spain', 'FI': 'Finland', 'FR': 'France',
+    'HR': 'Croatia', 'HU': 'Hungary', 'IE': 'Ireland', 'IS': 'Iceland', 'IT': 'Italy', 'LT': 'Lithuania',
+    'LU': 'Luxembourg', 'LV': 'Latvia', 'MT': 'Malta', 'NL': 'Netherlands', 'NO': 'Norway', 'PL': 'Poland',
+    'PT': 'Portugal', 'RO': 'Romania', 'SE': 'Sweden', 'SI': 'Slovenia', 'SK': 'Slovakia',
+}
+
+
+def _eurostat_pop(pop_json):
+    import json
+
+    p = json.load(open(pop_json, encoding='utf-8'))
+    cities = p['dimension']['cities']['category']['index']
+    times = p['dimension']['time']['category']['index']
+    years = sorted(times, key=times.get, reverse=True)
+    out = {}
+    for code, i in cities.items():
+        v = next((p['value'][k] for y in years if (k := str(i * len(times) + times[y])) in p['value']), None)
+        if v is not None:
+            out[code] = int(v)
+    return out
+
+
+def _lau_pop(lau_gpkg, areas, country):
+    """Population of each area, summed from the municipalities whose centre falls inside it."""
+    import pyogrio.raw
+    from shapely import from_wkb
+    from shapely.strtree import STRtree
+
+    meta, _, wkbs, fields = pyogrio.raw.read(lau_gpkg, where=f"CNTR_CODE = '{country}'")
+    pops = fields[list(meta['fields']).index('POP_2024')]
+    codes = list(areas)
+    tree = STRtree([areas[c] for c in codes])
+    out = dict.fromkeys(codes, 0)
+    for w, pop in zip(wkbs, pops):
+        for i in tree.query(from_wkb(w).representative_point(), predicate='within'):
+            out[codes[i]] += int(pop or 0)
+    return out
+
+
+def build_eu(fua_geojson, pop_json, lau_gpkg=None, min_pop=300_000):
+    """Europe's functional urban areas of min_pop+ people, simplified like the rest."""
+    import json
+
+    features = json.load(open(fua_geojson, encoding='utf-8'))['features']
+    pop = _eurostat_pop(pop_json)
+    geoms = {f['properties']['URAU_CODE']: shape(f['geometry']).buffer(0) for f in features}
+    if lau_gpkg:
+        for cc in sorted({f['properties']['CNTR_CODE'] for f in features if f['properties']['URAU_CODE'] not in pop}):
+            if cc == 'AT':  # the one country with small municipalities and no published figures
+                pop.update(_lau_pop(lau_gpkg, {c: g for c, g in geoms.items() if c.startswith(cc)}, cc))
+    out, unknown = [], []
+    for f in features:
+        pr = f['properties']
+        code = pr['URAU_CODE']
+        if code not in pop:
+            unknown.append(code)
+            continue
+        if pop[code] < min_pop or not re.fullmatch(r'[A-Z]{2}\d{3}F', code):
+            continue
+        cc = (ord(code[0]) - 65) * 26 + ord(code[1]) - 65
+        names = [n.strip() for n in pr['URAU_NAME'].split('/') if n.strip()]
+        geom = geoms[code].simplify(SIMPLIFY_DEG, preserve_topology=True)
+        out.append({'id': f'M7{cc:03}{code[2:5]}', 'city': EU_NAME.get(code, names[0]), 'names': names, 'country': EU_COUNTRY[pr['CNTR_CODE']], 'pop': pop[code], 'outline': _rings(geom)})
+    print(f'Europe: {len(out)} functional urban areas of {min_pop:,}+ people; no population: {unknown}')
     return out
