@@ -2116,3 +2116,383 @@ button.brand:hover {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Tour: a spotlight, a card, a task to try
+------------------------------------------------------------------- */
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none; /* the app stays live: trying things is the point */
+}
+
+.tour[hidden] {
+  display: none;
+}
+
+/* The dim is the spotlight's shadow, so the lit area is a hole you can click through. */
+.tour-spot {
+  position: fixed;
+  border-radius: var(--r-lg);
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 0 7px var(--accent-soft),
+    0 0 0 200vmax rgb(6 6 6 / 0.44);
+  transition:
+    left 0.38s var(--ease),
+    top 0.38s var(--ease),
+    width 0.38s var(--ease),
+    height 0.38s var(--ease),
+    opacity 0.25s var(--ease);
+  animation: tour-glow 2.4s var(--ease) infinite;
+}
+
+.tour.is-dim .tour-spot {
+  box-shadow: 0 0 0 200vmax rgb(6 6 6 / 0.5);
+  opacity: 1 !important;
+  animation: none;
+}
+
+@keyframes tour-glow {
+  50% {
+    box-shadow:
+      0 0 0 2px var(--accent),
+      0 0 0 12px color-mix(in oklab, var(--accent) 8%, transparent),
+      0 0 0 200vmax rgb(6 6 6 / 0.44);
+  }
+}
+
+.tour-card {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 352px;
+  padding: 16px 18px 14px;
+  border-radius: var(--r-lg);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow), 0 24px 60px rgb(0 0 0 / 0.28);
+  color: var(--fg);
+  pointer-events: auto;
+  overflow: hidden;
+  transition: transform 0.38s var(--ease);
+}
+
+.tour-card.is-in {
+  animation: tour-in 0.42s var(--spring) both;
+}
+
+.tour-card.is-centred {
+  width: 420px;
+  padding: 22px 24px 18px;
+}
+
+@keyframes tour-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+.tour.is-leaving {
+  animation: tour-out 0.22s var(--ease) both;
+}
+
+@keyframes tour-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.tour-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--surface-2);
+}
+
+.tour-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+  transition: width 0.5s var(--ease);
+}
+
+.tour-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.tour-count {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.tour-close {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: -6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tour-close:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+.tour-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.tour-card.is-centred .tour-title {
+  font-size: 34px;
+}
+
+.tour-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.tour-kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 5px;
+  margin: 0 1px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  box-shadow:
+    inset 0 0 0 1px var(--border-strong),
+    inset 0 -1.5px 0 var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--fg);
+}
+
+.tour-task {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 9px 11px;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.tour-task-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: tour-dot 1.4s var(--ease) infinite;
+}
+
+@keyframes tour-dot {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in oklab, var(--accent) 22%, transparent);
+  }
+}
+
+.tour-task.is-done {
+  background: color-mix(in oklab, #2fbf71 16%, transparent);
+  animation: tour-pop 0.4s var(--spring);
+}
+
+.tour-task.is-done .icon {
+  flex: none;
+  color: #1f9d5a;
+}
+
+@keyframes tour-pop {
+  40% {
+    transform: scale(1.04);
+  }
+}
+
+.tour-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tour-btn {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #160a00;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--spring),
+    background 0.15s var(--ease);
+}
+
+.tour-btn:active {
+  transform: scale(0.95);
+}
+
+.tour-btn:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+.tour-btn.is-ghost,
+.tour-btn.is-soft {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.tour-btn.is-ghost:hover,
+.tour-btn.is-soft:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+/* The gesture to try, drawn over the target: a hand that drags, or that swings round. */
+.tour-hint {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: none;
+  transition: transform 0.38s var(--ease);
+}
+
+.tour-hint.is-drag,
+.tour-hint.is-turn {
+  display: block;
+}
+
+.tour-hint .icon {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--accent) 25%, transparent),
+    0 6px 18px rgb(0 0 0 / 0.3);
+  color: #160a00;
+}
+
+.tour-hint.is-drag .icon {
+  animation: tour-drag 2.2s var(--ease) infinite;
+}
+
+.tour-hint.is-turn .icon {
+  animation: tour-turn 2.4s var(--ease) infinite;
+}
+
+@keyframes tour-drag {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  12% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(0, 0) scale(0.82);
+  }
+  72% {
+    transform: translate(70px, -38px) scale(0.82);
+    opacity: 1;
+  }
+  84%,
+  100% {
+    transform: translate(70px, -38px) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes tour-turn {
+  0% {
+    transform: rotate(0deg) translateX(48px) rotate(0deg);
+    opacity: 0;
+  }
+  12%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-260deg) translateX(48px) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+.tour-spark {
+  position: fixed;
+  z-index: 51;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  animation: tour-spark 0.75s var(--ease) forwards;
+}
+
+.tour-spark:nth-child(3n) {
+  background: #2fbf71;
+}
+
+@keyframes tour-spark {
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(var(--s));
+    opacity: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .tour-card,
+  .tour-card.is-centred {
+    width: calc(100vw - 16px);
+    padding: 14px 16px 12px;
+  }
+
+  .tour-card.is-centred .tour-title {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-spot,
+  .tour-card,
+  .tour-hint {
+    transition: none;
+  }
+
+  .tour-spot,
+  .tour-task-dot,
+  .tour-hint .icon,
+  .tour-card.is-in {
+    animation: none;
+  }
+}

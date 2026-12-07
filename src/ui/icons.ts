@@ -1,9 +1,12 @@
 import {
   ArrowLeftRight,
+  Check,
+  CircleHelp,
   Clock,
   Columns2,
   Crosshair,
   Earth,
+  Hand,
   House,
   Info,
   Link,
@@ -60,5 +63,8 @@ export const icons = {
   centre: icon(Crosshair),
   side: icon(Columns2),
   move: icon(Move),
+  hand: icon(Hand),
+  check: icon(Check),
+  help: icon(CircleHelp),
   info: icon(Info),
 } as const;

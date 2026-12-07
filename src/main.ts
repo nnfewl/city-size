@@ -4,7 +4,7 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import './maplibre-setup';
-import { extentAround, fitScale as fitToShapes, focusOf, outlineArea, type Outline } from './boundary';
+import { boundsOf, extentAround, fitScale as fitToShapes, focusOf, mainPolygon, outlineArea, type Outline } from './boundary';
 import { centredShape, fromLocal, invert, LAYOUT_LABEL, LAYOUT_MODES, placementFor, placeOther, type LayoutMode, type Placement } from './layout';
 import { pairKey, randomPair, type Pair } from './pairs';
 import { createPane, MAX_ZOOM, MIN_ZOOM } from './pane';
@@ -25,7 +25,9 @@ import { Hinge } from './ui/hinge';
 import { Landing } from './ui/landing';
 import { HomeMenu } from './ui/home-menu';
 import { bindHomeMarkers } from './ui/home-markers';
+import { tourSteps } from './tour-steps';
 import { LayoutMenu } from './ui/layout-menu';
+import { Tour, tourSeen } from './ui/tour';
 import { OutlineLayer, type GhostDrag } from './ui/outlines';
 import { ResultBar } from './ui/result';
 import { SceneLayer } from './ui/scene-layer';
@@ -377,6 +379,59 @@ dock.toggleSlot.append(outlinesBtn);
 // Layout of the other place over each map.
 const layoutMenu = new LayoutMenu(store, setLayout, () => setLayout('overlap'));
 dock.toggleSlot.append(layoutMenu.el);
+
+// The walkthrough: every feature, tried as you go. First visit to the app, the help button, or T.
+const helpBtn = h('button.dock-btn', { type: 'button', 'aria-label': 'Take the tour', 'data-tip': 'Tour  T', 'data-tip-pos': 'top' }, svg(icons.help));
+dock.toggleSlot.append(helpBtn);
+/** The dashed shape in the left map, on screen (clipped to that map), for the tour to point at. */
+function ghostRect(): DOMRect | null {
+  const g = ghostIn(0, placement());
+  if (!g || !store.state.outlines) return null;
+  const map = panes[0].map;
+  const b = boundsOf(mainPolygon(g.ghost));
+  const box = map.getContainer().getBoundingClientRect();
+  const nw = map.project([b.west, b.north]);
+  const se = map.project([b.east, b.south]);
+  const x0 = Math.max(box.left, box.left + nw.x);
+  const y0 = Math.max(box.top, box.top + nw.y);
+  const x1 = Math.min(box.right, box.left + se.x);
+  const y1 = Math.min(box.bottom, box.top + se.y);
+  return x1 - x0 > 4 && y1 - y0 > 4 ? new DOMRect(x0, y0, x1 - x0, y1 - y0) : null;
+}
+// Built on first use: the hinge and the rest of the chrome exist by then.
+let tour: Tour | null = null;
+const makeTour = () =>
+  new Tour(
+    tourSteps({
+      store,
+      plates: panes.map((p) => p.plate.el),
+      panes: panes.map((p) => p.map.getContainer()),
+      result: result.el,
+      hinge: hinge.el,
+      styles: switcher.el,
+      rings: ringsBtn,
+      outlines: outlinesBtn,
+      layout: layoutMenu.el,
+      scale: dock.el.querySelector<HTMLElement>('.scale-readout')!,
+      ghostRect,
+      names: () => {
+        const n = places.map((p, i) => p && (store.state.panes[i].label?.name ?? p.boundary.label.name));
+        return n[0] && n[1] ? [n[0], n[1]] : null;
+      },
+    }),
+  );
+function startTour(): void {
+  if (view !== 'app') return;
+  tour ??= makeTour();
+  if (!tour.isOpen) tour.start();
+}
+helpBtn.addEventListener('click', startTour);
+/** First time in the app: the tour, once the places have their shapes. */
+function maybeStartTour(): void {
+  if (tourSeen()) return;
+  void placesLoading.then(() => window.setTimeout(() => !tourSeen() && startTour(), 900));
+}
+
 const cycleLayout = () => setLayout(LAYOUT_MODES[(LAYOUT_MODES.indexOf(store.state.layout) + 1) % LAYOUT_MODES.length]);
 dock.setScale(store.state.metersPerPixel);
 store.subscribe((s) => dock.setScale(s.metersPerPixel));
@@ -422,11 +477,13 @@ function enterApp(push = true): void {
   landing.hide();
   appEl.classList.add('is-entering');
   window.setTimeout(() => appEl.classList.remove('is-entering'), 1400);
+  maybeStartTour();
 }
 
 function showLanding(push = true): void {
   if (view === 'landing' && landing.isOpen) return;
   view = 'landing';
+  tour?.close();
   if (push) history.pushState(null, '', location.pathname + location.search);
   landing.show(chosenNames());
 }
@@ -464,6 +521,7 @@ const landing = new Landing({
   demoStyle: () => resolveStyle(styleMeta(store.state.styleId).theme === 'dark' ? 'dark' : 'light'),
 });
 appEl.append(landing.el);
+if (view === 'app') maybeStartTour();
 window.addEventListener('popstate', () => (location.hash ? enterApp(false) : showLanding(false)));
 if (view === 'landing') landing.show(chosenNames());
 
@@ -504,6 +562,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 's' || e.key === 'S') setLayout('side');
   else if (e.key === 'd' || e.key === 'D') setLayout('free');
   else if (e.key === '0') setLayout('overlap');
+  else if (e.key === 't' || e.key === 'T') startTour();
   else if (e.key === '[' || e.key === '{') turnGhost(e.shiftKey ? 15 : 5);
   else if (e.key === ']' || e.key === '}') turnGhost(e.shiftKey ? -15 : -5);
   else if (n >= 1 && n <= STYLES.length) void pickStyle(STYLES[n - 1].id);
