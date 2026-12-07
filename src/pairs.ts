@@ -30,8 +30,8 @@ export const PAIRS: readonly Pair[] = [
   {
     id: 'berlin-rome',
     title: 'Berlin vs Rome',
-    a: p('Berlin', 'R62422', [13.405, 52.52], 'Germany'),
-    b: p('Metropolitan City of Rome', 'R41313', [12.4964, 41.9028], 'Italy'),
+    a: p('Berlin metro area', 'M7082001', [13.405, 52.52], 'Germany'),
+    b: p('Rome metro area', 'M7227001', [12.48, 41.89], 'Italy'),
   },
   { id: 'mumbai-london', title: 'Mumbai vs London', a: MUMBAI, b: LONDON },
   {
@@ -43,7 +43,7 @@ export const PAIRS: readonly Pair[] = [
   {
     id: 'edmonton-sao-paulo',
     title: 'Edmonton vs São Paulo',
-    a: p('Edmonton', 'R2564500', [-113.4909, 53.5461], 'Alberta, Canada'),
+    a: p('Edmonton metro area', 'M8835', [-113.49, 53.55], 'Canada'),
     b: p('Greater São Paulo', 'R2661855', [-46.6333, -23.5505], 'Brazil'),
   },
   { id: 'kyiv-bangkok', title: 'Kyiv vs Bangkok', a: p('Kyiv', 'R421866', [30.5234, 50.4501], 'Ukraine'), b: BANGKOK },
