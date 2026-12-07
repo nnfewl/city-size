@@ -329,6 +329,11 @@ def build_eu(fua_geojson, cities_geojson, pop_json, city_pop_json, lau_gpkg=None
 #     https://www.indec.gob.ar/ftp/cuadros/poblacion/c2022_bsas_est_c1_2.xlsx
 #   The partidos of San Fernando and Tigre take in the Paraná Delta's islands, which are kept (they
 #   are part of the definition); the rivers' water between them is cut out like the sea.
+# - Seoul Capital Area (수도권: Seoul, Incheon, Gyeonggi), as Korean law and statistics define it.
+#   Resident registration population, end of December 2025, Ministry of the Interior and Safety
+#   (9,299,548 + 3,051,961 + 13,730,135; Korean citizens, not foreign residents):
+#     https://jumin.mois.go.kr/
+#   Incheon's islands out in the Yellow Sea (Baengnyeong, Yeonpyeong, Deokjeok) are left out.
 OSM_REGIONS = [
     {
         'id': 'M6764001', 'city': 'Bangkok', 'name': 'Bangkok Metropolitan Region', 'country': 'Thailand', 'pop': 10_906_861,
@@ -358,6 +363,12 @@ OSM_REGIONS = [
         # take in the delta's water, about 500 km² of it
         'sea': (-58.95, -35.0, -57.9, -34.0),
         'water': ('ocean', 'river', 'lake'),
+    },
+    {
+        'id': 'M6410001', 'city': 'Seoul', 'name': 'Seoul Capital Area', 'country': 'South Korea', 'pop': 9_299_548 + 3_051_961 + 13_730_135,
+        'osm': ['R2297418', 'R2297419', 'R2306392'],  # Seoul, Incheon, Gyeonggi
+        'sea': (125.9, 36.85, 127.0, 37.85),
+        'keep': (126.3, 36.8, 128.0, 38.4),
     },
 ]
 

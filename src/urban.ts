@@ -1,7 +1,7 @@
 /**
  * Metro-area outlines, drawn by scripts/build-places.py: ids "M…" from official definitions
  * (US Census Bureau metro areas, ABS Greater Capital Cities, Statistics Canada census metropolitan
- * areas, Eurostat functional urban areas, Bangkok, Tokyo and Buenos Aires regions from OpenStreetMap), ids "U…" from GHSL Functional Urban Areas (© European Union, JRC, GHS-FUA R2019A,
+ * areas, Eurostat functional urban areas, Bangkok, Tokyo, Buenos Aires and Seoul regions from OpenStreetMap), ids "U…" from GHSL Functional Urban Areas (© European Union, JRC, GHS-FUA R2019A,
  * CC BY 4.0). The whole Los Angeles, not the city of Los Angeles. Split in shards, loaded on demand.
  */
 import type { Outline } from './boundary';

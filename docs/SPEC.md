@@ -212,6 +212,9 @@ base map's tiles (`scripts/sea-from-tiles.mjs`); ids "M6" + ISO numeric country 
 - Greater Buenos Aires (INDEC's Gran Buenos Aires: the Autonomous City and its 24 partidos),
   M6032001; the Paraná Delta islands of San Fernando and Tigre kept, the rivers' wide water cut
   out like the sea; ~3,990 km². 13,971,105, census 2022 final results (INDEC, Cuadros 1.1, 1.2).
+- Seoul Capital Area (Seoul, Incheon, Gyeonggi), M6410001; Incheon's far Yellow Sea islands left
+  out; ~11,700 km². 26,081,644, resident registration (citizens only), end of December 2025
+  (Ministry of the Interior and Safety).
 Built with `--osm-regions <cache dir>`.
 
 **Outline detail**: each outline draws twice. A light one comes first (official metros simplified
