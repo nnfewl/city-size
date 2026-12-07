@@ -292,7 +292,8 @@ function renderPlaces(): void {
   const p = placement();
   panes.forEach((_, i) => {
     const g = ghostIn(i, p);
-    outlines[i].set({ own: places[i]?.boundary.outline ?? null, ghost: g?.ghost ?? null, ghostCentre: g?.centre ?? null });
+    const other = places[1 - i] && (store.state.panes[1 - i].label?.name ?? places[1 - i]!.boundary.label.name);
+    outlines[i].set({ own: places[i]?.boundary.outline ?? null, ghost: g?.ghost ?? null, ghostCentre: g?.centre ?? null, ghostName: other });
   });
   const [a, b] = places.map((p, i) => p && { name: store.state.panes[i].label?.name ?? p.boundary.label.name, area: p.area });
   result.set(a, b);

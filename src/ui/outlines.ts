@@ -1,4 +1,4 @@
-import type { GeoJSONSource, GeoJSONSourceSpecification, MapLayerMouseEvent, MapLayerTouchEvent, Map as MlMap } from 'maplibre-gl';
+import { Marker, type GeoJSONSource, type GeoJSONSourceSpecification, type MapLayerMouseEvent, type MapLayerTouchEvent, type Map as MlMap } from 'maplibre-gl';
 import { groundSize, type Outline } from '../boundary';
 import { EARTH_RADIUS, metersPerPixel } from '../scale';
 import type { LngLat } from '../state';
@@ -17,7 +17,14 @@ const GHOST_FILL = [0.05, 0.14] as const;
 /** The ghost can be grabbed while it's at most this many times the view's size; past that, dragging pans. */
 const GRAB_MAX = 1.6;
 
-type Shapes = { own: Outline | null; ghost: Outline | null; ghostCentre?: LngLat | null };
+type Shapes = { own: Outline | null; ghost: Outline | null; ghostCentre?: LngLat | null; ghostName?: string | null };
+
+/** The shape's top: its northernmost point (where its name tag sits). */
+const topOf = (o: Outline): LngLat => {
+  let top = o[0][0][0];
+  for (const poly of o) for (const p of poly[0]) if (p[1] > top[1]) top = p;
+  return top;
+};
 
 /** A drag of the other place, in this pane: metres east and north, and a turn in degrees (anticlockwise). */
 export type GhostDrag = { east: number; north: number; turn: number };
@@ -45,6 +52,8 @@ export class OutlineLayer {
   private ownSize = 0;
   private ghostSize = 0;
   private held = false;
+  /** The other place's name, just above its dashed shape, so it isn't mistaken for this place. */
+  private tag = new Marker({ element: Object.assign(document.createElement('div'), { className: 'ghost-tag' }), anchor: 'bottom', offset: [0, -6] });
 
   constructor(
     private map: MlMap,
@@ -55,6 +64,16 @@ export class OutlineLayer {
     map.on('zoom', () => this.updateFill());
     if (map.isStyleLoaded()) this.mount();
     if (onDrag) this.bindDrag(onDrag);
+  }
+
+  private updateTag(): void {
+    const { ghost, ghostName } = this.shapes;
+    if (!ghost || !ghostName || !this.visible) return void this.tag.remove();
+    const el = this.tag.getElement();
+    el.textContent = ghostName;
+    el.title = `${ghostName}, moved here at its true size`;
+    this.tag.setLngLat(topOf(ghost));
+    if (!el.isConnected) this.tag.addTo(this.map);
   }
 
   /** The view's larger side, metres. */
@@ -153,6 +172,7 @@ export class OutlineLayer {
     this.ownSize = size ? Math.max(size.width, size.height) : 0;
     const g = shapes.ghost ? groundSize(shapes.ghost) : null;
     this.ghostSize = g ? Math.max(g.width, g.height) : 0;
+    this.updateTag();
     if (!this.map.getSource(OWN)) return this.mount();
     (this.map.getSource(OWN) as GeoJSONSource).setData(toFeature(shapes.own));
     (this.map.getSource(GHOST) as GeoJSONSource).setData(toFeature(shapes.ghost));
@@ -161,6 +181,7 @@ export class OutlineLayer {
 
   setVisible(visible: boolean): void {
     this.visible = visible;
+    this.updateTag();
     for (const id of OUTLINE_LAYERS)
       if (this.map.getLayer(id)) this.map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none');
   }

@@ -2496,3 +2496,20 @@ button.brand:hover {
     animation: none;
   }
 }
+
+/* The other place's name over its dashed shape: dashed like it, so the two read as one. */
+.ghost-tag {
+  pointer-events: none;
+  max-width: 220px;
+  padding: 2px 8px;
+  border: 1px dashed color-mix(in srgb, var(--fg) 70%, transparent);
+  border-radius: 999px;
+  background: var(--surface);
+  backdrop-filter: var(--glass-blur);
+  color: var(--fg);
+  font: 500 11.5px/1.4 var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
