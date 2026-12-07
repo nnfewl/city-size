@@ -334,6 +334,11 @@ def build_eu(fua_geojson, cities_geojson, pop_json, city_pop_json, lau_gpkg=None
 #   (9,299,548 + 3,051,961 + 13,730,135; Korean citizens, not foreign residents):
 #     https://jumin.mois.go.kr/
 #   Incheon's islands out in the Yellow Sea (Baengnyeong, Yeonpyeong, Deokjeok) are left out.
+# - Taipei–Keelung metropolitan area (臺北基隆都會區: Taipei, New Taipei, Keelung), as Taiwan's
+#   statistics office (DGBAS) defines it. Household registration, end of December 2025, Ministry
+#   of the Interior, open data ODRP013 summed over villages (2,439,507 + 4,044,831 + 359,836):
+#     https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP013/11412
+#   Keelung's islets far out to sea (Pengjia, Mianhua, Huaping) are left out.
 OSM_REGIONS = [
     {
         'id': 'M6764001', 'city': 'Bangkok', 'name': 'Bangkok Metropolitan Region', 'country': 'Thailand', 'pop': 10_906_861,
@@ -369,6 +374,12 @@ OSM_REGIONS = [
         'osm': ['R2297418', 'R2297419', 'R2306392'],  # Seoul, Incheon, Gyeonggi
         'sea': (125.9, 36.85, 127.0, 37.85),
         'keep': (126.3, 36.8, 128.0, 38.4),
+    },
+    {
+        'id': 'M6158001', 'city': 'Taipei', 'name': 'Greater Taipei', 'country': 'Taiwan', 'pop': 2_439_507 + 4_044_831 + 359_836,
+        'osm': ['R1293250', 'R1527220', 'R1296154'],  # Taipei, New Taipei, Keelung
+        'sea': (121.2, 24.85, 122.1, 25.4),
+        'keep': (121.2, 24.6, 122.0, 25.35),
     },
 ]
 

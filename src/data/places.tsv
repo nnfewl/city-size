@@ -312,7 +312,6 @@ Lower Peninsula of Michigan		R17583496	-84.73	43.66	4	9580
 Hangzhou metro area	Hangzhou	U2350	120.17	30.25	6	9580	m
 Wenzhou		R3289341	120.66	28.00	6	9570	a
 Cairo Governorate		R4103336	31.55	30.02	50	9540	
-New Taipei metro area	New Taipei	U8013	121.41	25.05	53	9530	m
 Tajikistan		R214626	71.37	38.58		9500	c
 Foshan		R3464719	113.11	23.03	6	9500	a
 South Sulawesi		R2388667	120.00	-3.75	56	9460	
@@ -443,6 +442,7 @@ Flemish Region		R53134	4.50	51.00	47	6860
 Laos		R49903	104.10	18.20		6860	c
 Himachal Pradesh	HP	R364186	77.17	31.10	29	6860	
 Kongo Central		R193090	13.48	-5.82	32	6840	
+Greater Taipei	Taipei	M6158001	121.56	25.04	53	6840	m
 Bauchi State		R3722233	9.81	10.31	26	6830	
 Paraguay		R287077	-58.00	-23.50		6810	c
 Indiana		R161816	-86.22	39.93	4	6790	
@@ -1484,7 +1484,7 @@ Sarawak		R3879784	113.00	2.50	120	2450
 Giridih district		R1972052	86.32	24.18	29	2450	
 Greater Perth	Perth	M90005	115.90	-32.18	100	2450	m
 Toluca metro area	Toluca	U6169	-99.65	19.30	43	2450	m
-Taipei		R1293250	121.56	25.04	53	2440	
+Taipei		R1293250	121.56	25.04	53	2440	p
 Sukabumi		R14918118	106.55	-6.99	56	2440	
 Zhuhai		R3464829	113.57	22.27	6	2440	a
 Yaoundé		R2746229	11.52	3.86	90	2440	p

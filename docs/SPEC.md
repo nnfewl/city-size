@@ -215,6 +215,9 @@ base map's tiles (`scripts/sea-from-tiles.mjs`); ids "M6" + ISO numeric country 
 - Seoul Capital Area (Seoul, Incheon, Gyeonggi), M6410001; Incheon's far Yellow Sea islands left
   out; ~11,700 km². 26,081,644, resident registration (citizens only), end of December 2025
   (Ministry of the Interior and Safety).
+- Greater Taipei, the Taipei–Keelung metropolitan area (Taipei, New Taipei, Keelung), M6158001;
+  Keelung's far islets left out; ~2,460 km². 6,844,174, household registration, end of December
+  2025 (Ministry of the Interior open data ODRP013, summed over villages).
 Built with `--osm-regions <cache dir>`.
 
 **Outline detail**: each outline draws twice. A light one comes first (official metros simplified
