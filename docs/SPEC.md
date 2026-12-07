@@ -182,6 +182,13 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
   are local ("Wien"): each finds its city through Wikidata's local name (P1705) and shows the
   English one ("Vienna metro area"). Cities with a hand-checked boundary (Greater Paris, Milan,
   Barcelona, Lisbon, Amsterdam, …) keep it;
+- in mainland China a "city" (市) is an administrative region, rural counties included
+  (Chongqing Municipality: 82,000 km²); what people call the city is its urban area. So each
+  GHSL urban area there is the whole city ("Chongqing metro area", 2,265 km²), named after the
+  city whose centre lies inside it (GHSL's own Chinese names are unreliable), and the
+  administrative city is listed below it as "administrative city" (flag "a"); cities are told
+  from districts by their Wikidata type (municipality, sub-provincial, prefecture- or
+  county-level city);
 - else the GHSL Functional Urban Area (the city and its commuting zone), when it holds
   25%+ more people than the city: ids "U…", outlines bundled in `src/data/urban/` (32 shards,
   loaded on demand).

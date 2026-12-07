@@ -16,14 +16,18 @@ export type IndexedPlace = {
   center: LngLat;
   country?: string;
   population: number;
-  /** metro: the whole city people mean (Greater Paris); core: the city proper inside one (Paris, 105 km²). */
-  role: 'country' | 'metro' | 'core' | 'place';
+  /**
+   * metro: the whole city people mean (Greater Paris); core: the city proper inside one (Paris,
+   * 105 km²); admin: an administrative "city" far bigger than the city (Chongqing, 82,000 km²).
+   */
+  role: 'country' | 'metro' | 'core' | 'admin' | 'place';
 };
 
 /**
  * One place per line, tab-separated:
  * name, aliases (";"), OSM id (R…), lng, lat, country index, population in thousands, and a role:
- * "c" country, "m" whole city (curated, scripts/metros.json), "p" the city proper inside one.
+ * "c" country, "m" whole city, "p" the city proper inside one, "a" an administrative city around one
+ * (China's prefecture-level cities and municipalities, rural counties included).
  * The first line lists the country names, also tab-separated.
  */
 export function parseIndex(text: string): IndexedPlace[] {
@@ -42,7 +46,7 @@ export function parseIndex(text: string): IndexedPlace[] {
       center: [Number(lng), Number(lat)],
       country: c ? countries[Number(c)] : undefined,
       population: (Number(pop) || 0) * 1000,
-      role: flag === 'c' ? 'country' : flag === 'm' ? 'metro' : flag === 'p' ? 'core' : 'place',
+      role: ({ c: 'country', m: 'metro', p: 'core', a: 'admin' } as const)[flag as 'c'] ?? 'place',
     });
   }
   return out;
@@ -68,6 +72,8 @@ export function nearPrefix(q: string, word: string): boolean {
   return [q.length - 1, q.length, q.length + 1].some((n) => n <= word.length && withinOneEdit(q, word.slice(0, n)));
 }
 
+const KIND: Partial<Record<IndexedPlace['role'], string>> = { country: 'country', core: 'city proper', admin: 'administrative city' };
+
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 
 export function toIndexResult(p: IndexedPlace, score?: number): SearchResult {
@@ -75,7 +81,7 @@ export function toIndexResult(p: IndexedPlace, score?: number): SearchResult {
     id: p.osm,
     center: p.center,
     label: { name: p.name, detail: p.role === 'country' ? undefined : p.country, anchor: p.center, osm: p.osm },
-    kind: p.role === 'country' ? 'country' : p.role === 'core' ? 'city proper' : `${compact.format(p.population)} people`,
+    kind: KIND[p.role] ?? `${compact.format(p.population)} people`,
     score,
   };
 }

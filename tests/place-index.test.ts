@@ -41,6 +41,15 @@ describe('PlaceIndex', () => {
     expect(la.search('los angeles').map((r) => r.label.osm)).toEqual(['U8487', 'R207359']);
   });
 
+  it('puts a Chinese city\'s urban area above its far bigger administrative city', () => {
+    const cq = new PlaceIndex(
+      parseIndex("People's Republic of China\nChongqing\t\tR913069\t106.55\t29.56\t0\t32100\ta\nChongqing metro area\tChongqing\tU1286\t106.55\t29.56\t0\t6040\tm\n"),
+    );
+    const out = cq.search('chongqing');
+    expect(out.map((r) => r.label.osm)).toEqual(['U1286', 'R913069']);
+    expect(out[1].kind).toBe('administrative city');
+  });
+
   it('says what a place is: a country, or how many people', () => {
     expect(index.search('united')[0].kind).toBe('country');
     expect(index.search('munich')[0].kind).toBe('1.5M people');

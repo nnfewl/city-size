@@ -71,6 +71,9 @@ COUNTRIES_Q = 'SELECT ?item WHERE { ?item wdt:P31 wd:Q3624078 . FILTER NOT EXIST
 LABELS_Q = f'SELECT ?item ?label WHERE {{ ?item wdt:P402 ?osm ; wdt:P1082 ?pop . FILTER(?pop >= {MIN_POP}) ?item rdfs:label ?label . FILTER(LANG(?label) = "en") }}'
 # Local names (P1705: Wien, Roma, Praha): Eurostat names its urban areas in the local language.
 NATIVE_Q = f'SELECT ?item ?native WHERE {{ ?item wdt:P402 ?osm ; wdt:P1082 ?pop ; wdt:P1705 ?native . FILTER(?pop >= {MIN_POP}) }}'
+# China's cities, all administrative regions with countryside: the municipalities (Beijing),
+# sub-provincial (Harbin), prefecture-level (Foshan) and county-level (Kunshan) cities.
+CN_CITIES_Q = 'SELECT DISTINCT ?item WHERE { VALUES ?type { wd:Q1208802 wd:Q250811 wd:Q748149 wd:Q1500350 } ?item wdt:P31 ?type ; wdt:P402 ?osm . }'
 ALIASES_Q = f'SELECT ?item ?alias WHERE {{ ?item wdt:P402 ?osm ; wdt:P1082 ?pop . FILTER(?pop >= {MIN_POP}) ?item skos:altLabel ?alias . FILTER(LANG(?alias) = "en") }}'
 COUNTRY_LABELS_Q = f'SELECT DISTINCT ?item ?label WHERE {{ {{ ?item wdt:P31 wd:Q3624078 }} UNION {{ ?x wdt:P402 ?osm ; wdt:P1082 ?pop ; wdt:P17 ?item . FILTER(?pop >= {MIN_POP}) }} ?item rdfs:label ?label . FILTER(LANG(?label) = "en") }}'
 
@@ -205,7 +208,11 @@ def main():
                 local.setdefault(f'R{osm}', []).extend(native.get(q, []))
         add_drawn_metros(official_metros.build_eu(eu_fua, eu_pop, eu_lau), 'Europe', seen, metros, shards, country_index, country_names, local)
     if fua:
-        add_urban_areas(urban_areas.read(fua), seen, qid_of, metros, cores, shards)
+        areas = urban_areas.read(fua)
+        cn_q = {qid(r['item']) for r in sparql(CN_CITIES_Q, os.path.join(work, 'cn-cities.csv'))}
+        cn_cities = {f'R{osm}' for q, it in items.items() if q in cn_q for osm in it['osm']}
+        add_china_urban_areas([a for a in areas if a['iso'] == 'CHN'], seen, metros, shards, country_index, cn_cities)
+        add_urban_areas([a for a in areas if a['iso'] != 'CHN'], seen, qid_of, metros, cores, shards)
     if us_xlsx or au_shp or ca_shp or eu_fua or fua:
         os.makedirs(URBAN_DIR, exist_ok=True)
         for i, shard in enumerate(shards):
@@ -281,6 +288,42 @@ def add_drawn_metros(drawn, country, seen, metros, shards, country_index, countr
         metros.append({'center': [float(lng), float(lat)], 'rings': rings})  # GHSL leaves these alone
         added += 1
     print(f'{country}: {added} metro areas drawn from official definitions')
+
+
+def add_china_urban_areas(areas, seen, metros, shards, country_index, cn_cities):
+    """
+    In China a "city" is an administrative region: Chongqing Municipality is 82,000 km² of
+    counties, farmland and mountains, Chengdu's prefecture takes in its rural counties. What
+    people call the city is its urban area. So each GHSL urban area becomes the whole city, named
+    after the administrative city whose centre lies inside it (GHSL's own Chinese names are
+    unreliable: it calls Shenzhen "Guangzhou"), and that administrative city is listed below it.
+    Only cities name an area (never a district like Pudong), and every city is labelled
+    administrative, also those whose urban area is a neighbour's (Foshan, in Guangzhou's).
+    """
+    china = str(country_index.get("People's Republic of China", ''))
+    rows = {k: row.split('\t') for k, (_, row) in seen.items() if k[0] != 'metro'}
+    cands = {k: f for k, f in rows.items() if f[5] == china and f[7] in ('', 'p') and f[2] in cn_cities}
+    taken, added = set(), 0
+    for a in sorted(areas, key=lambda a: -a['pop']):
+        rings = [p[0] for p in a['outline']]
+        here = [k for k, f in cands.items() if k not in taken and any(urban_areas.point_in_ring((float(f[3]), float(f[4])), r) for r in rings)]
+        if not here:
+            continue  # no city of 200,000+ people indexed inside: nothing to name it after
+        k = max(here, key=lambda k: seen[k][0])
+        taken.add(k)
+        f = rows[k]
+        f[7] = 'a'
+        seen[k] = (seen[k][0], '\t'.join(f))
+        pop = int(float(f"{a['pop']:.3g}"))
+        seen[('metro', a['id'])] = (pop, '\t'.join([f'{f[0]} metro area', ';'.join([f[0], *[x for x in f[1].split(';') if x]]), a['id'], f[3], f[4], china, str(pop // 1000), 'm']))
+        shards[int(a['id'][1:]) % URBAN_SHARDS][a['id']] = {'outline': a['outline']}
+        metros.append({'center': [float(f[3]), float(f[4])], 'rings': rings})
+        added += 1
+    for k, f in cands.items():
+        if f[7] != 'a':
+            f[7] = 'a'
+            seen[k] = (seen[k][0], '\t'.join(f))
+    print(f'China: {added} urban areas made the whole city, above the administrative city; {len(cands)} administrative cities')
 
 
 def add_urban_areas(areas, seen, qid_of, metros, cores, shards):
