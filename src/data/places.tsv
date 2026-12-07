@@ -93,10 +93,10 @@ Central Java		R2388357	110.00	-7.50	56	37900
 Greater Antilles		R11942344	-79.03	21.98		37900	
 Poland		R49715	19.00	52.00		37600	c
 Canada	CA;CAN	R1428125	-109.00	56.00		37000	c
+Greater Tokyo	Tokyo	M6392001	139.69	35.69	18	37000	m
 Morocco		R3630439	-6.00	32.00		36800	c
 Angola		R195267	17.35	-12.35		36700	c
 Shanxi		R913105	112.56	37.87	6	36500	
-Tokyo metro area	Tokyo	U5886	139.69	35.69	18	36500	m
 Oromia Region		R1707656	39.38	7.99	88	35500	
 Telangana		R3250963	79.30	17.90	29	35200	
 Uzbekistan		R196240	66.00	41.00		34900	c
@@ -202,7 +202,6 @@ Bahia		R362413	-41.69	-12.52	5	15300
 Zimbabwe		R195272	30.00	-19.00		15200	c
 Gauteng	PWV	R349344	28.00	-26.00	11	15100	
 Salsette		R13851673	72.90	19.20	29	15100	
-Buenos Aires metro area	Buenos Aires	U219	-58.38	-34.60	24	15000	m
 Southern Nations, Nationalities, and Peoples' Region	SNNPR	R1707657	37.10	6.50	88	14900	
 Karachi		R6080948	67.01	24.86	86	14900	
 New England	US	R9660059	-70.31	44.21	4	14800	
@@ -214,6 +213,7 @@ Ontario	ON;ONT	R68841	-85.00	50.00	76	14200
 Benin		R192784	2.18	8.83		14100	c
 Ho Chi Minh City	Saigon;HCMC	R1973756	106.70	10.78	73	14000	
 Metro Manila	Manila	R147488	121.03	14.57	23	14000	m
+Greater Buenos Aires	Buenos Aires	M6032001	-58.38	-34.60	24	14000	m
 Tianjin		R912999	117.21	39.15	6	13900	a
 Northwestern Federal District		R1216601	30.32	59.95	0	13900	
 Burundi		R195269	29.82	-3.67		13700	c

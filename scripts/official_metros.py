@@ -307,17 +307,59 @@ def build_eu(fua_geojson, cities_geojson, pop_json, city_pop_json, lau_gpkg=None
     return out
 
 
-# Thailand: the Bangkok Metropolitan Region (Bangkok and Vicinities: Bangkok and the five provinces
-# around it), as the National Statistical Office groups it. Drawn as the union of the six
-# provinces' OpenStreetMap boundaries (© OpenStreetMap contributors, ODbL), trimmed to the coast
-# (the coastal provinces' OSM boundaries run out into the Gulf; the sea comes from the base map's
-# own tiles, scripts/sea-from-tiles.mjs). Population: registered population, 31 Dec 2024,
-# Department of Provincial Administration, as printed in the NSO Statistical Yearbook Thailand 2025,
-# Table 1.5 ("Bangkok and Vicinities"; the six provinces add up to it):
+# Whole cities that statistics offices define as a group of provinces or districts, drawn as the
+# union of those parts' OpenStreetMap boundaries (© OpenStreetMap contributors, ODbL), trimmed to
+# the coast where the coastal parts' OSM boundaries run out to sea (the sea comes from the base
+# map's own tiles, scripts/sea-from-tiles.mjs). Ids "M6" + the country's ISO numeric code + "001".
+#
+# - Bangkok Metropolitan Region ("Bangkok and Vicinities": Bangkok and the five provinces around
+#   it), as Thailand's National Statistical Office groups it. Registered population, 31 Dec 2024,
+#   Department of Provincial Administration, NSO Statistical Yearbook Thailand 2025, Table 1.5:
 #     https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2025_webPage/File%20SYB/2025/1/T%201.5%202025.pdf
-TH_BMR_OSM = ['R92277', 'R1908815', 'R1908796', 'R1908797', 'R1908788', 'R1908816']  # Bangkok, Samut Prakan, Nonthaburi, Pathum Thani, Nakhon Pathom, Samut Sakhon
-TH_BMR_POP = 10_906_861
-TH_BMR_BOX = (99.9, 13.1, 101.2, 13.9)  # west, south, east, north: the sea to cut out
+# - Greater Tokyo, the Tokyo area (東京圏: Tokyo, Kanagawa, Saitama, Chiba) of Japan's government
+#   statistics. Population estimates, 1 Oct 2024, Statistics Bureau of Japan, Table 2 (第2表),
+#   total population in thousands (14,178 + 9,225 + 7,332 + 6,251):
+#     https://www.stat.go.jp/data/jinsui/2024np/zuhyou/05k2024-2.xlsx
+#   Tokyo's outlying islands (Izu, Ogasawara; under 3% of its people) are left out, so the shape
+#   is the contiguous city.
+# - Greater Buenos Aires (Gran Buenos Aires): the Autonomous City and the 24 partidos around it,
+#   as INDEC defines it. Census 2022, final results: Cuadro 1.1 (the City, 3,121,707) and
+#   Cuadro 1.2 ("24 Partidos del Gran Buenos Aires", 10,849,398):
+#     https://www.indec.gob.ar/ftp/cuadros/poblacion/c2022_caba_est_c1_1.xlsx
+#     https://www.indec.gob.ar/ftp/cuadros/poblacion/c2022_bsas_est_c1_2.xlsx
+#   The partidos of San Fernando and Tigre take in the Paraná Delta's islands, which are kept (they
+#   are part of the definition); the rivers' water between them is cut out like the sea.
+OSM_REGIONS = [
+    {
+        'id': 'M6764001', 'city': 'Bangkok', 'name': 'Bangkok Metropolitan Region', 'country': 'Thailand', 'pop': 10_906_861,
+        # Bangkok, Samut Prakan, Nonthaburi, Pathum Thani, Nakhon Pathom, Samut Sakhon
+        'osm': ['R92277', 'R1908815', 'R1908796', 'R1908797', 'R1908788', 'R1908816'],
+        'sea': (99.9, 13.1, 101.2, 13.9),  # west, south, east, north: where to cut out the sea
+    },
+    {
+        'id': 'M6392001', 'city': 'Tokyo', 'name': 'Greater Tokyo', 'country': 'Japan', 'pop': 36_986_000,
+        'osm': ['R1543125', 'R2689487', 'R1768185', 'R2679957'],  # Tokyo, Kanagawa, Saitama, Chiba
+        'sea': (138.9, 34.85, 141.0, 35.95),
+        'keep': (138.5, 34.85, 141.5, 36.5),  # the mainland: not Tokyo's islands far to the south
+    },
+    {
+        'id': 'M6032001', 'city': 'Buenos Aires', 'name': 'Greater Buenos Aires', 'country': 'Argentina', 'pop': 3_121_707 + 10_849_398,
+        'osm': [
+            'R1224652',  # Ciudad Autónoma de Buenos Aires
+            # the 24 partidos: Almirante Brown, Avellaneda, Berazategui, Esteban Echeverría, Ezeiza,
+            # Florencio Varela, General San Martín, Hurlingham, Ituzaingó, José C. Paz, La Matanza,
+            # Lanús, Lomas de Zamora, Malvinas Argentinas, Merlo, Moreno, Morón, Quilmes,
+            # San Fernando, San Isidro, San Miguel, Tigre, Tres de Febrero, Vicente López
+            'R2402606', 'R2146109', 'R2345171', 'R2401204', 'R2447377', 'R2404193', 'R1719022', 'R2026612',
+            'R2018776', 'R2430431', 'R1749088', 'R1421519', 'R2400639', 'R2430452', 'R2431612', 'R2431386',
+            'R1767342', 'R2068012', 'R2443418', 'R1769044', 'R2430369', 'R2411762', 'R1767378', 'R2752665',
+        ],
+        # the Río de la Plata, and the Paraná's channels: San Fernando's and Tigre's OSM boundaries
+        # take in the delta's water, about 500 km² of it
+        'sea': (-58.95, -35.0, -57.9, -34.0),
+        'water': ('ocean', 'river', 'lake'),
+    },
+]
 
 
 def osm_boundary(osm_id, cache, threshold=0.0001):
@@ -337,23 +379,39 @@ def osm_boundary(osm_id, cache, threshold=0.0001):
     return shape(items[0]['geojson']).buffer(0)
 
 
-def land_only(geom, box, cache, name):
-    """`geom` without the sea in `box` (sea polygons from the base map's tiles, cached)."""
+def land_only(geom, box, cache, name, water=('ocean',)):
+    """`geom` without the sea (and any other `water` classes) in `box`, from the base map's tiles, cached."""
     import subprocess
-    path = os.path.join(cache, f'sea-{name}.geojson')
+    path = os.path.join(cache, f"{'-'.join(water)}-{name}.geojson")
     if not os.path.exists(path):
         script = os.path.join(os.path.dirname(__file__), 'sea-from-tiles.mjs')
-        subprocess.run(['node', script, *map(str, box), path], check=True, cwd=os.path.join(os.path.dirname(__file__), '..'))
+        subprocess.run(['node', script, *map(str, box), path, ','.join(water)], check=True, cwd=os.path.join(os.path.dirname(__file__), '..'))
     sea = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open(path, encoding='utf-8'))['features']])
+    if water != ('ocean',):
+        sea = sea.buffer(-0.0012).buffer(0.0012)  # only wide water (~250 m+): not streams, canals or ponds
     return geom.difference(sea.buffer(0.0002))  # and the thin slivers along the shore
 
 
-def bangkok_region(cache):
+def osm_region(region, cache):
+    """A region's outline: its parts' union, kept to `keep` and trimmed to the coast."""
+    from shapely.geometry import box
     os.makedirs(cache, exist_ok=True)
-    return land_only(unary_union([osm_boundary(i, cache) for i in TH_BMR_OSM]), TH_BMR_BOX, cache, 'bangkok')
+    # closed by ~30 m: the parts' simplified boundaries leave slivers between neighbours
+    geom = unary_union([osm_boundary(i, cache) for i in region['osm']]).buffer(0.0003).buffer(-0.0003)
+    if 'keep' in region:
+        geom = geom.intersection(box(*region['keep']))
+    return land_only(geom, region['sea'], cache, region['id'], region.get('water', ('ocean',)))
 
 
-def build_th(cache):
-    m = {'id': 'M6764001', 'city': 'Bangkok', 'name': 'Bangkok Metropolitan Region', 'pop': TH_BMR_POP, **_draw(bangkok_region(cache))}
-    print('Thailand: the Bangkok Metropolitan Region')
-    return [m]
+def bangkok_region(cache):
+    return osm_region(OSM_REGIONS[0], cache)
+
+
+def build_osm_regions(cache):
+    """{country: [metro]} for add_drawn_metros."""
+    out = {}
+    for r in OSM_REGIONS:
+        m = {k: r[k] for k in ('id', 'city', 'name', 'pop')}
+        out.setdefault(r['country'], []).append({**m, **_draw(osm_region(r, cache))})
+        print(f"{r['country']}: {r['name']}")
+    return out

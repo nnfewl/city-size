@@ -199,12 +199,20 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
   25%+ more people than the city: ids "U…", outlines bundled in `src/data/urban/` (32 shards,
   loaded on demand).
 
-**Thailand**: Bangkok's whole city is the Bangkok Metropolitan Region ("Bangkok and Vicinities":
-Bangkok, Samut Prakan, Nonthaburi, Pathum Thani, Nakhon Pathom, Samut Sakhon), id M6764001:
-the six provinces' OpenStreetMap boundaries, unioned and trimmed to the coast with sea polygons
-from the base map's tiles (`scripts/sea-from-tiles.mjs`); 7,712 km² drawn vs 7,762 km² official.
-Population 10,906,861, registered, 31 Dec 2024 (DOPA, via NSO Statistical Yearbook 2025, Table 1.5).
-Built with `--th-bmr <cache dir>`.
+**Regions drawn from OpenStreetMap**: where a statistics office defines the whole city as a
+group of provinces or districts, it is drawn as the union of those parts' OpenStreetMap
+boundaries, gaps between neighbours closed and trimmed to the coast with sea polygons from the
+base map's tiles (`scripts/sea-from-tiles.mjs`); ids "M6" + ISO numeric country code + "001":
+- Bangkok Metropolitan Region ("Bangkok and Vicinities": Bangkok, Samut Prakan, Nonthaburi,
+  Pathum Thani, Nakhon Pathom, Samut Sakhon), M6764001; ~7,700 km² drawn vs 7,762 km² official.
+  10,906,861, registered, 31 Dec 2024 (DOPA, via NSO Statistical Yearbook 2025, Table 1.5).
+- Greater Tokyo, the Tokyo area of Japan's statistics (Tokyo, Kanagawa, Saitama, Chiba),
+  M6392001; Tokyo's outlying islands left out; ~13,150 km². 36,986,000, estimate, 1 Oct 2024
+  (Statistics Bureau of Japan, Table 2).
+- Greater Buenos Aires (INDEC's Gran Buenos Aires: the Autonomous City and its 24 partidos),
+  M6032001; the Paraná Delta islands of San Fernando and Tigre kept, the rivers' wide water cut
+  out like the sea; ~3,990 km². 13,971,105, census 2022 final results (INDEC, Cuadros 1.1, 1.2).
+Built with `--osm-regions <cache dir>`.
 
 **Outline detail**: each outline draws twice. A light one comes first (official metros simplified
 to ~400 m, OpenStreetMap places to ~100 m), then the sharp one replaces it: official metros at
