@@ -173,38 +173,6 @@
   "cityWikidata": "Q5465"
  },
  {
-  "city": "São Paulo",
-  "name": "Greater São Paulo",
-  "osm": "R2661855",
-  "aliases": [
-   "Sao Paulo"
-  ],
-  "country": "Brazil",
-  "center": [
-   -46.38,
-   -23.62
-  ],
-  "population": 20850000,
-  "wikidata": "Q1415666",
-  "cityWikidata": "Q174"
- },
- {
-  "city": "Rio de Janeiro",
-  "name": "Greater Rio de Janeiro",
-  "osm": "R10588599",
-  "aliases": [
-   "Rio"
-  ],
-  "country": "Brazil",
-  "center": [
-   -43.08,
-   -22.64
-  ],
-  "population": 11900000,
-  "wikidata": "Q2720540",
-  "cityWikidata": "Q8678"
- },
- {
   "city": "Lisbon",
   "name": "Lisbon Metropolitan Area",
   "osm": "R5404272",

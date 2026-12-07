@@ -196,8 +196,15 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
   retired in December 2026: they imposed one convention everywhere and some were plainly wrong
   (Johor Bahru as "Singapore metro area"; Ankara's Sincan district as a city).
 
-**Countries researched, to do** (their own whole-city definitions): Brazil's regiões
-metropolitanas (state law), Mexico's zonas metropolitanas, Indonesia's metropolitan areas
+**Brazil**: the regiões metropolitanas (created by state law) of the 15 cities IBGE ranks as
+metropolises (REGIC 2018), the region proper as IBGE lists its members (Composição das RMs 2025;
+Belo Horizonte's "colar" not included), shown as "Greater X" ("Grande X"); ids "M6076" + IBGE's
+code. Outlines: IBGE's municipal mesh (malhas API), unioned. Population: IBGE estimates, 1 July
+2025 (SIDRA 6579), summed. Brasília has no metropolitan region (its development region, RIDE,
+spans three states), so it stays the Federal District. Greater Manaus is 127,876 km²: by law it
+takes in 13 municipalities, most of them rainforest. Built with `--br-rm Composicao_RM_2025.xlsx,<cache dir>`.
+
+**Countries researched, to do** (their own whole-city definitions): Mexico's zonas metropolitanas, Indonesia's metropolitan areas
 (national spatial plan; Jabodetabek next), Japan's census major metropolitan areas, India's
 census urban agglomerations, the UK's built-up areas and combined-authority city regions, South
 Africa's metropolitan municipalities, Colombia's áreas metropolitanas. No such concept, so the

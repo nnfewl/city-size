@@ -1,7 +1,7 @@
 /**
  * Metro-area outlines, drawn by scripts/build-places.py: ids "M…" from official definitions
  * (US Census Bureau metro areas, ABS Greater Capital Cities, Statistics Canada census metropolitan
- * areas, Eurostat functional urban areas, Bangkok, Tokyo, Buenos Aires, Seoul and Taipei regions from OpenStreetMap). Only where a country itself defines its whole city (GHSL's worldwide "U…" areas
+ * areas, Eurostat functional urban areas, IBGE metropolitan regions, Bangkok, Tokyo, Buenos Aires, Seoul and Taipei regions from OpenStreetMap). Only where a country itself defines its whole city (GHSL's worldwide "U…" areas
  * are retired; old links with one show no outline). The whole Los Angeles, not the city of Los Angeles. Split in shards, loaded on demand.
  */
 import type { Outline } from './boundary';

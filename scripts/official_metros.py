@@ -437,3 +437,64 @@ def build_osm_regions(cache):
         out.setdefault(r['country'], []).append({**m, **_draw(osm_region(r, cache))})
         print(f"{r['country']}: {r['name']}")
     return out
+
+
+# Brazil: regiões metropolitanas, created by state law, for the 15 cities IBGE ranks as
+# metropolises in its urban hierarchy (REGIC 2018: São Paulo; Rio de Janeiro, Brasília; Manaus,
+# Belém, Fortaleza, Recife, Salvador, Belo Horizonte, Vitória, Goiânia, Curitiba, Florianópolis,
+# Porto Alegre, Campinas):
+#     https://agenciadenoticias.ibge.gov.br/agencia-noticias/28043-campinas-florianopolis-e-vitoria-sao-as-novas-metropoles-brasileiras.html
+# Brasília has none (its Região Integrada de Desenvolvimento spans three states): it stays the
+# Federal District. Members: IBGE's composition table (municipalities by metropolitan region, 2025),
+#     https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/municipios_por_regioes_metropolitanas/Situacao_2020a2029/Composicao_RM_2025.xlsx
+# the metropolitan region proper (not Belo Horizonte's "colar"). Outlines: IBGE's municipal mesh
+# (servicodados.ibge.gov.br, malhas API), unioned. Population: IBGE's estimates, 1 July 2025
+# (SIDRA table 6579), summed over the members. "Greater X" is how Brazilians say it too ("Grande X").
+BR_RMS = {
+    'Região Metropolitana de São Paulo': 'São Paulo', 'Região Metropolitana do Rio de Janeiro': 'Rio de Janeiro',
+    'Região Metropolitana de Manaus': 'Manaus', 'Região Metropolitana de Belém': 'Belém',
+    'Região Metropolitana de Fortaleza': 'Fortaleza', 'Região Metropolitana de Recife': 'Recife',
+    'Região Metropolitana de Salvador': 'Salvador', 'Região Metropolitana de Belo Horizonte': 'Belo Horizonte',
+    'Região Metropolitana da Grande Vitória': 'Vitória', 'Região Metropolitana de Goiânia': 'Goiânia',
+    'Região Metropolitana de Curitiba': 'Curitiba', 'Região Metropolitana de Florianópolis': 'Florianópolis',
+    'Região Metropolitana de Porto Alegre': 'Porto Alegre', 'Região Metropolitana de Campinas': 'Campinas',
+}
+
+
+def _get_json(url, path):
+    import time
+    import urllib.request
+    if not os.path.exists(path):
+        req = urllib.request.Request(url, headers={'User-Agent': 'city-size-build/0.1 (home-lab)'})
+        with urllib.request.urlopen(req, timeout=300) as r, open(path, 'wb') as f:
+            f.write(r.read())
+        time.sleep(0.5)
+    return json.load(open(path, encoding='utf-8'))
+
+
+def build_br(xlsx, cache):
+    os.makedirs(cache, exist_ok=True)
+    members = {}  # category name -> (recorte code, {municipality code})
+    for r in list(_xlsx_rows(xlsx))[1:]:
+        if r.get('H') in BR_RMS:
+            members.setdefault(r['H'], (r['D'], set()))[1].add(r['M'])
+    pop = {row['D1C']: int(row['V']) for row in _get_json(
+        'https://apisidra.ibge.gov.br/values/t/6579/n6/all/v/9324/p/last', os.path.join(cache, 'sidra-6579.json'))[1:]
+        if row['V'].isdigit()}
+    shapes = {}
+    for uf in sorted({m[:2] for _, ms in members.values() for m in ms}):
+        fc = _get_json(f'https://servicodados.ibge.gov.br/api/v3/malhas/estados/{uf}?formato=application/vnd.geo%2Bjson&qualidade=maxima&intrarregiao=municipio',
+                       os.path.join(cache, f'malha-{uf}.json'))
+        for f in fc['features']:
+            shapes[f['properties']['codarea']] = shape(f['geometry']).buffer(0)
+    out = []
+    for cat, (code, ms) in members.items():
+        missing = [m for m in ms if m not in shapes or m not in pop]
+        if missing:
+            raise SystemExit(f'{cat}: no outline or population for {missing}')
+        city = BR_RMS[cat]
+        geom = unary_union([shapes[m] for m in ms]).buffer(0.0003).buffer(-0.0003)
+        out.append({'id': f'M6076{int(code):03}', 'city': city, 'name': f'Greater {city}', 'names': [cat, *(['Rio'] if city == 'Rio de Janeiro' else [])], 'local': cat,
+                    'pop': sum(pop[m] for m in ms), 'members': len(ms), **_draw(geom)})
+    print(f'Brazil: {len(out)} metropolitan regions')
+    return out

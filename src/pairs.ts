@@ -44,7 +44,7 @@ export const PAIRS: readonly Pair[] = [
     id: 'edmonton-sao-paulo',
     title: 'Edmonton vs São Paulo',
     a: p('Edmonton metro area', 'M8835', [-113.49, 53.55], 'Canada'),
-    b: p('Greater São Paulo', 'R2661855', [-46.6333, -23.5505], 'Brazil'),
+    b: p('Greater São Paulo', 'M6076049', [-46.6333, -23.5505], 'Brazil'),
   },
   { id: 'kyiv-bangkok', title: 'Kyiv vs Bangkok', a: p('Kyiv', 'R421866', [30.5234, 50.4501], 'Ukraine'), b: BANGKOK },
   {

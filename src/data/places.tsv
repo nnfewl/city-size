@@ -148,6 +148,7 @@ Hispaniola		R3478916	-71.00	19.00	48	22300
 Beijing	Peking;BJ	R912940	116.41	39.90	6	21900	
 Greater Mexico City	Mexico City;CDMX	R16948653	-99.07	19.50	43	21900	m
 Sri Lanka		R10946441	80.75	7.50	65	21700	
+Greater São Paulo	São Paulo;Região Metropolitana de São Paulo	M6076049	-46.54	-23.65	5	21600	m
 Niger		R192786	10.00	17.00		21500	c
 Florida		R162050	-81.63	28.13	4	21500	
 Sri Lanka	SRI	R536807	81.00	7.00		21400	c
@@ -155,7 +156,6 @@ Minas Gerais		R315173	-43.95	-19.78	5	21100
 Visayas		R11144337	124.00	10.50	23	21000	
 Chengdu		R2110264	104.06	30.66	6	20900	
 Red River Delta		R3769301	105.85	21.03	73	20900	
-Greater São Paulo	São Paulo;Sao Paulo	R2661855	-46.38	-23.62	5	20800	m
 New York	NY;NYS	R61320	-75.00	43.00	4	20200	
 Kazakhstan		R214665	68.00	48.00		20100	c
 Zambia		R195271	28.00	-14.00		19600	c
@@ -222,6 +222,7 @@ Central Luzon		R1552195	120.75	15.47	23	13000
 Xi'an		R3226004	108.94	34.26	6	13000	
 Bavaria		R2145268	11.39	49.08	3	13000	
 Los Angeles metro area	Los Angeles	M31080	-118.24	34.05	4	12900	m
+Greater Rio de Janeiro	Rio de Janeiro;Região Metropolitana do Rio de Janeiro;Rio	M6076048	-43.20	-22.69	5	12900	m
 Illinois	IL	R122586	-89.25	40.00	4	12800	
 Suzhou		R4430941	120.62	31.30	6	12700	
 Zhengzhou		R3283765	113.66	34.75	6	12600	
@@ -236,7 +237,6 @@ Bengaluru		R7902476	77.59	12.98	29	12300
 Central Anatolia Region		R2094194	33.00	39.00	7	12200	
 Bolivia		R252645	-64.99	-17.06		12200	c
 Hangzhou		R3221112	120.17	30.25	6	11900	
-Greater Rio de Janeiro	Rio de Janeiro;Rio	R10588599	-43.08	-22.64	5	11900	m
 Belgium		R52411	4.67	50.64		11800	c
 Ohio	OH	R162061	-82.50	40.50	4	11800	
 Tunisia		R192757	10.00	34.00		11600	c
@@ -514,7 +514,6 @@ Colorado	CO	R161961	-105.50	39.00	4	5770
 South West England		R151339	-3.22	50.96	21	5760	
 Benue State		R3716076	8.75	7.33	26	5740	
 Àmbit metropolità de Barcelona		R2807397	2.12	41.50	8	5730	
-Greater Belo Horizonte		R2954515	-43.93	-19.92	5	5730	
 Lazio		R40784	12.72	41.90	9	5720	
 Haut-Katanga Province		R193085	27.48	-11.67	32	5720	
 Bogor		R14762112	106.82	-6.48	56	5720	
@@ -566,6 +565,7 @@ Imo State		R3717825	7.03	5.48	26	5410
 Selangor		R2932285	101.50	3.33	120	5410	
 Scotland		R58446	-5.00	57.00	21	5400	
 Jiaxing		R3308626	120.75	30.75	6	5400	
+Greater Belo Horizonte	Belo Horizonte;Região Metropolitana de Belo Horizonte	M6076045	-43.94	-19.93	5	5400	m
 Davao Region		R3936842	125.58	7.08	23	5390	
 Dar es Salaam Region		R7202037	39.25	-6.75	42	5380	
 Hokkaidō		R6679920	142.79	43.46	18	5380	
@@ -756,6 +756,8 @@ Norte Region		R5396677	-7.50	41.47	74	4200
 Chittoor district		R2022304	79.10	13.22	29	4170	
 Anqing		R3220387	117.03	30.50	6	4170	
 Vadodara district		R1950889	73.12	22.18	29	4170	
+Greater Fortaleza	Fortaleza;Região Metropolitana de Fortaleza	M6076014	-38.53	-3.73	5	4170	m
+Greater Porto Alegre	Porto Alegre;Região Metropolitana de Porto Alegre	M6076074	-51.23	-30.03	5	4170	m
 Liuzhou		R2774469	109.43	24.33	6	4160	
 Seattle metro area	Seattle	M42660	-122.33	47.60	4	4150	m
 Rostov Oblast		R85606	41.18	47.87	0	4140	
@@ -803,6 +805,7 @@ Linfen		R3286003	111.51	36.08	6	3980
 Greater Montreal	MMC;CMM	R15936032	-73.66	45.56	76	3980	
 Oaxaca		R2529822	-96.65	17.05	43	3970	
 Qingyuan		R3124223	113.05	23.68	6	3970	
+Greater Recife	Recife;Região Metropolitana de Recife	M6076030	-34.88	-8.05	5	3970	m
 Oklahoma		R161645	-98.00	35.50	4	3960	
 Mato Grosso		R333597	-56.32	-12.83	5	3950	
 Saran District		R1960276	84.75	25.92	29	3950	
@@ -857,9 +860,9 @@ Yogyakarta		R5616105	110.36	-7.80	56	3760
 Minneapolis metro area	Minneapolis	M33460	-93.27	44.98	4	3760	m
 Baiyun District		R3987393	113.26	23.17	6	3740	
 City of Cape Town	Cape Town	R79604	18.55	-33.91	11	3740	m
+Greater Curitiba	Curitiba;Região Metropolitana de Curitiba	M6076055	-49.27	-25.43	5	3740	m
 Tuscany		R41977	11.20	43.45	9	3730	
 Abia State		R3713501	7.50	5.42	26	3730	
-Recife metropolitan area		R2750810	-47.05	-23.98	5	3730	
 Tiruvallur district		R1819595	79.91	13.14	29	3730	
 Bogura District		R9494884	89.35	24.78	38	3730	
 Lüliang		R3263826	111.14	37.52	6	3730	
@@ -893,7 +896,7 @@ Wuhu		R3262036	118.36	31.33	6	3640
 Madura Island		R3246603	113.30	-7.04	56	3630	
 Noakhali District		R3824792	91.17	22.75	38	3630	
 Ghazipur district		R1959871	83.58	25.58	29	3620	
-Greater Salvador		R4555378	-38.51	-12.97	5	3620	
+Greater Salvador	Salvador;Região Metropolitana de Salvador	M6076042	-38.49	-12.98	5	3620	m
 Connecticut		R165794	-72.70	41.60	4	3610	
 Shizuoka Prefecture		R3793581	138.38	34.98	18	3610	
 Faiyum Governorate		R3726124	30.75	29.36	50	3600	
@@ -988,6 +991,7 @@ Siwan district		R1960265	84.50	26.17	29	3330
 Changzhi		R2963917	113.11	36.20	6	3330	
 Anshan		R2769683	122.99	41.11	6	3330	
 Tahoua Region		R3218805	5.26	14.89	98	3330	
+Greater Campinas	Campinas;Região Metropolitana de Campinas	M6076051	-47.06	-22.90	5	3330	m
 Aquitaine		R8637	0.00	44.60	2	3320	
 Baja California	BCN	R2589601	-115.12	29.95	43	3320	
 Dinajpur District		R9461341	88.65	25.63	38	3320	
@@ -1183,6 +1187,7 @@ Mato Grosso do Sul		R334051	-54.70	-20.18	5	2840
 Krasnoyarsk Krai		R190090	91.67	59.88	0	2840	
 Rif Dimashq Governorate		R184884	37.03	33.45	68	2840	
 Heyuan		R3241970	114.69	23.75	6	2840	
+Greater Manaus	Manaus;Região Metropolitana de Manaus	M6076002	-60.02	-3.12	5	2840	m
 Tshopo		R192819	25.20	0.52	32	2830	
 Đắk Lắk		R1884034	108.05	12.67	73	2830	
 Greater Brisbane	Brisbane	M90003	152.73	-27.42	100	2830	m
@@ -1207,6 +1212,7 @@ Southeast Sulawesi		R2388668	122.50	-3.95	56	2790
 Hiroshima Prefecture		R3218753	132.46	34.40	18	2790	
 Sistan and Baluchestan Province		R537693	60.87	29.49	83	2780	
 Naogaon District		R9498745	88.75	24.90	38	2780	
+Greater Goiânia	Goiânia;Região Metropolitana de Goiânia	M6076077	-49.26	-16.68	5	2780	m
 Yavatmal district		R1991125	78.20	20.10	29	2770	
 Santo Domingo Province		R3422565	-69.85	18.50	48	2770	
 Bình Dương		R1906037	106.67	11.17	73	2760	
@@ -1294,7 +1300,7 @@ Sankuru		R193099	23.60	-3.36	32	2590
 Beed district		R1991622	75.75	18.83	29	2590	
 Ziyang		R2788724	104.64	30.13	6	2590	
 Buldhana district		R7398836	76.18	20.53	29	2590	
-Fortaleza		R302588	-38.53	-3.73	5	2580	
+Fortaleza		R302588	-38.53	-3.73	5	2580	p
 North Western Province		R4630837	80.17	7.75	65	2580	
 Malang		R9674152	112.63	-7.98	56	2580	
 Ajmer district		R1949118	74.63	26.45	29	2580	
@@ -1316,6 +1322,7 @@ Bharatpur district		R1950061	77.50	27.22	29	2550
 Tete Province		R2908443	32.50	-15.50	62	2550	
 Austin metro area	Austin	M12420	-97.73	30.30	4	2550	m
 Stuttgart metro area	Stuttgart	M7082007	9.18	48.78	3	2550	m
+Greater Belém	Belém;Região Metropolitana de Belém	M6076006	-48.50	-1.46	5	2550	m
 West Delhi district		R21181215	77.10	28.66	29	2540	
 Portland metro area	Portland	M38900	-122.68	45.52	4	2540	m
 Kemerovo Oblast		R144763	86.09	55.35	0	2530	
@@ -1387,7 +1394,7 @@ Yingkou		R2771992	122.23	40.67	6	2430
 Pittsburgh metro area	Pittsburgh	M38300	-80.00	40.44	4	2430	m
 Riverside County		R396495	-115.98	33.73	4	2420	
 Antalya Province		R223132	30.93	37.18	7	2420	
-Salvador		R362362	-38.49	-12.98	5	2420	
+Salvador		R362362	-38.49	-12.98	5	2420	p
 Kiambu County		R3495544	36.83	-1.17	113	2420	
 Beirut		R5466662	35.51	33.89	80	2420	
 Chuxiong Yi Autonomous Prefecture		R2727342	101.55	25.04	6	2420	
@@ -1438,7 +1445,7 @@ Ishikari Subprefecture		R4085267	141.35	43.06	18	2330
 Nagoya		R4576938	136.91	35.18	18	2330	
 Cabo Delgado Province		R2908364	39.50	-12.75	62	2330	
 Yucatán		R2614435	-89.60	21.00	43	2320	
-Belo Horizonte		R368782	-43.94	-19.93	5	2320	
+Belo Horizonte		R368782	-43.94	-19.93	5	2320	p
 Irkutsk Oblast		R145454	106.00	57.37	0	2320	
 Barishal District		R4644905	90.37	22.80	38	2320	
 Balasore district		R1984480	86.90	21.50	29	2320	
@@ -1448,7 +1455,7 @@ Savar Upazila		R4730836	90.28	23.88	38	2310
 South Hwanghae Province		R356533	125.72	38.03	57	2310	
 Stockholm metro area	Stockholm	M7472001	18.05	59.33	35	2310	m
 Konya Province		R223133	32.49	37.87	7	2300	
-Manaus		R332493	-60.02	-3.12	5	2300	
+Manaus		R332493	-60.02	-3.12	5	2300	p
 Pomeranian Voivodeship		R130975	18.00	54.18	15	2300	
 Kheda district		R1950887	72.68	22.75	29	2300	
 Gurdaspur district		R1948558	75.25	31.92	29	2300	
@@ -1612,6 +1619,7 @@ Bokaro district		R1972059	86.11	23.69	29	2060
 Cirebon		R16999941	108.48	-6.76	56	2050	
 Amethi district		R9540099	81.80	26.17	29	2050	
 Dhule district		R1985898	74.77	20.90	29	2050	
+Greater Vitória	Vitória;Região Metropolitana da Grande Vitória	M6076047	-40.30	-20.31	5	2050	m
 Pali district		R1798830	73.32	25.77	29	2040	
 Mendoza Province		R153540	-68.85	-32.90	24	2040	
 Leningrad Oblast		R176095	31.75	60.05	0	2040	
@@ -1843,7 +1851,7 @@ Chiang Mai		R1908771	98.97	18.84	79	1780
 Hormozgan Province		R3385992	56.28	27.19	83	1780	
 Turin metro area	Turin;Torino	M7227004	7.68	45.08	9	1780	m
 Adana		R167216	35.33	36.99	7	1770	
-Curitiba		R297514	-49.27	-25.43	5	1770	
+Curitiba		R297514	-49.27	-25.43	5	1770	p
 Mie Prefecture		R812190	136.51	34.73	18	1770	
 Etah district		R1958556	78.75	27.50	29	1770	
 Málaga Province		R5275848	-4.42	36.72	8	1770	
@@ -2084,6 +2092,7 @@ Jammu district		R1944884	74.83	32.75	29	1530
 Jiulongpo District		R4738524	106.51	29.50	6	1530	
 Sofia metro area	Sofia	M7032001	23.32	42.70	124	1530	m
 Nuremberg metro area	Nuremberg;Nürnberg	M7082014	11.08	49.45	3	1530	m
+Greater Florianópolis	Florianópolis;Região Metropolitana de Florianópolis	M6076063	-48.55	-27.59	5	1530	m
 Kobe		R900329	135.20	34.69	18	1520	
 Marche	MAR	R53060	13.00	43.32	9	1520	
 Kamrup district		R1791256	91.25	26.33	29	1520	
@@ -2131,7 +2140,7 @@ Deoghar district		R1960263	86.70	24.49	29	1490
 Chechnya		R109877	45.72	43.40	0	1490	
 Udmurtia		R115134	52.75	57.28	0	1490	
 Cauca Department		R1392085	-76.85	2.28	1	1490	
-Recife		R303585	-34.88	-8.05	5	1490	
+Recife		R303585	-34.88	-8.05	5	1490	p
 Gwangju		R2399220	126.92	35.17	63	1490	
 Palm Beach County		R1210748	-80.05	26.71	4	1490	
 Negros Oriental		R1506914	123.12	10.05	23	1490	
@@ -2204,7 +2213,7 @@ Western Administrative Okrug	ZAO	R226149	37.49	55.72	0	1440
 Pahang		R4444595	102.50	3.75	120	1440	
 Salta Province		R2405230	-65.42	-24.78	24	1440	
 Warmian-Masurian Voivodeship		R223408	20.82	53.85	15	1440	
-Goiânia		R334547	-49.26	-16.68	5	1440	
+Goiânia		R334547	-49.26	-16.68	5	1440	p
 Uttara Kannada District		R2020650	74.58	14.68	29	1440	
 Anzoátegui		R2267150	-64.25	8.95	10	1440	
 Kasganj district		R9539644	78.65	27.82	29	1440	
@@ -2261,7 +2270,7 @@ Uva Province		R4630840	81.03	6.59	65	1400
 San Diego	SD	R253832	-117.16	32.72	4	1390	p
 Scania		R54409	13.62	55.80	35	1390	
 Puducherry		R107001	79.83	11.93	29	1390	
-Porto Alegre		R242397	-51.23	-30.03	5	1390	
+Porto Alegre		R242397	-51.23	-30.03	5	1390	p
 Barwani district		R1976212	74.92	22.02	29	1390	
 Kayseri		R154451	35.49	38.72	7	1390	
 Kayseri Province		R154451	35.50	38.74	7	1390	
@@ -2419,7 +2428,7 @@ Khandwa district		R1976214	76.34	21.83	29	1310
 Qixingguan District		R2780071	105.28	27.31	6	1310	
 Isère		R7437	5.72	45.18	2	1300	
 Lower Franconia		R17585	9.93	50.02	3	1300	
-Belém		R185567	-48.50	-1.46	5	1300	
+Belém		R185567	-48.50	-1.46	5	1300	p
 Gopalganj District		R9523569	89.80	23.20	38	1300	
 Bến Tre		R1875968	106.50	10.17	73	1300	
 Diocese of Kalookan		R10791816	120.97	14.65	23	1300	
@@ -2602,7 +2611,7 @@ Korba district		R1972670	82.60	22.50	29	1210
 Xiong'an New Area		R7157395	115.91	39.05	6	1210	
 Corrientes Province		R153552	-57.63	-28.66	24	1210	
 Áncash Department		R1953170	-77.53	-9.53	44	1210	
-Campinas		R298227	-47.06	-22.90	5	1210	
+Campinas		R298227	-47.06	-22.90	5	1210	p
 Mombasa County		R3495554	39.67	-4.05	113	1210	
 Misraq Welega Zone		R3306205	36.67	9.17	88	1210	
 Yamunanagar district		R5385295	77.28	30.12	29	1210	
@@ -4882,7 +4891,7 @@ arrondissement of Grasse		R1670972	6.92	43.75	2	588
 Liangqing District		R2775764	108.32	22.76	6	588	
 Zahedan		R7068962	60.85	29.49	83	588	
 Chattanooga metro area	Chattanooga	M16860	-85.25	35.18	4	588	m
-Florianópolis		R296561	-48.55	-27.59	5	587	
+Florianópolis		R296561	-48.55	-27.59	5	587	p
 Cimahi		R14935961	107.54	-6.88	56	587	
 Nowon District		R2419950	127.06	37.65	63	587	
 Suizhong County		R2769900	120.34	40.32	6	587	
@@ -6774,7 +6783,6 @@ Naples–Marco Island metropolitan area		R1236499	-81.44	26.10	4	376
 Limete		R388599	15.34	-4.35	32	376	
 Anlong County		R2781283	105.46	25.11	6	376	
 Rukungiri District		R3501900	29.88	-0.73	82	376	
-Ocala metropolitan area		R1236495	-82.06	29.21	4	376	
 Chimbu Province		R311773	144.92	-6.33	19	376	
 Siverskodonetsk Raion		R11968100	38.45	48.87	28	376	
 Ponta Grossa		R297796	-50.16	-25.09	5	376	
@@ -7251,7 +7259,7 @@ Sunshine Coast Region		R11675192	152.95	-26.62	100	343
 Masaka District		R3498085	31.67	-0.32	82	343	
 Masindi District		R3497974	31.73	1.68	82	343	
 Otsu		R722196	135.85	35.02	18	343	
-Vitória		R1825817	-40.30	-20.31	5	343	
+Vitória		R1825817	-40.30	-20.31	5	343	p
 Jiahe County		R3123965	112.36	25.59	6	343	
 Hunyuan County		R3230501	113.69	39.70	6	343	
 Makiivka		R2224013	37.96	48.06	28	343	
@@ -7300,7 +7308,6 @@ North Lanarkshire		R1920584	-3.92	55.83	21	340
 Buôn Ma Thuột		R3273657	108.05	12.67	73	340	
 Lere		R3709370	8.57	10.35	26	340	
 Yamoussoukro		R19619232	-5.27	6.82	115	340	
-Gainesville metropolitan area		R1236505	-82.67	29.46	4	339	
 Álava		R349011	-2.75	42.83	8	339	
 Markham		R324213	-79.25	43.88	76	339	
 Oeste Subregion		R5400973	-9.13	39.40	74	339	
