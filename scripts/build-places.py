@@ -5,15 +5,16 @@ Build src/data/places.tsv: the in-browser search index (see src/place-index.ts).
 Every Wikidata item with 200,000+ people, an OpenStreetMap relation (P402) and a location,
 plus every sovereign state. Wikidata is CC0. Run from the repo root:
 
-    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip --us-pop cbsa-est2024-alldata.csv,prc-cbsa-est2024.csv] [--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip --au-pop abs-erp-gccsa.csv] [--ca-cma lcma000b21a_e.zip --ca-pop 98100005-eng.zip] [--eu-fua URAU_RG_100K_2024_4326_FUA.geojson --eu-cities URAU_RG_100K_2024_4326_CITIES.geojson --eu-pop urb_lpop1.json --eu-city-pop urb_cpop1.json --eu-lau LAU_RG_01M_2024_4326.gpkg] [--osm-regions cache-dir] [--fua GHS_FUA_….gpkg]
+    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip --us-pop cbsa-est2024-alldata.csv,prc-cbsa-est2024.csv] [--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip --au-pop abs-erp-gccsa.csv] [--ca-cma lcma000b21a_e.zip --ca-pop 98100005-eng.zip] [--eu-fua URAU_RG_100K_2024_4326_FUA.geojson --eu-cities URAU_RG_100K_2024_4326_CITIES.geojson --eu-pop urb_lpop1.json --eu-city-pop urb_cpop1.json --eu-lau LAU_RG_01M_2024_4326.gpkg] [--osm-regions cache-dir]
 
 Downloads go to workdir (default: a temp dir) and are reused if present. Five SPARQL queries, about a minute.
 
 A city means the whole city. With --us-metros (US Census metro definitions, see
 official_metros.py; needs shapely, scripts/requirements.txt) each US metro area is drawn as the
-union of its counties and ranked above its main city. With --fua (GHSL Functional Urban Areas, see urban_areas.py) each
-city's metro area is added and ranked above it ("Los Angeles" → Los Angeles metro area), and
-its outline written to src/data/urban/. Hand-checked official boundaries (metros.json, below)
+union of its counties and ranked above its main city. Other official whole-city
+definitions (Canada, Australia, Europe, regions drawn from OpenStreetMap) likewise, outlines in
+src/data/urban/. Only where a country itself defines its whole city: everywhere else a city is
+the city as its country draws it (GHSL's worldwide commuting zones, --fua, are retired). Hand-checked official boundaries (metros.json, below)
 take precedence: Greater Sydney, Metro Vancouver, Greater Paris.
 """
 import csv, json, math, os, re, shutil, sys, tempfile, time, urllib.parse, urllib.request
@@ -34,7 +35,7 @@ URBAN_SHARDS = 32  # outlines load per shard: a few tens of KB for the one you p
 # ("new york" is the city, not the state). OSM ids: Wikidata gives London and Greater London one.
 WHOLE_OSM = {'R175905', 'R65606', 'R175342'}  # New York City (five boroughs), Greater London
 # Wikidata links these to OSM relations Nominatim can't outline (checked 2026-12): picking one
-# would show nothing. Without them, Bangkok gets its GHSL metro area instead.
+# would show nothing. Without them, Bangkok falls back to its region.
 NO_OUTLINE = {'R20451020', 'R1236494', 'R12952061', 'R1236492'}
 MIN_POP = 200_000  # below this it's mostly districts and counties; Photon covers them
 MAX_ALIASES = 3
@@ -72,7 +73,6 @@ COUNTRIES_Q = 'SELECT ?item WHERE { ?item wdt:P31 wd:Q3624078 . FILTER NOT EXIST
 LABELS_Q = f'SELECT ?item ?label WHERE {{ ?item wdt:P402 ?osm ; wdt:P1082 ?pop . FILTER(?pop >= {MIN_POP}) ?item rdfs:label ?label . FILTER(LANG(?label) = "en") }}'
 # China's cities, all administrative regions with countryside: the municipalities (Beijing),
 # sub-provincial (Harbin), prefecture-level (Foshan) and county-level (Kunshan) cities.
-CN_CITIES_Q = 'SELECT DISTINCT ?item WHERE { VALUES ?type { wd:Q1208802 wd:Q250811 wd:Q748149 wd:Q1500350 } ?item wdt:P31 ?type ; wdt:P402 ?osm . }'
 ALIASES_Q = f'SELECT ?item ?alias WHERE {{ ?item wdt:P402 ?osm ; wdt:P1082 ?pop . FILTER(?pop >= {MIN_POP}) ?item skos:altLabel ?alias . FILTER(LANG(?alias) = "en") }}'
 COUNTRY_LABELS_Q = f'SELECT DISTINCT ?item ?label WHERE {{ {{ ?item wdt:P31 wd:Q3624078 }} UNION {{ ?x wdt:P402 ?osm ; wdt:P1082 ?pop ; wdt:P17 ?item . FILTER(?pop >= {MIN_POP}) }} ?item rdfs:label ?label . FILTER(LANG(?label) = "en") }}'
 
@@ -112,7 +112,10 @@ def main():
         del args[i : i + 2]
         return value
 
-    fua, us_xlsx, us_shp, au_shp, ca_shp = option('--fua'), option('--us-metros'), option('--us-counties'), option('--au-gccsa'), option('--ca-cma')
+    if '--fua' in args:
+        raise SystemExit('--fua is retired: GHSL commuting zones named every city a "metro area", whatever the country calls its cities. '
+                         'Add a country\'s own whole-city definition instead (official_metros.py), once researched.')
+    us_xlsx, us_shp, au_shp, ca_shp = option('--us-metros'), option('--us-counties'), option('--au-gccsa'), option('--ca-cma')
     us_pop, au_pop, ca_pop = option('--us-pop'), option('--au-pop'), option('--ca-pop')
     eu_fua, eu_cities, eu_pop, eu_city_pop, eu_lau = option('--eu-fua'), option('--eu-cities'), option('--eu-pop'), option('--eu-city-pop'), option('--eu-lau')
     osm_regions = option('--osm-regions')  # a cache dir: the regions' OSM outlines and the sea, fetched once
@@ -204,13 +207,7 @@ def main():
     if osm_regions:
         for country, drawn in official_metros.build_osm_regions(osm_regions).items():
             add_drawn_metros(drawn, country, seen, metros, shards, country_index, country_names)
-    if fua:
-        areas = urban_areas.read(fua)
-        cn_q = {qid(r['item']) for r in sparql(CN_CITIES_Q, os.path.join(work, 'cn-cities.csv'))}
-        cn_cities = {f'R{osm}' for q, it in items.items() if q in cn_q for osm in it['osm']}
-        add_china_urban_areas([a for a in areas if a['iso'] == 'CHN'], seen, metros, shards, country_index, cn_cities)
-        add_urban_areas([a for a in areas if a['iso'] != 'CHN'], seen, qid_of, metros, cores, shards)
-    if us_xlsx or au_shp or ca_shp or eu_fua or osm_regions or fua:
+    if us_xlsx or au_shp or ca_shp or eu_fua or osm_regions:
         # Light outlines (drawn at once), in shards; the official metros' sharp ones (loaded next), a file each.
         os.makedirs(URBAN_DIR, exist_ok=True)
         for i, shard in enumerate(shards):
@@ -302,123 +299,9 @@ def add_drawn_metros(drawn, country, seen, metros, shards, country_index, countr
         aliases = [x for x in dict.fromkeys([title, m['city'], *m.get('names', [])])]
         seen[('metro', m['id'])] = (pop, '\t'.join([m.get('name') or f"{title} metro area", ';'.join(aliases), m['id'], lng, lat, str(country_index[land]), str(pop // 1000), 'm']))
         shards[int(m['id'][1:]) % URBAN_SHARDS][m['id']] = {'outline': m['outline'], 'fine': m['fine']}
-        metros.append({'center': [float(lng), float(lat)], 'rings': rings})  # GHSL leaves these alone
+        metros.append({'center': [float(lng), float(lat)], 'rings': rings})
         added += 1
     print(f'{country}: {added} metro areas drawn from official definitions')
-
-
-def add_china_urban_areas(areas, seen, metros, shards, country_index, cn_cities):
-    """
-    In China a "city" is an administrative region: Chongqing Municipality is 82,000 km² of
-    counties, farmland and mountains, Chengdu's prefecture takes in its rural counties. What
-    people call the city is its urban area. So each GHSL urban area becomes the whole city, named
-    after the administrative city whose centre lies inside it (GHSL's own Chinese names are
-    unreliable: it calls Shenzhen "Guangzhou"), and that administrative city is listed below it.
-    Only cities name an area (never a district like Pudong), and every city is labelled
-    administrative, also those whose urban area is a neighbour's (Foshan, in Guangzhou's).
-    """
-    china = str(country_index.get("People's Republic of China", ''))
-    rows = {k: row.split('\t') for k, (_, row) in seen.items() if k[0] != 'metro'}
-    cands = {k: f for k, f in rows.items() if f[5] == china and f[7] in ('', 'p') and f[2] in cn_cities}
-    taken, added = set(), 0
-    for a in sorted(areas, key=lambda a: -a['pop']):
-        rings = [p[0] for p in a['outline']]
-        here = [k for k, f in cands.items() if k not in taken and any(urban_areas.point_in_ring((float(f[3]), float(f[4])), r) for r in rings)]
-        if not here:
-            continue  # no city of 200,000+ people indexed inside: nothing to name it after
-        k = max(here, key=lambda k: seen[k][0])
-        taken.add(k)
-        f = rows[k]
-        f[7] = 'a'
-        seen[k] = (seen[k][0], '\t'.join(f))
-        pop = int(float(f"{a['pop']:.3g}"))
-        seen[('metro', a['id'])] = (pop, '\t'.join([f'{f[0]} metro area', ';'.join([f[0], *[x for x in f[1].split(';') if x]]), a['id'], f[3], f[4], china, str(pop // 1000), 'm']))
-        shards[int(a['id'][1:]) % URBAN_SHARDS][a['id']] = {'outline': a['outline']}
-        metros.append({'center': [float(f[3]), float(f[4])], 'rings': rings})
-        added += 1
-    for k, f in cands.items():
-        if f[7] != 'a':
-            f[7] = 'a'
-            seen[k] = (seen[k][0], '\t'.join(f))
-    print(f'China: {added} urban areas made the whole city, above the administrative city; {len(cands)} administrative cities')
-
-
-def add_urban_areas(areas, seen, qid_of, metros, cores, shards):
-    """
-    Make each city's name find its whole city. For every GHSL urban area:
-    - an official boundary already covers it (curated, New York City, Greater London): leave it;
-    - an entry the size of the whole area carries the city's name (Bangkok Metropolitan Region,
-      Community of Madrid): that entry is what the name means, and the city inside is the city proper;
-    - the city's own boundary already holds most of it (Berlin, Calgary, Delhi): leave it;
-    - otherwise add the urban area itself ("Los Angeles metro area") above the city proper.
-    """
-    rows = {k: row.split('\t') for k, (_, row) in seen.items() if k[0] != 'metro'}
-    pops = {k: pop for k, (pop, _) in seen.items()}
-    curated = [m['center'] for m in metros]
-    drawn = [r for m in metros for r in m.get('rings', [])]
-    whole_osm = WHOLE_OSM
-    used = set()  # (name, country): GHSL also names satellite towns' areas after the province ("Dhaka")
-    added = promoted = 0
-
-    def touch(k, flag=None, alias=None):
-        f = rows[k]
-        if flag and f[7] in ('', 'p'):
-            f[7] = flag
-        if alias and _fold(alias) not in {_fold(x) for x in [f[0], *f[1].split(';')] if x}:
-            f[1] = ';'.join([x for x in f[1].split(';') if x] + [alias])
-        seen[k] = (pops[k], '\t'.join(f))
-
-    for k, f in rows.items():
-        if f[2] in whole_osm:
-            touch(k, 'm')
-    for a in sorted(areas, key=lambda a: -a['pop']):
-        main = a['outline'][0][0]
-        inside = lambda lng, lat: urban_areas.point_in_ring((lng, lat), main)
-        if any(inside(*c) for c in curated):
-            continue
-        mid = (sum(x for x, _ in main) / len(main), sum(y for _, y in main) / len(main))
-        if any(urban_areas.point_in_ring(mid, r) for r in drawn):
-            continue  # inside a metro we drew from its official definition (Greater Brisbane)
-        here = [k for k, f in rows.items() if f[7] in ('', 'p', 'm') and inside(float(f[3]), float(f[4]))]
-        if any(rows[k][2] in whole_osm for k in here):
-            continue
-        city = re.sub(r'\s*\[.*\]', '', a['name']).strip()
-        if (city, a['iso']) in used:
-            continue
-        used.add((city, a['iso']))
-        n = _fold(city)
-        word = re.compile(r'(^|\s)' + re.escape(n) + r'($|\s)')
-        names = lambda k: [rows[k][0], *[x for x in rows[k][1].split(';') if x]]
-        named = [k for k in here if any(word.search(_fold(x)) for x in names(k))]
-        exact = max((k for k in named if _fold(rows[k][0]) == n), key=lambda k: pops[k], default=None)
-        F = a['pop']
-        wholes = [k for k in named if 0.8 * F <= pops[k] <= 2 * F]
-        if wholes:
-            w = min(wholes, key=lambda k: abs(math.log(pops[k] / F)))
-            if w != exact and rows[w][7] != 'c':
-                touch(w, 'm', rows[exact][0] if exact else city)
-                if exact and pops[exact] < 0.8 * F:
-                    touch(exact, 'p')
-                promoted += 1
-            continue
-        if exact and pops[exact] * 1.25 > F:
-            continue
-        if exact:
-            touch(exact, 'p')
-            city = rows[exact][0]
-            lng, lat, country = rows[exact][3], rows[exact][4], rows[exact][5]
-        else:
-            if not here:
-                continue
-            lng = f'{sum(x for x, _ in main) / len(main):.2f}'
-            lat = f'{sum(y for _, y in main) / len(main):.2f}'
-            biggest = max(here, key=lambda k: pops[k] if rows[k][7] != 'c' else 0)
-            country = rows[biggest][5] if rows[biggest][7] != 'c' else rows[biggest][5]
-        mpop = int(float(f"{F:.3g}"))
-        seen[('metro', a['id'])] = (mpop, '\t'.join([f'{city} metro area', city, a['id'], lng, lat, country, str(mpop // 1000), 'm']))
-        shards[int(a['id'][1:]) % URBAN_SHARDS][a['id']] = {'outline': a['outline']}
-        added += 1
-    print(f'GHSL: {added} metro areas added (outlines in {URBAN_DIR}/), {promoted} existing entries made the whole city')
 
 
 if __name__ == '__main__':

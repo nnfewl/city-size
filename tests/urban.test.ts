@@ -25,7 +25,9 @@ describe('metro-area outlines', () => {
 
   it('has an outline for every metro area the search index offers', () => {
     const ids = rows.map((f) => f[2]).filter(isUrbanId);
-    expect(ids.length).toBeGreaterThan(500);
+    expect(ids.length).toBeGreaterThan(400);
+    // Only official definitions: no 1 km-grid commuting zones ("U…") named "metro area" everywhere.
+    expect(ids.filter((id) => !id.startsWith('M'))).toEqual([]);
     for (const id of ids) {
       const area = shard(shardOf(id))?.[id];
       expect(area, id).toBeDefined();

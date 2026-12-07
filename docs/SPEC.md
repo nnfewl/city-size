@@ -188,16 +188,21 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
   it, else the one within 1.5× of Eurostat's population for that city ("Wien" → Vienna, shown as
   "Vienna metro area"); five names are set by hand (Athens, Antwerp, Valletta, …). Cities with a hand-checked boundary (Greater Paris, Milan,
   Barcelona, Lisbon, Amsterdam, …) keep it;
-- in mainland China a "city" (市) is an administrative region, rural counties included
-  (Chongqing Municipality: 82,000 km²); what people call the city is its urban area. So each
-  GHSL urban area there is the whole city ("Chongqing metro area", 2,265 km²), named after the
-  city whose centre lies inside it (GHSL's own Chinese names are unreliable), and the
-  administrative city is listed below it as "administrative city" (flag "a"); cities are told
-  from districts by their Wikidata type (municipality, sub-provincial, prefecture- or
-  county-level city);
-- else the GHSL Functional Urban Area (the city and its commuting zone), when it holds
-  25%+ more people than the city: ids "U…", outlines bundled in `src/data/urban/` (32 shards,
-  loaded on demand).
+- nowhere else. A "metro area" or "Greater X" is a convention only some countries have, and each
+  draws it its own way, so it is added country by country, only where the country itself defines
+  its whole city, under its own name and with its official source (below). Everywhere else a
+  city is the city as its country draws it (Shanghai: Shanghai Municipality; Lagos: Lagos
+  State). GHSL's worldwide commuting zones, once added for every city as "X metro area", were
+  retired in December 2026: they imposed one convention everywhere and some were plainly wrong
+  (Johor Bahru as "Singapore metro area"; Ankara's Sincan district as a city).
+
+**Countries researched, to do** (their own whole-city definitions): Brazil's regiões
+metropolitanas (state law), Mexico's zonas metropolitanas, Indonesia's metropolitan areas
+(national spatial plan; Jabodetabek next), Japan's census major metropolitan areas, India's
+census urban agglomerations, the UK's built-up areas and combined-authority city regions, South
+Africa's metropolitan municipalities, Colombia's áreas metropolitanas. No such concept, so the
+city stays as drawn: China (the administrative city, 市), Nigeria, Russia (urban okrugs),
+Bangladesh (city corporations); Turkey's metropolitan municipality is the province.
 
 **Regions drawn from OpenStreetMap**: where a statistics office defines the whole city as a
 group of provinces or districts, it is drawn as the union of those parts' OpenStreetMap
@@ -224,8 +229,7 @@ Built with `--osm-regions <cache dir>`.
 to ~400 m, OpenStreetMap places to ~100 m), then the sharp one replaces it: official metros at
 ~30 m with coordinates to ~10 m (`src/data/urban-fine/<id>.json`, one file each, typically 4 KB
 gzipped), OpenStreetMap cities and regions refetched at ~10 m (skipped past 150,000 km²: a
-country's would run to megabytes). The area is measured again on the sharp line. GHSL areas
-("U…") stay as they are: they are traced from a 1 km grid, so there is nothing sharper to show.
+country's would run to megabytes). The area is measured again on the sharp line.
 
 **Areas are ours**: every km² and ratio is measured from the outline drawn on the map
 (`outlineArea`, on the sphere), never an official figure from elsewhere, which can describe a

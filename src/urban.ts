@@ -1,8 +1,8 @@
 /**
  * Metro-area outlines, drawn by scripts/build-places.py: ids "M…" from official definitions
  * (US Census Bureau metro areas, ABS Greater Capital Cities, Statistics Canada census metropolitan
- * areas, Eurostat functional urban areas, Bangkok, Tokyo, Buenos Aires, Seoul and Taipei regions from OpenStreetMap), ids "U…" from GHSL Functional Urban Areas (© European Union, JRC, GHS-FUA R2019A,
- * CC BY 4.0). The whole Los Angeles, not the city of Los Angeles. Split in shards, loaded on demand.
+ * areas, Eurostat functional urban areas, Bangkok, Tokyo, Buenos Aires, Seoul and Taipei regions from OpenStreetMap). Only where a country itself defines its whole city (GHSL's worldwide "U…" areas
+ * are retired; old links with one show no outline). The whole Los Angeles, not the city of Los Angeles. Split in shards, loaded on demand.
  */
 import type { Outline } from './boundary';
 
@@ -19,7 +19,7 @@ export function shardOf(id: string): string {
   return `./data/urban/${String(Number(id.slice(1)) % SHARDS).padStart(2, '0')}.json`;
 }
 
-/** The sharp outline of an official metro, or null (GHSL areas "U…" have only the one: a 1 km grid). */
+/** The sharp outline of an official metro, or null. */
 export async function urbanFine(id: string): Promise<Outline | null> {
   const load = fine[`./data/urban-fine/${id}.json`];
   return load ? load() : null;
