@@ -8,6 +8,8 @@ const DEFAULTS: ViewState = {
   styleId: 'streets',
   rings: true,
   outlines: true,
+  layout: 'overlap',
+  free: { dx: 0, dy: 0, rot: 0 },
   panes: [
     { center: [151.2093, -33.8688], label: { name: 'Sydney', detail: 'New South Wales, Australia' } },
     { center: [-123.1207, 49.2827], label: { name: 'Vancouver' } },
@@ -46,6 +48,15 @@ describe('URL hash', () => {
     expect(back.panes[0].center).toEqual([10.75222, 59.91387]);
     expect(back.panes[0].label).toEqual({ name: 'Oslo & Co', detail: 'Norway', anchor: [10.7522, 59.9139], osm: 'R406091' });
     expect(back.panes[1].label).toBeUndefined();
+  });
+
+  it('keeps the layout, and a free layout\'s drag and turn', () => {
+    const back = parse(formatHash({ ...DEFAULTS, layout: 'free', free: { dx: 1234.4, dy: -56.6, rot: 22.53 } }));
+    expect(back.layout).toBe('free');
+    expect(back.free).toEqual({ dx: 1234, dy: -57, rot: 22.5 });
+    expect(parse(formatHash({ ...DEFAULTS, layout: 'side' })).layout).toBe('side');
+    expect(formatHash(DEFAULTS)).not.toContain('lo=');
+    expect(parse('#v=1&lo=sideways&fp=1,2').layout).toBe('overlap');
   });
 
   it('falls back to defaults for invalid or missing values', () => {

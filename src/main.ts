@@ -4,7 +4,8 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import './maplibre-setup';
-import { extentAround, fitScale as fitToShapes, focusOf, outlineArea, translateOutline } from './boundary';
+import { extentAround, fitScale as fitToShapes, focusOf, outlineArea, type Outline } from './boundary';
+import { centredShape, fromLocal, invert, LAYOUT_LABEL, LAYOUT_MODES, placementFor, placeOther, type LayoutMode, type Placement } from './layout';
 import { pairKey, randomPair, type Pair } from './pairs';
 import { createPane, MAX_ZOOM, MIN_ZOOM } from './pane';
 import { metersPerPixel, zoomFor } from './scale';
@@ -24,7 +25,8 @@ import { Hinge } from './ui/hinge';
 import { Landing } from './ui/landing';
 import { HomeMenu } from './ui/home-menu';
 import { bindHomeMarkers } from './ui/home-markers';
-import { OutlineLayer } from './ui/outlines';
+import { LayoutMenu } from './ui/layout-menu';
+import { OutlineLayer, type GhostDrag } from './ui/outlines';
 import { ResultBar } from './ui/result';
 import { SceneLayer } from './ui/scene-layer';
 import { SearchBox } from './ui/search-box';
@@ -40,6 +42,8 @@ const DEFAULT_STATE: ViewState = {
   styleId: DEFAULT_STYLE,
   rings: true,
   outlines: true,
+  layout: 'overlap',
+  free: { dx: 0, dy: 0, rot: 0 },
   panes: [
     {
       center: [151.2093, -33.8688],
@@ -145,11 +149,12 @@ const goHomeAll = () => {
   sendHome(assigned.flatMap((home, index) => (home ? [{ index, home }] : [])));
 };
 
-// Place outlines and the size comparison. Each pane draws its own place, plus the other
-// pane's place moved onto its anchor at true ground size. Areas: measured from the outlines we draw.
+// Place outlines and the size comparison. Each pane draws its own place, plus the other pane's
+// place at true ground size, laid over it by the layout (best overlap, centres, side by side, or
+// where the user dragged it). Areas: measured from the outlines we draw.
 /** area: measured from the outline we draw, so the numbers always match the shapes. */
 type Place = { boundary: Boundary; area: number; anchor: LngLat };
-const outlines = panes.map((p) => new OutlineLayer(p.map));
+const outlines = panes.map((p, i) => new OutlineLayer(p.map, (d, phase) => dragGhost(i, d, phase)));
 let places: (Place | null)[] = panes.map(() => null);
 let placeRequest = 0;
 
@@ -181,18 +186,89 @@ async function loadPlaces(): Promise<void> {
   );
   if (req !== placeRequest) return;
   places = next;
+  // A new pair in the free layout starts from its best overlap, not the last pair's drag.
+  const pair = pairOf(store.state);
+  if (pair !== pairShown && places.every(Boolean)) {
+    pairShown = pair;
+    if (store.state.layout === 'free') {
+      const [a, b] = places as Place[];
+      store.update({ free: placementFor('overlap', a.boundary.outline, b.boundary.outline, store.state.free) });
+    }
+  }
   renderPlaces();
 }
 
+/** The two places on screen, either way round (a swap keeps the drag, inverted). */
+const pairOf = (s: ViewState) => s.panes.map((p) => p.label?.osm ?? '').sort().join('+');
+let pairShown = pairOf(store.state);
+
+/** Dragging the other place in pane `i` (moves are in that pane's metres) makes the layout free. */
+function dragGhost(i: number, d: GhostDrag, phase: 'start' | 'move' | 'end'): void {
+  if (phase === 'end') return;
+  if (phase === 'start') {
+    const p = placement();
+    if (p && store.state.layout !== 'free') store.update({ layout: 'free', free: p });
+    return;
+  }
+  const p = store.state.free;
+  const q = i === 0 ? p : invert(p);
+  const moved = { dx: q.dx + d.east, dy: q.dy + d.north, rot: q.rot + d.turn };
+  store.update({ free: i === 0 ? moved : invert(moved) });
+}
+
+/** Turn the other place by `deg` (anticlockwise), keeping where it is. */
+function turnGhost(deg: number): void {
+  const p = placement();
+  if (!p) return;
+  const rot = ((((p.rot + deg) % 360) + 540) % 360) - 180;
+  store.update({ layout: 'free', free: { ...p, rot } });
+}
+
+/** Pick a layout and frame both shapes for it. */
+function setLayout(mode: LayoutMode): void {
+  if (mode === 'free' && store.state.layout !== 'free') {
+    // Free starts where the shape is now; drag from there.
+    const p = placement();
+    store.update({ layout: 'free', ...(p ? { free: p } : {}) });
+  } else store.update({ layout: mode });
+  toast(`Layout: ${LAYOUT_LABEL[mode]}${mode === 'free' ? '. Drag the dashed shape' : ''}`, 1600);
+  fitBoth(true);
+}
+
+let renderFrame = 0;
+store.subscribe((s, prev) => {
+  if (s.layout === prev.layout && s.free === prev.free) return;
+  if (renderFrame) return;
+  renderFrame = requestAnimationFrame(() => {
+    renderFrame = 0;
+    renderPlaces();
+  });
+});
+
+/** Where the second place sits over the first (pane 0's view; pane 1 sees it inverted), or null. */
+function placement(): Placement | null {
+  const [a, b] = places;
+  if (!a || !b) return null;
+  return placementFor(store.state.layout, a.boundary.outline, b.boundary.outline, store.state.free);
+}
+
+/** The other place drawn in pane `i`: laid out by `p`, or (with only one place known) nothing. */
+function ghostIn(i: number, p: Placement | null): { ghost: Outline; centre: [number, number] } | null {
+  const own = places[i];
+  const other = places[1 - i];
+  if (!own || !other || !p) return null;
+  const q = i === 0 ? p : invert(p);
+  const ghost = placeOther(own.boundary.outline, other.boundary.outline, q, false);
+  // Its centre (what Shift-drag turns it about): q's offset from this place's centre.
+  const centre = fromLocal([[[[q.dx, q.dy]]]], centredShape(own.boundary.outline).centre)[0][0][0];
+  return { ghost, centre };
+}
+
 function renderPlaces(): void {
+  const p = placement();
   panes.forEach((_, i) => {
-    const own = places[i];
-    const other = places[1 - i];
-    const anchor = own?.anchor ?? store.state.panes[i].label?.anchor ?? store.state.panes[i].center;
-    outlines[i].set({
-      own: own?.boundary.outline ?? null,
-      ghost: other ? translateOutline(other.boundary.outline, other.anchor, anchor) : null,
-    });
+    const g = ghostIn(i, p);
+    outlines[i].set({ own: places[i]?.boundary.outline ?? null, ghost: g?.ghost ?? null, ghostCentre: g?.centre ?? null });
   });
   const [a, b] = places.map((p, i) => p && { name: store.state.panes[i].label?.name ?? p.boundary.label.name, area: p.area });
   result.set(a, b);
@@ -204,7 +280,12 @@ function fitBoth(quiet = false): void {
   const shown = places.flatMap((p, index) => (p ? [{ index, p }] : []));
   if (!shown.length) return quiet ? undefined : toast('Search for a city, region or country to see its outline', 2400);
   const { clientWidth, clientHeight } = panes[0].map.getContainer();
-  const sizes = shown.map(({ p }) => extentAround(p.boundary.outline, p.anchor));
+  // Both shapes on each pane, still centred on the place (so its card stays on its name).
+  const lay = placement();
+  const sizes = shown.flatMap(({ index, p }) => {
+    const g = ghostIn(index, lay);
+    return [extentAround(p.boundary.outline, p.anchor), ...(g ? [extentAround(g.ghost, p.anchor)] : [])];
+  });
   store.update({ metersPerPixel: fitToShapes(sizes, clientWidth, clientHeight) });
   sync.reposition(shown.map(({ index, p }) => ({ index, center: p.anchor })));
 }
@@ -292,6 +373,11 @@ outlinesBtn.addEventListener('click', toggleOutlines);
 store.subscribe((s, prev) => s.outlines !== prev.outlines && renderOutlines());
 renderOutlines();
 dock.toggleSlot.append(outlinesBtn);
+
+// Layout of the other place over each map.
+const layoutMenu = new LayoutMenu(store, setLayout, () => setLayout('overlap'));
+dock.toggleSlot.append(layoutMenu.el);
+const cycleLayout = () => setLayout(LAYOUT_MODES[(LAYOUT_MODES.indexOf(store.state.layout) + 1) % LAYOUT_MODES.length]);
 dock.setScale(store.state.metersPerPixel);
 store.subscribe((s) => dock.setScale(s.metersPerPixel));
 
@@ -303,7 +389,8 @@ const actions = {
   },
   swap() {
     const [a, b] = store.state.panes;
-    store.update({ panes: [{ ...a, label: b.label }, { ...b, label: a.label }] });
+    // The pairing seen from the other side: the free drag goes with it.
+    store.update((s) => ({ panes: [{ ...a, label: b.label }, { ...b, label: a.label }], free: invert(s.free) }));
     sync.reposition([
       { index: 0, center: b.center },
       { index: 1, center: a.center },
@@ -411,6 +498,14 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'h' || e.key === 'H') goHomeAll();
   else if (e.key === 'f' || e.key === 'F') fitBoth();
   else if (e.key === 'o' || e.key === 'O') toggleOutlines();
+  else if (e.key === 'm' || e.key === 'M') cycleLayout();
+  else if (e.key === 'b' || e.key === 'B') setLayout('overlap');
+  else if (e.key === 'c' || e.key === 'C') setLayout('centre');
+  else if (e.key === 's' || e.key === 'S') setLayout('side');
+  else if (e.key === 'd' || e.key === 'D') setLayout('free');
+  else if (e.key === '0') setLayout('overlap');
+  else if (e.key === '[' || e.key === '{') turnGhost(e.shiftKey ? 15 : 5);
+  else if (e.key === ']' || e.key === '}') turnGhost(e.shiftKey ? -15 : -5);
   else if (n >= 1 && n <= STYLES.length) void pickStyle(STYLES[n - 1].id);
   else return;
   e.preventDefault();

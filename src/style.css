@@ -1251,6 +1251,62 @@ input {
   color: var(--muted);
 }
 
+/* Layout menu: opens upward from the dock. */
+.menu.is-up {
+  top: auto;
+  bottom: calc(100% + 10px);
+  right: 50%;
+  transform: translateX(50%);
+  min-width: 268px;
+  animation: none;
+}
+
+.layout-item {
+  justify-content: flex-start;
+}
+
+.layout-item > .icon {
+  flex: none;
+  color: var(--muted);
+}
+
+.layout-item[aria-checked='true'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.layout-item[aria-checked='true'] > .icon {
+  color: var(--accent);
+}
+
+.layout-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+}
+
+kbd.menu-hint {
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--surface-hover);
+  text-align: center;
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--surface-hover);
+}
+
+.menu-note {
+  margin: 4px 10px 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
 .home-marker {
   display: grid;
   place-items: center;

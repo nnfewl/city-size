@@ -1,3 +1,4 @@
+import { LAYOUT_MODES, type LayoutMode, type Placement } from './layout';
 import type { StyleId } from './styles';
 
 export type LngLat = [number, number];
@@ -28,6 +29,10 @@ export type ViewState = {
   rings: boolean;
   /** Place outlines and the size sentence. */
   outlines: boolean;
+  /** How the other place is laid over each pane's own: best overlap, centres, side by side or free. */
+  layout: LayoutMode;
+  /** The free layout: where the user dragged and turned the second place over the first. */
+  free: Placement;
   /** length 2 in v0.1 */
   panes: PaneState[];
 };
@@ -97,6 +102,8 @@ export function parseHash(hash: string, defaults: ViewState, isStyle: (v: unknow
   const l = q.get('l');
   const r = q.get('r');
   const o = q.get('o');
+  const lo = q.get('lo');
+  const fp = (q.get('fp') ?? '').split(',').map(Number);
 
   return {
     metersPerPixel: Number.isFinite(mpp) && mpp >= MPP_MIN && mpp <= MPP_MAX ? mpp : defaults.metersPerPixel,
@@ -104,6 +111,8 @@ export function parseHash(hash: string, defaults: ViewState, isStyle: (v: unknow
     linked: l === '1' ? true : l === '0' ? false : defaults.linked,
     rings: r === '1' ? true : r === '0' ? false : defaults.rings,
     outlines: o === '1' ? true : o === '0' ? false : defaults.outlines,
+    layout: (LAYOUT_MODES as readonly string[]).includes(lo ?? '') ? (lo as LayoutMode) : defaults.layout,
+    free: fp.length === 3 && fp.every((v) => Number.isFinite(v) && Math.abs(v) < 4e7) ? { dx: fp[0], dy: fp[1], rot: fp[2] } : defaults.free,
     panes: defaults.panes.map((d, i) => {
       const key = PANE_KEYS[i];
       const center = parseLatLng(q.get(key));
@@ -125,6 +134,8 @@ export function formatHash(s: ViewState): string {
     `r=${s.rings ? 1 : 0}`,
     `o=${s.outlines ? 1 : 0}`,
   ];
+  if (s.layout !== 'overlap') parts.push(`lo=${s.layout}`);
+  if (s.layout === 'free') parts.push(`fp=${Math.round(s.free.dx)},${Math.round(s.free.dy)},${Number(s.free.rot.toFixed(1))}`);
   s.panes.forEach((p, i) => {
     if (p.label) {
       const { name, detail, anchor, osm } = p.label;

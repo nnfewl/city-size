@@ -24,6 +24,7 @@ npm run build    # static site in dist/
 - **Change city:** start typing in a pane's search box: big places appear instantly, smaller ones and addresses a moment later. Enter takes the top result; an empty box lists your recent picks.
 - **Zoom/pan** either map; the other follows at the same scale.
 - **Outlines and the answer:** cities, regions and countries show their outline, plus the other pane's outline moved over at true size (dashed). The bar above the dock says how many times bigger one is; `F` fits both, `O` (or the dock button) hides both outlines and the bar. The tint fades once you zoom inside a place.
+- **Layouts:** the other place is laid over each map by best overlap (moved to share the most ground, worked out by FFT cross-correlation of the two shapes), centres (middle on middle; the centre of mass, or the point deepest inside for a crescent or a bay), side by side (same scale, bottoms level), or free: drag the dashed shape anywhere, Shift-drag or `[` `]` to turn it. The dock's layout button lists them. Both panes always show the same pairing, and a shared link keeps it.
 - **Hinge** on the divider: link/unlink panning, swap panes.
 - **Dock** at the bottom: base map style, distance rings, and the shared scale.
 - **Home pins:** use the house button on a card to set home at the centre dot. `H` sends each pane to its home. Homes are saved only in this browser.
@@ -39,6 +40,10 @@ npm run build    # static site in dist/
 | `H` | Send both panes home |
 | `F` | Fit both places |
 | `O` | Outlines and size on / off |
+| `M` | Next layout |
+| `B` · `C` · `S` · `D` | Best overlap · Centres · Side by side · Free (drag) |
+| `[` `]` | Turn the other place 5° (Shift: 15°) |
+| `0` | Back to best overlap |
 | `1`–`5` | Streets · Light · Dark · Satellite · Terrain |
 
 ## Data
