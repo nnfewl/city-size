@@ -129,22 +129,6 @@
   "cityWikidata": "Q23482"
  },
  {
-  "city": "Montreal",
-  "name": "Montreal (island)",
-  "osm": "R8508277",
-  "aliases": [
-   "Montréal"
-  ],
-  "country": "Canada",
-  "center": [
-   -73.6,
-   45.55
-  ],
-  "population": 2004265,
-  "wikidata": "Q2826806",
-  "cityWikidata": "Q340"
- },
- {
   "city": "Osaka",
   "name": "Osaka Prefecture",
   "osm": "R341906",

@@ -168,6 +168,11 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
 - Australia's Greater Capital City Statistical Areas (ABS, 2021: Greater Sydney, Melbourne,
   Brisbane, Perth, Adelaide, Hobart, Darwin), simplified like the rest, run with
   `--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip`; ids "M9000" + state code;
+- Canada's census metropolitan areas of 300,000+ people (Statistics Canada, 2021 Census
+  boundaries and populations, shoreline-trimmed: Toronto, Montreal, Ottawa–Gatineau, Calgary, …),
+  run with `--ca-cma lcma000b21a_e.zip`; ids "M8" + CMA code. Vancouver stays Metro Vancouver
+  (curated). Their areas run 1–7% above StatCan's "land area", which leaves out inland lakes and
+  rivers; the outline, like any city boundary, takes them in;
 - else the GHSL Functional Urban Area (the city and its commuting zone), when it holds
   25%+ more people than the city: ids "U…", outlines bundled in `src/data/urban/` (32 shards,
   loaded on demand).

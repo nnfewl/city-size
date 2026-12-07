@@ -168,7 +168,7 @@ async function loadPlaces(): Promise<void> {
   const next = await Promise.all(
     labels.map(async (l): Promise<Place | null> => {
       if (l && isUrbanId(l.osm)) {
-        // A metro area from the bundled GHSL data: its own outline and area, no lookup.
+        // A metro area from the bundled outlines: its own outline and area, no lookup.
         const urban = await urbanArea(l.osm).catch(() => null);
         if (!urban) return null;
         const center = l.anchor ?? focusOf(urban.outline);

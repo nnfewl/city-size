@@ -400,7 +400,6 @@ Libya	LBA	R192758	17.00	27.00		7380	c
 Yangon Region		R5996487	96.17	17.00	101	7370	
 Saitama Prefecture		R1768185	139.65	35.86	18	7340	
 Kyrgyzstan		R178009	75.00	41.00		7280	c
-Toronto metro area	Toronto	U840	-79.39	43.67	76	7280	m
 Eastern Cape		R88574	27.00	-32.00	11	7230	
 Ahmedabad district	Ahmedabad	R1953566	72.58	23.03	29	7210	m
 Ningxia	NHAR	R913101	106.27	38.47	6	7200	
@@ -471,6 +470,7 @@ Xinyang		R3218104	114.07	32.13	6	6230
 Hesse		R62650	9.03	50.61	3	6210	
 Cumilla District		R3824842	91.18	23.46	38	6210	
 Pune		R10351626	73.86	18.52	29	6200	
+Toronto metro area	Toronto	M8535	-79.39	43.67	76	6200	m
 Maryland		R162112	-76.70	39.00	4	6180	
 Qalyubia Governorate		R4103337	31.21	30.41	50	6180	
 Puebla		R1376491	-97.89	19.00	43	6170	
@@ -760,6 +760,7 @@ Somali Region		R1707658	44.30	7.44	88	4330
 Solapur district		R1997168	75.16	17.35	29	4320	
 Monufia Governorate		R3824207	30.99	30.52	50	4300	
 Visakhapatnam district		R2022111	83.22	17.69	29	4290	
+Montreal metro area	Montreal	M8462	-73.59	45.50	76	4290	m
 South Kalimantan		R2388615	115.50	-2.50	56	4270	
 Alberta	AB	R391186	-115.00	54.50	76	4260	
 Samastipur district		R1960291	85.78	25.86	29	4260	
@@ -1730,10 +1731,10 @@ Ajeromi-Ifelodun		R3718184	3.33	6.44	26	2000
 Madhepura district		R1960214	86.78	25.91	29	2000	
 Dhi Qar Governorate		R3244380	46.32	31.23	102	2000	
 Puning		R3283325	116.16	23.30	6	2000	
+Urban agglomeration of Montreal		R8508277	-73.65	45.52	76	2000	
 Jhansi district		R1959122	78.50	25.50	29	2000	
 Xiamen Island		R14251728	118.13	24.50	6	2000	
 Babylon Governorate		R3244378	44.55	32.62	102	2000	
-Montreal (island)	Montreal;Montréal	R8508277	-73.60	45.55	76	2000	m
 San Jose metro area	San Jose	M41940	-121.87	37.30	4	2000	m
 São Gonçalo metro area	São Gonçalo	U643	-43.05	-22.83	5	2000	m
 Province of Alicante		R349012	-0.50	38.50	8	1990	
@@ -2251,6 +2252,7 @@ Negros Oriental		R1506914	123.12	10.05	23	1490
 Raigarh district		R1972671	83.40	21.90	29	1490	
 Cajamarca Department		R1896111	-78.78	-6.61	44	1490	
 Dongchangfu District		R5675850	116.04	36.42	6	1490	
+Ottawa metro area	Ottawa	M8505	-75.69	45.42	76	1490	m
 Tangail metro area	Tangail	U308	89.94	24.35	38	1490	m
 Belgorod Oblast		R83184	37.45	50.77	0	1480	
 Hà Tĩnh		R1898458	105.90	18.33	73	1480	
@@ -2261,6 +2263,7 @@ Red Sea		R3774672	35.64	19.06	128	1480
 Afar Region		R1707249	41.42	11.82	88	1480	
 Daejeon		R2349984	127.39	36.35	63	1480	
 Shapingba District		R4738519	106.45	29.54	6	1480	
+Calgary metro area	Calgary	M8825	-114.06	51.05	76	1480	m
 Seine-et-Marne		R7383	3.00	48.60	2	1470	
 County Durham		R8796242	-1.69	54.73	21	1470	
 Haute-Garonne		R7413	1.50	43.42	2	1470	
@@ -2349,6 +2352,7 @@ Junín Department		R1948258	-74.98	-11.48	44	1420
 Wenling		R3478385	121.37	28.38	6	1420	
 Pointe-Noire		R16250886	11.85	-4.80	143	1420	
 Muscat		R3781239	58.59	23.61	156	1420	
+Edmonton metro area	Edmonton	M8835	-113.50	53.53	76	1420	m
 Volgograd metro area	Volgograd	U7474	44.51	48.71	0	1420	m
 龙港市 metro area	龙港市	U2448	120.52	27.52	6	1420	m
 Shiga Prefecture		R357800	135.87	35.00	18	1410	
@@ -2541,7 +2545,7 @@ Aguascalientes		R2610002	-102.30	22.05	43	1310
 Jiangxia District		R3080417	114.31	30.36	6	1310	
 Tongling		R3077734	117.81	30.95	6	1310	
 Sehore district		R1976216	77.13	22.99	29	1310	
-Calgary		R3227127	-114.06	51.05	76	1310	
+Calgary		R3227127	-114.06	51.05	76	1310	p
 Nagasaki Prefecture		R1842151	129.87	32.75	18	1310	
 Fangshan District		R2988896	116.14	39.75	6	1310	
 Khandwa district		R1976214	76.34	21.83	29	1310	
@@ -2612,7 +2616,6 @@ Dakar Department		R12982139	-17.45	14.70	108	1280
 Romagna		R9084464	12.12	44.18	173	1280	
 Kraków metro area	Kraków	U7333	19.94	50.06	15	1280	m
 Chelyabinsk metro area	Chelyabinsk	U7532	61.42	55.19	0	1280	m
-Ottawa metro area	Ottawa	U845	-75.69	45.42	76	1280	m
 Province of Brescia		R44882	10.22	45.54	9	1270	
 Hong Kong Island		R2278450	114.19	22.25	6	1270	
 arrondissement of Lille	Lille	R1643919	3.08	50.58	2	1270	m
@@ -3248,7 +3251,7 @@ Asturias		R349033	-5.85	43.36	8	1010
 South Cotabato		R1513131	125.00	6.17	23	1010	
 Xinyi		R3180604	110.94	22.36	6	1010	
 Odesa		R1413934	30.73	46.48	28	1010	
-Edmonton		R2564500	-113.50	53.53	76	1010	
+Edmonton		R2564500	-113.50	53.53	76	1010	p
 Fresno County		R396492	-119.65	36.75	4	1010	
 Siem Reap Province		R2200393	103.85	13.35	96	1010	
 Xinshi District		R5663233	87.57	43.84	6	1010	
@@ -3730,7 +3733,6 @@ East		R2750738	13.68	4.58	90	876
 Bomet County		R14649074	35.34	-0.78	113	876	
 Gothenburg metro area	Gothenburg	U7962	12.07	57.73	35	876	m
 Okene metro area	Okene	U6651	6.22	7.48	26	876	m
-Quebec metro area	Quebec	U851	-71.19	46.84	76	876	m
 Hòa Bình		R1902973	105.33	20.67	73	875	
 Keffa Zone		R3306770	36.05	7.18	88	875	
 San Francisco	SF;SFO	R111968	-122.42	37.77	4	874	p
@@ -3872,6 +3874,7 @@ Shou County		R3243390	116.78	32.58	6	839
 West Rand District Municipality		R594516	27.50	-26.25	11	839	
 Nanhu District		R4590578	120.78	30.75	6	839	
 Adamawa		R2750694	13.58	7.32	90	839	
+Quebec City metro area	Quebec City	M8421	-71.22	46.82	76	839	m
 Northamptonshire		R8484647	-0.82	52.33	21	838	
 Region Zealand		R1320370	11.83	55.17	59	837	
 Enshi City		R2984068	109.47	30.29	6	837	
@@ -3884,6 +3887,7 @@ Capiz		R1550483	122.63	11.38	23	835
 Aden Governorate		R383893	44.92	12.83	41	835	
 Beibei District	Beibei	R2693395	106.43	29.83	6	835	m
 Dazu District		R2693398	105.72	29.70	6	835	
+Winnipeg metro area	Winnipeg	M8602	-97.14	49.90	76	835	m
 Maine-et-Loire		R7409	-0.60	47.45	2	834	
 João Pessoa		R301405	-34.88	-7.12	5	834	p
 Kostanay Region		R1288730	63.63	53.20	30	834	
@@ -4082,6 +4086,7 @@ Al Batinah North Governorate		R3781240	56.73	24.34	156	785
 Gongyi		R4566214	112.99	34.75	6	785	
 Kibaale District		R3498022	31.08	0.98	82	785	
 Huai'an District		R5669085	119.14	33.51	6	785	
+Hamilton metro area	Hamilton	M8537	-79.87	43.26	76	785	m
 Novo Hamburgo metro area	Novo Hamburgo	U519	-51.13	-29.68	5	785	m
 Central Administrative Okrug		R2162196	37.62	55.75	0	784	
 Mascara Province		R1259190	0.13	35.40	16	784	
@@ -4229,7 +4234,7 @@ Shizuishan		R3307098	106.37	39.01	6	751
 Central Darfur		R3774671	23.47	12.91	128	751	
 Valparaíso Province		R1561037	-71.55	-33.03	60	751	
 Amur Oblast		R147166	127.83	53.55	0	750	
-Winnipeg		R1790696	-97.14	49.90	76	750	
+Winnipeg		R1790696	-97.14	49.90	76	750	p
 Yingshan County		R2787936	106.56	31.08	6	750	
 Bielefeld metro area	Bielefeld	U3231	8.53	52.02	3	750	m
 Port Said Governorate	Port Said	R4103406	32.30	31.27	50	749	m
@@ -5241,6 +5246,7 @@ Ganxian District		R3180935	115.09	25.84	6	576
 Xiangqiao District		R3244427	116.62	23.68	6	576	
 Ariana Governorate		R1435830	10.20	36.86	70	576	
 Hachiōji-shi		R5301639	139.32	35.67	18	576	
+Kitchener metro area	Kitchener	M8541	-80.48	43.45	76	576	m
 Amroha metro area	Amroha	U3968	78.47	28.88	29	576	m
 Katihar metro area	Katihar	U5107	87.56	25.56	29	576	m
 Chengqu		R3237067	112.85	35.50	6	575	
@@ -5253,7 +5259,7 @@ Pskov Oblast		R155262	29.25	57.32	0	574
 Puente Alto		R166571	-70.58	-33.62	60	574	
 Azilal Province		R1709150	-6.57	31.97	46	574	
 Essen		R62713	7.01	51.45	3	574	
-Quebec City		R2319206	-71.22	46.82	76	574	
+Quebec City		R2319206	-71.22	46.82	76	574	p
 Nzega District		R1600847	33.08	-4.33	42	574	
 Bururi Province		R1695014	29.58	-3.90	95	574	
 Dongsheng District	Dongsheng	R2752775	109.99	39.82	6	574	m
@@ -5303,7 +5309,7 @@ Balashikha Urban Okrug		R184108	37.93	55.80	0	569
 Yizhou District		R2747165	93.51	42.83	6	569	
 Ohaukwu		R3717083	7.71	6.03	26	569	
 Donggang		R2764858	124.15	39.87	6	569	
-Hamilton		R7034910	-79.87	43.26	76	569	
+Hamilton		R7034910	-79.87	43.26	76	569	p
 Beihu District		R3123963	113.02	25.80	6	569	
 Wenchang		R2784621	110.75	19.62	6	569	
 Surrey		R1384967	-122.85	49.18	76	568	
@@ -5507,7 +5513,7 @@ Balashikha		R3171497	37.95	55.80	0	544
 Kyenjojo District		R3498023	30.83	0.50	82	544	
 Sila Region		R3106495	21.41	12.22	123	544	
 Gao Region		R2096895	0.35	17.10	169	544	
-Kitchener metro area	Kitchener	U837	-80.48	43.45	76	544	m
+London metro area	London	M8555	-81.25	42.98	76	544	m
 Hisar metro area	Hisar	U3654	75.72	29.19	29	544	m
 Baguio metro area	Baguio	U7239	120.61	16.43	23	544	m
 South Governorate		R318236	35.38	33.55	80	543	
@@ -6186,6 +6192,7 @@ Cherokee Nation		R8116055	-94.99	35.85	4	466
 Mandaluyong		R2284209	121.03	14.58	23	466	
 Gangdong District		R2419944	127.12	37.53	63	466	
 Springfield metro area	Springfield	M44140	-72.67	42.18	4	466	m
+Halifax metro area	Halifax	M8205	-63.27	44.75	76	466	m
 Dali metro area	Dali	U1027	100.22	25.67	6	466	m
 Östergötland		R3711945	15.63	58.42	35	465	
 Longgang		R10320333	120.55	27.58	6	465	
@@ -6499,6 +6506,7 @@ IJsselmonde		R8437866	4.52	51.87	14	434
 Sham Shui Po District	SSP	R2800200	114.16	22.33	6	434	
 Benito Juárez		R5605589	-99.09	19.24	43	434	
 Khammouane Province		R5831658	105.33	17.50	118	434	
+St. Catharines metro area	St. Catharines	M8539	-79.23	43.02	76	434	m
 Dire Dawa metro area	Dire Dawa	U3117	41.87	9.58	88	434	m
 Hechuan metro area	Hechuan	U1243	106.27	30.01	6	434	m
 Eure-et-Loir		R7374	1.42	48.33	2	433	
@@ -6609,6 +6617,7 @@ Skopje		R6966465	21.43	42.00	171	423	p
 Sainyabūlī		R5831663	101.75	19.25	118	423	
 Manchester metro area	Manchester	M31700	-71.66	42.96	4	423	m
 Wilmington metro area	Wilmington	M48900	-78.21	34.25	4	423	m
+Windsor metro area	Windsor	M8559	-82.95	42.16	76	423	m
 Thoubal district		R2027937	93.98	24.65	29	422	
 Donghu District		R3170007	115.85	28.70	6	422	
 Sololá Department		R214713	-91.19	14.77	64	422	
@@ -6620,7 +6629,7 @@ Yamoussoukro Autonomous District		R3601243	-5.28	6.82	115	422
 Xinzhuang District		R2878927	121.45	25.03	53	422	
 Elazığ		R1830507	39.22	38.67	7	422	
 Dadukou District		R4738522	106.48	29.49	6	422	
-London		R7485368	-81.25	42.98	76	422	
+London		R7485368	-81.25	42.98	76	422	p
 Feni metro area	Feni	U334	91.39	23.02	38	422	m
 Yozgat Province		R154450	35.27	39.67	7	421	
 Loudoun County		R944948	-77.64	39.09	4	421	
@@ -6712,6 +6721,7 @@ Mobile County		R1848791	-88.21	30.79	4	415
 Anyang County		R4485471	114.30	36.20	6	415	
 Surkhet District		R4586369	81.78	28.52	107	415	
 Mobile metro area	Mobile	M33660	-88.09	30.74	4	415	m
+Oshawa metro area	Oshawa	M8532	-78.75	43.93	76	415	m
 Sakarya metro area	Sakarya	U8183	30.45	40.79	7	415	m
 Ljubljana metro area	Ljubljana	U7679	14.51	46.05	110	415	m
 Amersfoort metro area	Amersfoort	U6479	5.46	52.19	61	415	m
@@ -6946,6 +6956,7 @@ Miyazaki		R3989984	131.42	31.91	18	397
 Gisagara District		R1707123	29.85	-2.62	71	397	
 Salavan Province		R5831664	106.35	15.87	118	397	
 Santa Rosa Department		R9565597	-90.30	14.28	64	397	
+Victoria metro area	Victoria	M8935	-123.54	48.46	76	397	m
 Plymouth metro area	Plymouth	U8392	-4.14	50.37	21	397	m
 Wanghua District		R5658301	123.79	41.85	6	396	
 Pangandaran		R14925427	108.49	-7.70	56	396	
@@ -7526,7 +7537,6 @@ pays de Saint-Malo		R8642585	-2.01	48.65	2	355
 Spartanburg metro area	Spartanburg	M43900	-81.75	34.71	4	355	m
 Vizianagaram metro area	Vizianagaram	U5026	83.39	18.10	29	355	m
 Chimbote metro area	Chimbote	U7206	-78.58	-9.02	44	355	m
-Victoria metro area	Victoria	U820	-123.45	48.50	76	355	m
 Province of Cremona		R43893	10.03	45.13	9	354	
 Kastamonu Province		R223456	33.69	41.52	7	354	
 Baranya County		R22234	18.23	46.08	25	354	
@@ -7660,7 +7670,6 @@ Central Coast		R6195207	151.44	-33.35	100	347
 Jiefang District		R5656463	113.23	35.24	6	347	
 Batu Bara		R8483355	99.53	3.16	56	347	
 Ngaoundéré metro area	Ngaoundéré	U802	13.58	7.33	90	347	m
-St. Catharines metro area	St. Catharines	U841	-79.18	43.10	76	347	m
 Cai Lậy metro area	Cai Lậy	U8907	106.10	10.40	73	347	m
 Krasnogorsky District		R181345	37.33	55.83	0	346	
 Zhushan County		R3206794	110.23	32.23	6	346	
@@ -8203,6 +8212,7 @@ Kalambo District		R13015744	31.57	-8.54	42	317
 Kintinian		R9321460	-9.38	11.60	147	317	
 Qods County		R6555148	51.07	35.72	83	317	
 Thrissur Municipal Corporation		R11322669	76.23	10.51	29	317	
+Saskatoon metro area	Saskatoon	M8725	-106.66	52.14	76	317	m
 Alirajpur metro area	Alirajpur	U3792	74.35	22.31	29	317	m
 Karauli metro area	Karauli	U3912	77.03	26.51	29	317	m
 أدري Adré metro area	أدري Adré	U889	22.20	13.47	123	317	m
@@ -9269,7 +9279,7 @@ Kyela District		R1600791	33.88	-9.62	42	266
 Osnabrück-Land		R3133060	8.04	52.39	3	266	
 Wensu County		R2748935	80.24	41.27	6	266	
 Kovel Raion		R11921908	24.52	51.39	28	266	
-Saskatoon		R4189345	-106.66	52.14	76	266	
+Saskatoon		R4189345	-106.66	52.14	76	266	p
 Taishun County		R3289420	119.71	27.56	6	266	
 Awgu		R3717214	7.44	6.14	26	266	
 Renhe District		R2785686	101.74	26.50	6	266	

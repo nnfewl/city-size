@@ -11,7 +11,7 @@ const p = (name: string, osm: string, center: LngLat, detail?: string): PairPlac
 
 // Whole cities only: the city people mean (Greater Paris, the Los Angeles metro area, all five
 // boroughs of New York), never a district or the city proper inside it. The same places search
-// gives first for the city's name; "U…" ids are GHSL metro areas (src/urban.ts).
+// gives first for the city's name; "M…" and "U…" ids are bundled metro areas (src/urban.ts).
 const LONDON = p('Greater London', 'R175342', [-0.1278, 51.5074], 'England, United Kingdom');
 const NYC = p('New York City', 'R175905', [-74.006, 40.7128], 'New York, United States');
 const PARIS = p('Greater Paris', 'R5814660', [2.35, 48.86], 'France');
@@ -56,7 +56,7 @@ export const PAIRS: readonly Pair[] = [
   {
     id: 'toronto-paris',
     title: 'Toronto vs Paris',
-    a: p('Toronto metro area', 'U840', [-79.39, 43.67], 'Canada'),
+    a: p('Toronto metro area', 'M8535', [-79.39, 43.67], 'Canada'),
     b: PARIS,
   },
 ];

@@ -86,7 +86,7 @@ export class Landing {
         'footer.landing-bottom.mono',
         {},
         h('span', {}, 'Free · no sign-up'),
-        h('span', {}, 'OpenStreetMap · Wikidata · GHSL (EU JRC) · Copernicus Sentinel-2'),
+        h('span', {}, 'OpenStreetMap · Wikidata · GHSL (EU JRC) · US Census · ABS · Statistics Canada · Copernicus Sentinel-2'),
       ),
     );
   }

@@ -5,7 +5,7 @@ Build src/data/places.tsv: the in-browser search index (see src/place-index.ts).
 Every Wikidata item with 200,000+ people, an OpenStreetMap relation (P402) and a location,
 plus every sovereign state. Wikidata is CC0. Run from the repo root:
 
-    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip] [--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip] [--fua GHS_FUA_….gpkg]
+    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip] [--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip] [--ca-cma lcma000b21a_e.zip] [--fua GHS_FUA_….gpkg]
 
 Downloads go to workdir (default: a temp dir) and are reused if present. Five SPARQL queries, about a minute.
 
@@ -108,7 +108,7 @@ def main():
         del args[i : i + 2]
         return value
 
-    fua, us_xlsx, us_shp, au_shp = option('--fua'), option('--us-metros'), option('--us-counties'), option('--au-gccsa')
+    fua, us_xlsx, us_shp, au_shp, ca_shp = option('--fua'), option('--us-metros'), option('--us-counties'), option('--au-gccsa'), option('--ca-cma')
     work = args[0] if args else tempfile.mkdtemp(prefix='places-')
     rows = sparql(PLACES_Q, os.path.join(work, 'places.csv'))
     countries = {qid(r['item']) for r in sparql(COUNTRIES_Q, os.path.join(work, 'countries.csv'))}
@@ -183,16 +183,18 @@ def main():
         seen[('metro', m['osm'])] = (pop, '\t'.join([m['name'], ';'.join(aliases), m['osm'], f"{m['center'][0]:.2f}", f"{m['center'][1]:.2f}", str(country_index[m['country']]), str(pop // 1000), 'm']))
 
     shards = [{} for _ in range(URBAN_SHARDS)]
-    if us_xlsx or au_shp:
+    if us_xlsx or au_shp or ca_shp:
         import official_metros
     if us_xlsx:
         drawn = official_metros.build_us(us_xlsx, us_shp, work)
         add_drawn_metros(drawn, 'United States', seen, metros, shards, country_index, country_names)
     if au_shp:
         add_drawn_metros(official_metros.build_au(au_shp), 'Australia', seen, metros, shards, country_index, country_names)
+    if ca_shp:
+        add_drawn_metros(official_metros.build_ca(ca_shp), 'Canada', seen, metros, shards, country_index, country_names)
     if fua:
         add_urban_areas(urban_areas.read(fua), seen, qid_of, metros, cores, shards)
-    if us_xlsx or au_shp or fua:
+    if us_xlsx or au_shp or ca_shp or fua:
         os.makedirs(URBAN_DIR, exist_ok=True)
         for i, shard in enumerate(shards):
             with open(os.path.join(URBAN_DIR, f'{i:02}.json'), 'w', encoding='utf-8') as fh:

@@ -9,7 +9,8 @@ United States: Metropolitan Statistical Areas, US Census Bureau (public domain),
     https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip
 County populations from Wikidata, by FIPS code (cached in the work dir).
 
-Needs shapely and pyshp (scripts/requirements.txt).
+Also Australia (ABS) and Canada (Statistics Canada), below. Needs shapely and pyshp
+(scripts/requirements.txt).
 """
 import csv, os, re, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
@@ -132,4 +133,75 @@ def build_au(shp_zip):
         name = rec['GCC_NAME21']
         out.append({'id': f'M9000{rec["STE_CODE21"]}', 'name': name, 'city': name.removeprefix('Greater '), 'pop': AU_POP_2021[code], 'outline': _rings(geom)})
     print(f'Australia: {len(out)} Greater Capital City areas')
+    return out
+
+
+# Canada: census metropolitan areas (Statistics Canada, 2021 Census, Open Government Licence -
+# Canada), the cartographic edition (trimmed at the shoreline):
+#     https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lcma000b21a_e.zip
+# A shapefile in Statistics Canada Lambert (EPSG:3347), converted below. Populations: 2021 Census.
+# Ids "M8" + CMA code.
+CA_POP_2021 = {
+    '535': 6_202_225,  # Toronto
+    '462': 4_291_732,  # Montréal
+    '505': 1_488_307,  # Ottawa - Gatineau (both parts)
+    '825': 1_481_806,  # Calgary
+    '835': 1_418_118,  # Edmonton
+    '421': 839_311,  # Québec
+    '602': 834_678,  # Winnipeg
+    '537': 785_184,  # Hamilton
+    '541': 575_847,  # Kitchener - Cambridge - Waterloo
+    '555': 543_551,  # London
+    '205': 465_703,  # Halifax
+    '539': 433_604,  # St. Catharines - Niagara
+    '559': 422_630,  # Windsor
+    '532': 415_311,  # Oshawa
+    '935': 397_237,  # Victoria
+    '725': 317_480,  # Saskatoon
+}
+# Vancouver (933) stays Metro Vancouver, the regional district people use for it.
+# The city each metro is named after, in English, where the CMA's name isn't just that.
+CA_CITY = {'462': 'Montreal', '421': 'Quebec City', '505': 'Ottawa', '541': 'Kitchener', '539': 'St. Catharines'}
+
+
+def lambert_to_lnglat(x, y, a=6378137.0, f=1 / 298.257222101, lat1=49.0, lat2=77.0, lat0=63.390675, lon0=-91.866666666666667, x0=6_200_000.0, y0=3_000_000.0):
+    """Inverse Lambert conformal conic, two standard parallels, on an ellipsoid (Snyder 1987, 15).
+    Defaults: Statistics Canada Lambert, EPSG:3347 (NAD83, GRS80)."""
+    import math
+
+    x, y = x - x0, y - y0
+    e = math.sqrt(2 * f - f * f)
+    m = lambda p: math.cos(p) / math.sqrt(1 - (e * math.sin(p)) ** 2)
+    t = lambda p: math.tan(math.pi / 4 - p / 2) / ((1 - e * math.sin(p)) / (1 + e * math.sin(p))) ** (e / 2)
+    p1, p2, p0 = map(math.radians, (lat1, lat2, lat0))
+    n = (math.log(m(p1)) - math.log(m(p2))) / (math.log(t(p1)) - math.log(t(p2)))
+    F = m(p1) / (n * t(p1) ** n)
+    rho0 = a * F * t(p0) ** n
+    rho = math.copysign(math.hypot(x, rho0 - y), n)
+    theta = math.atan2(x, rho0 - y)
+    tt = (rho / (a * F)) ** (1 / n)
+    lat = math.pi / 2 - 2 * math.atan(tt)
+    for _ in range(10):
+        lat = math.pi / 2 - 2 * math.atan(tt * ((1 - e * math.sin(lat)) / (1 + e * math.sin(lat))) ** (e / 2))
+    return math.degrees(theta / n) + lon0, math.degrees(lat)
+
+
+def build_ca(shp_zip):
+    """Canada's census metropolitan areas of 300,000+ people, as Statistics Canada draws them."""
+    from shapely.ops import transform
+
+    reader = shapefile.Reader(shp_zip, encoding='latin-1')
+    names = [f[0] for f in reader.fields[1:]]
+    parts = {}
+    for sr in reader.iterShapeRecords():
+        rec = dict(zip(names, sr.record))
+        if rec['CMAUID'] in CA_POP_2021:  # Ottawa - Gatineau comes in two parts, one per province
+            geom = transform(lambda xs, ys: tuple(zip(*map(lambert_to_lnglat, xs, ys))), shape(sr.shape.__geo_interface__))
+            parts.setdefault(rec['CMAUID'], []).append((rec['CMANAME'], geom.buffer(0)))
+    out = []
+    for code, pieces in parts.items():
+        geom = unary_union([g for _, g in pieces]).simplify(SIMPLIFY_DEG, preserve_topology=True)
+        city = CA_CITY.get(code) or pieces[0][0].split(' / ')[0]
+        out.append({'id': f'M8{code}', 'city': city, 'pop': CA_POP_2021[code], 'outline': _rings(geom)})
+    print(f'Canada: {len(out)} census metropolitan areas')
     return out
