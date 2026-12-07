@@ -7,12 +7,14 @@ United States: Metropolitan Statistical Areas, US Census Bureau (public domain),
     https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx
     the cartographic county outlines, trimmed at the shoreline (no lake or sea in Chicago's area)
     https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip
-County populations from Wikidata, by FIPS code (cached in the work dir).
+Populations: Census Bureau metro-area estimates, vintage 2024 (July 1, 2024), states and Puerto Rico:
+    https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/metro/totals/cbsa-est2024-alldata.csv
+    https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/metro/totals/prc-cbsa-est2024.csv
 
 Also Australia (ABS), Canada (Statistics Canada) and Europe (Eurostat), below. Needs shapely, pyshp
 and pyogrio (scripts/requirements.txt).
 """
-import csv, os, re, urllib.parse, urllib.request, zipfile
+import csv, io, re, zipfile
 import xml.etree.ElementTree as ET
 
 import shapefile
@@ -20,11 +22,7 @@ import shapefile
 from shapely.geometry import MultiPolygon, Polygon, shape
 from shapely.ops import unary_union
 
-UA = {'User-Agent': 'city-size-build/0.1 (official metros)'}
 NS = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
-COUNTIES_Q = 'SELECT ?fips ?osm ?pop WHERE { ?c wdt:P882 ?fips ; wdt:P402 ?osm . OPTIONAL { ?c wdt:P1082 ?pop } }'
-# Consolidated city-counties Wikidata gives no population under the county's FIPS code.
-COUNTY_POP_EXTRA = {'08031': 715_522, '06075': 873_965}  # 2020 Census
 SIMPLIFY_DEG = 0.004  # ~400 m: county lines stay recognisable, files stay small
 
 
@@ -52,17 +50,15 @@ def us_msas(xlsx):
     return out
 
 
-def _county_pop(work):
-    path = os.path.join(work, 'us-counties.csv')
-    if not os.path.exists(path):
-        url = 'https://query.wikidata.org/sparql?' + urllib.parse.urlencode({'query': COUNTIES_Q})
-        with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, 'Accept': 'text/csv'}), timeout=300) as r:
-            open(path, 'wb').write(r.read())
-    pop = dict(COUNTY_POP_EXTRA)
-    for r in csv.DictReader(open(path, encoding='utf-8')):
-        if re.fullmatch(r'\d{5}', r['fips']) and r['pop']:
-            pop[r['fips']] = max(pop.get(r['fips'], 0), float(r['pop']))
-    return pop
+def msa_pop(csv_paths):
+    """CBSA code → people, July 1, 2024 (Census Bureau metro-area estimates)."""
+    out = {}
+    for path in csv_paths:
+        for r in csv.DictReader(open(path, encoding='latin-1')):
+            r = {k.lstrip('\ufeffï»¿'): v for k, v in r.items()}
+            if r['LSAD'] == 'Metropolitan Statistical Area':
+                out[r['CBSA']] = int(r['POPESTIMATE2024'])
+    return out
 
 
 def census_counties(shp_zip):
@@ -84,12 +80,13 @@ def _rings(geom):
     return out
 
 
-def build_us(xlsx, shp_zip, work, min_pop=300_000):
+def build_us(xlsx, shp_zip, pop_csvs, min_pop=300_000):
     """US metro areas of min_pop+ people, each drawn as the union of its counties' outlines."""
     msas = us_msas(xlsx)
-    pop = _county_pop(work)
+    pop = msa_pop(pop_csvs)
     counties = census_counties(shp_zip)
-    big = {code: m for code, m in msas.items() if sum(pop.get(f, 0) for f in m['counties']) >= min_pop}
+    missing = sorted(m['title'] for code, m in msas.items() if code not in pop)
+    big = {code: m for code, m in msas.items() if pop.get(code, 0) >= min_pop}
     out, skipped = [], []
     for code, m in big.items():
         parts = [counties.get(f) for f in m['counties']]
@@ -99,39 +96,42 @@ def build_us(xlsx, shp_zip, work, min_pop=300_000):
         union = unary_union([g.buffer(0) for g in parts]).simplify(SIMPLIFY_DEG, preserve_topology=True)
         city = re.split(r'[-,]', m['title'])[0].strip()
         state = m['title'].rsplit(',', 1)[1].strip().split('-')[0]
-        out.append({'id': f'M{code}', 'title': m['title'], 'city': city, 'state': state, 'pop': int(sum(pop.get(f, 0) for f in m['counties'])), 'outline': _rings(union)})
-    print(f'US: {len(out)} metro areas drawn from Census county outlines; skipped (county missing): {skipped}')
+        out.append({'id': f'M{code}', 'title': m['title'], 'city': city, 'state': state, 'pop': pop[code], 'outline': _rings(union)})
+    print(f'US: {len(out)} metro areas drawn from Census county outlines; skipped (county outline missing): {skipped}; no population: {missing}')
     return out
 
 
 # Australia: Greater Capital City Statistical Areas (ABS, ASGS Edition 3, 2021, CC BY 4.0), the
 # official whole-city boundaries (Greater Sydney takes in the Blue Mountains):
 #     https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/GCCSA_2021_AUST_SHP_GDA2020.zip
-# Populations: 2021 Census usual residents, by GCCSA (ABS). Ids "M9000" + state code.
-AU_POP_2021 = {
-    '1GSYD': 5_231_147,
-    '2GMEL': 4_917_750,
-    '3GBRI': 2_526_238,
-    '4GADE': 1_387_290,
-    '5GPER': 2_116_647,
-    '6GHOB': 247_068,
-    '7GDAR': 139_902,
-}
+# Populations: ABS estimated resident population by GCCSA, latest year, from the ABS Data API:
+#     https://data.api.abs.gov.au/rest/data/ABS,ABS_ANNUAL_ERP_ASGS2021,/ERP.GCCSA..A?startPeriod=2021&detail=dataonly
+#     (Accept: application/vnd.sdmx.data+csv). Ids "M9000" + state code.
 
 
-def build_au(shp_zip):
+def _latest(rows, key, year, value):
+    """{key: value of the latest year} from rows of a statistics table."""
+    best = {}
+    for r in rows:
+        if r[value] and (r[key] not in best or r[year] > best[r[key]][0]):
+            best[r[key]] = (r[year], int(float(r[value])))
+    return {k: v for k, (_, v) in best.items()}
+
+
+def build_au(shp_zip, erp_csv):
     """The Greater Capital Cities, as the ABS draws them, simplified like the rest."""
     reader = shapefile.Reader(shp_zip)
     names = [f[0] for f in reader.fields[1:]]
+    pop = _latest(csv.DictReader(open(erp_csv, encoding='utf-8-sig')), 'ASGS_2021', 'TIME_PERIOD', 'OBS_VALUE')
     out = []
     for sr in reader.iterShapeRecords():
         rec = dict(zip(names, sr.record))
         code = rec['GCC_CODE21']
-        if code not in AU_POP_2021:
+        if not re.fullmatch(r'\dG[A-Z]{3}', code):  # the capitals, not "rest of the state"
             continue
         geom = shape(sr.shape.__geo_interface__).buffer(0).simplify(SIMPLIFY_DEG, preserve_topology=True)
         name = rec['GCC_NAME21']
-        out.append({'id': f'M9000{rec["STE_CODE21"]}', 'name': name, 'city': name.removeprefix('Greater '), 'pop': AU_POP_2021[code], 'outline': _rings(geom)})
+        out.append({'id': f'M9000{rec["STE_CODE21"]}', 'name': name, 'city': name.removeprefix('Greater '), 'pop': pop[code], 'outline': _rings(geom)})
     print(f'Australia: {len(out)} Greater Capital City areas')
     return out
 
@@ -139,29 +139,22 @@ def build_au(shp_zip):
 # Canada: census metropolitan areas (Statistics Canada, 2021 Census, Open Government Licence -
 # Canada), the cartographic edition (trimmed at the shoreline):
 #     https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lcma000b21a_e.zip
-# A shapefile in Statistics Canada Lambert (EPSG:3347), converted below. Populations: 2021 Census.
-# Ids "M8" + CMA code.
-CA_POP_2021 = {
-    '535': 6_202_225,  # Toronto
-    '462': 4_291_732,  # Montréal
-    '505': 1_488_307,  # Ottawa - Gatineau (both parts)
-    '825': 1_481_806,  # Calgary
-    '835': 1_418_118,  # Edmonton
-    '421': 839_311,  # Québec
-    '602': 834_678,  # Winnipeg
-    '537': 785_184,  # Hamilton
-    '541': 575_847,  # Kitchener - Cambridge - Waterloo
-    '555': 543_551,  # London
-    '205': 465_703,  # Halifax
-    '539': 433_604,  # St. Catharines - Niagara
-    '559': 422_630,  # Windsor
-    '532': 415_311,  # Oshawa
-    '935': 397_237,  # Victoria
-    '725': 317_480,  # Saskatoon
-}
-# Vancouver (933) stays Metro Vancouver, the regional district people use for it.
+# A shapefile in Statistics Canada Lambert (EPSG:3347), converted below. Populations: 2021 Census,
+# table 98-10-0005 from the Statistics Canada data API (Web Data Service):
+#     https://www150.statcan.gc.ca/t1/wds/rest/getFullTableDownloadCSV/98100005/en
+# Ids "M8" + CMA code. Vancouver (933) stays Metro Vancouver, the regional district people use.
+CA_SKIP = {'933'}
 # The city each metro is named after, in English, where the CMA's name isn't just that.
 CA_CITY = {'462': 'Montreal', '421': 'Quebec City', '505': 'Ottawa', '541': 'Kitchener', '539': 'St. Catharines'}
+
+
+def ca_cma_pop(table_zip):
+    """CMA code → 2021 Census population (DGUID 2021S0503 + code)."""
+    z = zipfile.ZipFile(table_zip)
+    rows = csv.reader(io.TextIOWrapper(z.open('98100005.csv'), encoding='utf-8-sig'))
+    head = next(rows)
+    col = next(i for i, h in enumerate(head) if h.startswith('Population and dwelling counts (13): Population, 2021'))
+    return {r[2][-3:]: int(r[col]) for r in rows if len(r) > col and re.fullmatch(r'2021S0503\d{3}', r[2]) and r[col]}
 
 
 def lambert_to_lnglat(x, y, a=6378137.0, f=1 / 298.257222101, lat1=49.0, lat2=77.0, lat0=63.390675, lon0=-91.866666666666667, x0=6_200_000.0, y0=3_000_000.0):
@@ -186,23 +179,25 @@ def lambert_to_lnglat(x, y, a=6378137.0, f=1 / 298.257222101, lat1=49.0, lat2=77
     return math.degrees(theta / n) + lon0, math.degrees(lat)
 
 
-def build_ca(shp_zip):
+def build_ca(shp_zip, table_zip, min_pop=300_000):
     """Canada's census metropolitan areas of 300,000+ people, as Statistics Canada draws them."""
     from shapely.ops import transform
 
     reader = shapefile.Reader(shp_zip, encoding='latin-1')
     names = [f[0] for f in reader.fields[1:]]
+    pop = ca_cma_pop(table_zip)
+    keep = {c for c, n in pop.items() if n >= min_pop and c not in CA_SKIP}
     parts = {}
     for sr in reader.iterShapeRecords():
         rec = dict(zip(names, sr.record))
-        if rec['CMAUID'] in CA_POP_2021:  # Ottawa - Gatineau comes in two parts, one per province
+        if rec['CMAUID'] in keep:  # Ottawa - Gatineau comes in two parts, one per province
             geom = transform(lambda xs, ys: tuple(zip(*map(lambert_to_lnglat, xs, ys))), shape(sr.shape.__geo_interface__))
             parts.setdefault(rec['CMAUID'], []).append((rec['CMANAME'], geom.buffer(0)))
     out = []
     for code, pieces in parts.items():
         geom = unary_union([g for _, g in pieces]).simplify(SIMPLIFY_DEG, preserve_topology=True)
         city = CA_CITY.get(code) or pieces[0][0].split(' / ')[0]
-        out.append({'id': f'M8{code}', 'city': city, 'pop': CA_POP_2021[code], 'outline': _rings(geom)})
+        out.append({'id': f'M8{code}', 'city': city, 'pop': pop[code], 'outline': _rings(geom)})
     print(f'Canada: {len(out)} census metropolitan areas')
     return out
 
@@ -218,12 +213,14 @@ def build_ca(shp_zip):
 # where both exist and municipalities are small, as Austria's are):
 #     https://gisco-services.ec.europa.eu/distribution/v2/lau/gpkg/LAU_RG_01M_2024_4326.gpkg
 # Ids "M7" + country (two letters as 000-675) + the area's number: DE001F (Berlin) → M7081001.
-# Names are local ("Wien", "Bruxelles/Brussel"): each finds its city by name or alias.
-# English names where the local one finds nothing (Wikidata's local name for Genoa is Ligurian).
-EU_NAME = {
-    'IT001F': 'Rome', 'EL001F': 'Athens', 'EL002F': 'Thessaloniki', 'NL017F': 'The Hague', 'SE002F': 'Gothenburg', 'DK002F': 'Aarhus',
-    'IT006F': 'Genoa', 'IT027F': 'Padua', 'ES008F': 'Las Palmas de Gran Canaria', 'ES010F': 'Palma', 'DE098F': 'Oldenburg',
-}
+# Each area's city is found where Eurostat draws it, not by name (Eurostat's names are local,
+# "Wien"): its core city (code …C, same number) and that city's population, from
+#     https://gisco-services.ec.europa.eu/distribution/v2/urau/geojson/URAU_RG_100K_2024_4326_CITIES.geojson
+#     https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/urb_cpop1?format=JSON&indic_ur=DE1001V&lang=EN
+# Names given by hand, found by name only (never by size), where neither finds the city: Athens'
+# core city holds 2.6M, the municipality 0.64M; the size alone would pick Malta for Valletta and
+# a comarca for San Sebastián; "Oldenburg (Oldenburg)".
+EU_NAME = {'EL001F': 'Athens', 'BE002F': 'Antwerp', 'MT001F': 'Valletta', 'ES063F': 'San Sebastián', 'DE098F': 'Oldenburg'}
 EU_COUNTRY = {
     'AT': 'Austria', 'BE': 'Belgium', 'BG': 'Bulgaria', 'CH': 'Switzerland', 'CY': 'Cyprus', 'CZ': 'Czech Republic',
     'DE': 'Germany', 'DK': 'Denmark', 'EE': 'Estonia', 'EL': 'Greece', 'ES': 'Spain', 'FI': 'Finland', 'FR': 'France',
@@ -265,12 +262,15 @@ def _lau_pop(lau_gpkg, areas, country):
     return out
 
 
-def build_eu(fua_geojson, pop_json, lau_gpkg=None, min_pop=300_000):
+def build_eu(fua_geojson, cities_geojson, pop_json, city_pop_json, lau_gpkg=None, min_pop=300_000):
     """Europe's functional urban areas of min_pop+ people, simplified like the rest."""
     import json
 
     features = json.load(open(fua_geojson, encoding='utf-8'))['features']
     pop = _eurostat_pop(pop_json)
+    city_pop = _eurostat_pop(city_pop_json)
+    # The core city, a little wider (~2 km) so a city's point on its shore still falls inside.
+    cores = {f['properties']['URAU_CODE']: shape(f['geometry']).buffer(0).simplify(SIMPLIFY_DEG).buffer(0.02) for f in json.load(open(cities_geojson, encoding='utf-8'))['features']}
     geoms = {f['properties']['URAU_CODE']: shape(f['geometry']).buffer(0) for f in features}
     if lau_gpkg:
         for cc in sorted({f['properties']['CNTR_CODE'] for f in features if f['properties']['URAU_CODE'] not in pop}):
@@ -288,6 +288,11 @@ def build_eu(fua_geojson, pop_json, lau_gpkg=None, min_pop=300_000):
         cc = (ord(code[0]) - 65) * 26 + ord(code[1]) - 65
         names = [n.strip() for n in pr['URAU_NAME'].split('/') if n.strip()]
         geom = geoms[code].simplify(SIMPLIFY_DEG, preserve_topology=True)
-        out.append({'id': f'M7{cc:03}{code[2:5]}', 'city': EU_NAME.get(code, names[0]), 'names': names, 'country': EU_COUNTRY[pr['CNTR_CODE']], 'pop': pop[code], 'outline': _rings(geom)})
+        core = cores.get(code[:5] + 'C')
+        out.append({
+            'id': f'M7{cc:03}{code[2:5]}', 'city': EU_NAME.get(code, names[0]), 'names': names, 'country': EU_COUNTRY[pr['CNTR_CODE']],
+            'pop': pop[code], 'outline': _rings(geom),
+            'core': [r[0] for r in _rings(core)] if core else None, 'core_pop': None if code in EU_NAME else city_pop.get(code[:5] + 'C'),
+        })
     print(f'Europe: {len(out)} functional urban areas of {min_pop:,}+ people; no population: {unknown}')
     return out

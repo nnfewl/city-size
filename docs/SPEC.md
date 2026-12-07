@@ -163,24 +163,30 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
 - **drawn by us** from official definitions where a country publishes them: the United States'
   Metropolitan Statistical Areas (Census Bureau, 2023) are lists of counties, so each metro is
   the union of its counties' Census outlines (Los Angeles = LA County + Orange County). Ids "M" +
-  CBSA code; `scripts/official_metros.py`, run with `--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip` (needs shapely and pyshp:
-  `python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt`);
+  CBSA code; `scripts/official_metros.py`, run with `--us-metros list1_2023.xlsx --us-counties
+  cb_2023_us_county_500k.zip --us-pop cbsa-est2024-alldata.csv,prc-cbsa-est2024.csv`
+  (populations: the Census Bureau's own metro estimates for July 2024, Puerto Rico included;
+  needs shapely, pyshp and pyogrio: `python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt`);
 - Australia's Greater Capital City Statistical Areas (ABS, 2021: Greater Sydney, Melbourne,
   Brisbane, Perth, Adelaide, Hobart, Darwin), simplified like the rest, run with
-  `--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip`; ids "M9000" + state code;
+  `--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip --au-pop abs-erp-gccsa.csv` (populations: the
+  ABS estimated resident population, latest year, from the ABS Data API); ids "M9000" + state code;
 - Canada's census metropolitan areas of 300,000+ people (Statistics Canada, 2021 Census
   boundaries and populations, shoreline-trimmed: Toronto, Montreal, Ottawa–Gatineau, Calgary, …),
-  run with `--ca-cma lcma000b21a_e.zip`; ids "M8" + CMA code. Vancouver stays Metro Vancouver
+  run with `--ca-cma lcma000b21a_e.zip --ca-pop 98100005-eng.zip` (populations: table
+  98-10-0005 from the Statistics Canada data API); ids "M8" + CMA code. Vancouver stays Metro Vancouver
   (curated). Their areas run 1–7% above StatCan's "land area", which leaves out inland lakes and
   rivers; the outline, like any city boundary, takes them in;
 - Europe's functional urban areas of 300,000+ people (Eurostat Urban Audit 2024, EU-OECD
   definition: the city and its commuting zone, built from whole municipalities; EU, EFTA, no UK),
-  run with `--eu-fua URAU_RG_100K_2024_4326_FUA.geojson --eu-pop urb_lpop1.json --eu-lau
-  LAU_RG_01M_2024_4326.gpkg`; ids "M7" + country (letters as 000-675) + area number. Populations
+  run with `--eu-fua URAU_RG_100K_2024_4326_FUA.geojson --eu-cities
+  URAU_RG_100K_2024_4326_CITIES.geojson --eu-pop urb_lpop1.json --eu-city-pop urb_cpop1.json
+  --eu-lau LAU_RG_01M_2024_4326.gpkg`; ids "M7" + country (letters as 000-675) + area number. Populations
   from Eurostat, latest year; Austria publishes none, so its areas count the 2024 population of
-  the municipalities inside (the same method matches Eurostat to 0.1% elsewhere). Eurostat names
-  are local ("Wien"): each finds its city through Wikidata's local name (P1705) and shows the
-  English one ("Vienna metro area"). Cities with a hand-checked boundary (Greater Paris, Milan,
+  the municipalities inside (the same method matches Eurostat to 0.1% elsewhere). Each area's city
+  is found where Eurostat draws it: inside Eurostat's core city, the entry with Eurostat's name for
+  it, else the one within 1.5× of Eurostat's population for that city ("Wien" → Vienna, shown as
+  "Vienna metro area"); five names are set by hand (Athens, Antwerp, Valletta, …). Cities with a hand-checked boundary (Greater Paris, Milan,
   Barcelona, Lisbon, Amsterdam, …) keep it;
 - in mainland China a "city" (市) is an administrative region, rural counties included
   (Chongqing Municipality: 82,000 km²); what people call the city is its urban area. So each
@@ -197,6 +203,10 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
 (`outlineArea`, on the sphere), never an official figure from elsewhere, which can describe a
 different boundary (Wikidata's 12,145 km² Greater Sydney vs the 4,811 km² outline drawn). Built with
   `python3 scripts/build-places.py [workdir] --fua GHS_FUA_UCDB2015_GLOBE_R2019A_54009_1K_V1_0.gpkg`.
+
+**Sources still from Wikidata**: the search index itself (names, aliases and populations of
+11,000 places worldwide, where no single official source exists), the curated metros'
+populations, and China's city types (municipality, prefecture-level, county-level city).
 
 Search as you type, in three layers:
 

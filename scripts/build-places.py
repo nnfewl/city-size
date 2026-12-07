@@ -5,7 +5,7 @@ Build src/data/places.tsv: the in-browser search index (see src/place-index.ts).
 Every Wikidata item with 200,000+ people, an OpenStreetMap relation (P402) and a location,
 plus every sovereign state. Wikidata is CC0. Run from the repo root:
 
-    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip] [--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip] [--ca-cma lcma000b21a_e.zip] [--eu-fua URAU_RG_100K_2024_4326_FUA.geojson --eu-pop urb_lpop1.json --eu-lau LAU_RG_01M_2024_4326.gpkg] [--fua GHS_FUA_….gpkg]
+    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip --us-pop cbsa-est2024-alldata.csv,prc-cbsa-est2024.csv] [--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip --au-pop abs-erp-gccsa.csv] [--ca-cma lcma000b21a_e.zip --ca-pop 98100005-eng.zip] [--eu-fua URAU_RG_100K_2024_4326_FUA.geojson --eu-cities URAU_RG_100K_2024_4326_CITIES.geojson --eu-pop urb_lpop1.json --eu-city-pop urb_cpop1.json --eu-lau LAU_RG_01M_2024_4326.gpkg] [--fua GHS_FUA_….gpkg]
 
 Downloads go to workdir (default: a temp dir) and are reused if present. Five SPARQL queries, about a minute.
 
@@ -69,8 +69,6 @@ PLACES_Q = f"""SELECT ?item ?osm ?pop ?coord ?c WHERE {{
 }}"""
 COUNTRIES_Q = 'SELECT ?item WHERE { ?item wdt:P31 wd:Q3624078 . FILTER NOT EXISTS { ?item wdt:P576 [] } }'
 LABELS_Q = f'SELECT ?item ?label WHERE {{ ?item wdt:P402 ?osm ; wdt:P1082 ?pop . FILTER(?pop >= {MIN_POP}) ?item rdfs:label ?label . FILTER(LANG(?label) = "en") }}'
-# Local names (P1705: Wien, Roma, Praha): Eurostat names its urban areas in the local language.
-NATIVE_Q = f'SELECT ?item ?native WHERE {{ ?item wdt:P402 ?osm ; wdt:P1082 ?pop ; wdt:P1705 ?native . FILTER(?pop >= {MIN_POP}) }}'
 # China's cities, all administrative regions with countryside: the municipalities (Beijing),
 # sub-provincial (Harbin), prefecture-level (Foshan) and county-level (Kunshan) cities.
 CN_CITIES_Q = 'SELECT DISTINCT ?item WHERE { VALUES ?type { wd:Q1208802 wd:Q250811 wd:Q748149 wd:Q1500350 } ?item wdt:P31 ?type ; wdt:P402 ?osm . }'
@@ -114,7 +112,8 @@ def main():
         return value
 
     fua, us_xlsx, us_shp, au_shp, ca_shp = option('--fua'), option('--us-metros'), option('--us-counties'), option('--au-gccsa'), option('--ca-cma')
-    eu_fua, eu_pop, eu_lau = option('--eu-fua'), option('--eu-pop'), option('--eu-lau')
+    us_pop, au_pop, ca_pop = option('--us-pop'), option('--au-pop'), option('--ca-pop')
+    eu_fua, eu_cities, eu_pop, eu_city_pop, eu_lau = option('--eu-fua'), option('--eu-cities'), option('--eu-pop'), option('--eu-city-pop'), option('--eu-lau')
     work = args[0] if args else tempfile.mkdtemp(prefix='places-')
     rows = sparql(PLACES_Q, os.path.join(work, 'places.csv'))
     countries = {qid(r['item']) for r in sparql(COUNTRIES_Q, os.path.join(work, 'countries.csv'))}
@@ -192,21 +191,14 @@ def main():
     if us_xlsx or au_shp or ca_shp or eu_fua:
         import official_metros
     if us_xlsx:
-        drawn = official_metros.build_us(us_xlsx, us_shp, work)
+        drawn = official_metros.build_us(us_xlsx, us_shp, us_pop.split(','))
         add_drawn_metros(drawn, 'United States', seen, metros, shards, country_index, country_names)
     if au_shp:
-        add_drawn_metros(official_metros.build_au(au_shp), 'Australia', seen, metros, shards, country_index, country_names)
+        add_drawn_metros(official_metros.build_au(au_shp, au_pop), 'Australia', seen, metros, shards, country_index, country_names)
     if ca_shp:
-        add_drawn_metros(official_metros.build_ca(ca_shp), 'Canada', seen, metros, shards, country_index, country_names)
+        add_drawn_metros(official_metros.build_ca(ca_shp, ca_pop), 'Canada', seen, metros, shards, country_index, country_names)
     if eu_fua:
-        native = {}
-        for r in sparql(NATIVE_Q, os.path.join(work, 'native.csv')):
-            native.setdefault(qid(r['item']), []).append(r['native'])
-        local = {}  # by OSM id: Rome and Roma Capitale share one
-        for q, it in items.items():
-            for osm in it['osm']:
-                local.setdefault(f'R{osm}', []).extend(native.get(q, []))
-        add_drawn_metros(official_metros.build_eu(eu_fua, eu_pop, eu_lau), 'Europe', seen, metros, shards, country_index, country_names, local)
+        add_drawn_metros(official_metros.build_eu(eu_fua, eu_cities, eu_pop, eu_city_pop, eu_lau), 'Europe', seen, metros, shards, country_index, country_names)
     if fua:
         areas = urban_areas.read(fua)
         cn_q = {qid(r['item']) for r in sparql(CN_CITIES_Q, os.path.join(work, 'cn-cities.csv'))}
@@ -233,7 +225,11 @@ def _fold(s):
 
 
 # A district around a city, not the city: "arrondissement of Grenoble", "Iași County".
-ADMIN = re.compile(r'^(arrondissement|canton|province|district|county|region) of |\b(county|district|region|province)$', re.I)
+ADMIN = re.compile(
+    r'^(arrondissement|canton|province|district|county|region|basin) of |^county |\b(county|district|region|province|regional unit)$'
+    r'|constituency|landkreis|m[ée]tropole|metropolis|metropolitan|urban community',
+    re.I,
+)
 
 
 def _bare(name):
@@ -241,10 +237,11 @@ def _bare(name):
     return re.sub(r' Municipality$', '', name)
 
 
-def add_drawn_metros(drawn, country, seen, metros, shards, country_index, country_names, local=None):
+def add_drawn_metros(drawn, country, seen, metros, shards, country_index, country_names):
     """
-    Metro areas we drew from official definitions: each above its main city, found by its name
-    (or local name: "Wien" finds Vienna, then shown as "Vienna metro area").
+    Metro areas we drew from official definitions: each above its main city. Where the source
+    draws that city too (Eurostat's core cities), it is the entry inside it whose population is
+    closest to the official one ("Wien" → Vienna, shown as "Vienna metro area"); else by name.
     A hand-checked boundary inside (metros.json, New York City, Greater London) is kept instead.
     """
     rows = {k: row.split('\t') for k, (_, row) in seen.items() if k[0] != 'metro'}
@@ -263,9 +260,16 @@ def add_drawn_metros(drawn, country, seen, metros, shards, country_index, countr
         here = [k for k, f in rows.items() if f[7] != 'c' and near(float(f[3]), float(f[4]))]
         if any(rows[k][2] in WHOLE_OSM for k in here) or any(inside(*c) for c in curated):
             continue  # New York City, Greater Paris: already the whole city people mean
-        # Its own name first (Rome over Roma Capitale, Bordeaux over its arrondissement), then aliases.
-        named = lambda f: 2 if _fold(_bare(f[0])) in names else int(any(_fold(x) in names for x in [*f[1].split(';'), *(local or {}).get(f[2], [])] if x))
-        city = max((k for k in here if named(rows[k]) and not ADMIN.search(rows[k][0])), key=lambda k: (named(rows[k]), seen[k][0]), default=None)
+        # Its own name first (Bordeaux over its arrondissement), then aliases.
+        named = lambda f: 2 if _fold(_bare(f[0])) in names else int(any(_fold(x) in names for x in f[1].split(';') if x))
+        if m.get('core'):
+            core = [k for k, f in rows.items() if f[7] != 'c' and not ADMIN.search(f[0]) and seen[k][0] > 0 and any(urban_areas.point_in_ring((float(f[3]), float(f[4])), r) for r in m['core'])]
+            off = lambda k: abs(math.log(seen[k][0] / m['core_pop'])) if m.get('core_pop') else 0
+            city = max(core, key=lambda k: (named(rows[k]), -off(k)), default=None)
+            if city and not named(rows[city]) and (not m.get('core_pop') or off(city) > math.log(1.5)):
+                city = None  # neither its name nor its size: leave the area under its own name
+        else:
+            city = max((k for k in here if named(rows[k]) and not ADMIN.search(rows[k][0])), key=lambda k: (named(rows[k]), seen[k][0]), default=None)
         title = _bare(rows[city][0]) if city and m.get('names') else m['city']
         n = _fold(title)
         for k in here:  # one whole city per name: ours replaces Wikidata's "… metropolitan area" entries
