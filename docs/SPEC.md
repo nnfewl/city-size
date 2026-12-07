@@ -199,6 +199,13 @@ Angeles metro area; the city proper is still offered, below, tagged "city proper
   25%+ more people than the city: ids "U…", outlines bundled in `src/data/urban/` (32 shards,
   loaded on demand).
 
+**Outline detail**: each outline draws twice. A light one comes first (official metros simplified
+to ~400 m, OpenStreetMap places to ~100 m), then the sharp one replaces it: official metros at
+~30 m with coordinates to ~10 m (`src/data/urban-fine/<id>.json`, one file each, typically 4 KB
+gzipped), OpenStreetMap cities and regions refetched at ~10 m (skipped past 150,000 km²: a
+country's would run to megabytes). The area is measured again on the sharp line. GHSL areas
+("U…") stay as they are: they are traced from a 1 km grid, so there is nothing sharper to show.
+
 **Areas are ours**: every km² and ratio is measured from the outline drawn on the map
 (`outlineArea`, on the sphere), never an official figure from elsewhere, which can describe a
 different boundary (Wikidata's 12,145 km² Greater Sydney vs the 4,811 km² outline drawn). Built with

@@ -16,7 +16,7 @@ city's metro area is added and ranked above it ("Los Angeles" → Los Angeles me
 its outline written to src/data/urban/. Hand-checked official boundaries (metros.json, below)
 take precedence: Greater Sydney, Metro Vancouver, Greater Paris.
 """
-import csv, json, math, os, re, sys, tempfile, time, urllib.parse, urllib.request
+import csv, json, math, os, re, shutil, sys, tempfile, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import urban_areas  # noqa: E402
 
@@ -28,6 +28,7 @@ OUT = 'src/data/places.tsv'
 # mean (Greater Paris, 814 km²). Hand-checked boundaries; populations from Wikidata.
 METROS = os.path.join(os.path.dirname(__file__), 'metros.json')
 URBAN_DIR = 'src/data/urban'
+FINE_DIR = 'src/data/urban-fine'  # sharp outlines of the official metros, one file each
 URBAN_SHARDS = 32  # outlines load per shard: a few tens of KB for the one you pick
 # Already the whole city people mean: no metro area above them, and they lead their name
 # ("new york" is the city, not the state). OSM ids: Wikidata gives London and Greater London one.
@@ -206,10 +207,18 @@ def main():
         add_china_urban_areas([a for a in areas if a['iso'] == 'CHN'], seen, metros, shards, country_index, cn_cities)
         add_urban_areas([a for a in areas if a['iso'] != 'CHN'], seen, qid_of, metros, cores, shards)
     if us_xlsx or au_shp or ca_shp or eu_fua or fua:
+        # Light outlines (drawn at once), in shards; the official metros' sharp ones (loaded next), a file each.
         os.makedirs(URBAN_DIR, exist_ok=True)
         for i, shard in enumerate(shards):
             with open(os.path.join(URBAN_DIR, f'{i:02}.json'), 'w', encoding='utf-8') as fh:
-                json.dump(shard, fh, separators=(',', ':'))
+                json.dump({k: {'outline': v['outline']} for k, v in shard.items()}, fh, separators=(',', ':'))
+        shutil.rmtree(FINE_DIR, ignore_errors=True)
+        os.makedirs(FINE_DIR)
+        for shard in shards:
+            for k, v in shard.items():
+                if 'fine' in v:
+                    with open(os.path.join(FINE_DIR, f'{k}.json'), 'w', encoding='utf-8') as fh:
+                        json.dump(v['fine'], fh, separators=(',', ':'))
 
     lines = sorted(seen.values(), key=lambda x: -x[0])  # biggest first: ties in the browser keep this order
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -288,7 +297,7 @@ def add_drawn_metros(drawn, country, seen, metros, shards, country_index, countr
         pop = int(float(f"{m['pop']:.3g}"))
         aliases = [x for x in dict.fromkeys([title, m['city'], *m.get('names', [])])]
         seen[('metro', m['id'])] = (pop, '\t'.join([m.get('name') or f"{title} metro area", ';'.join(aliases), m['id'], lng, lat, str(country_index[land]), str(pop // 1000), 'm']))
-        shards[int(m['id'][1:]) % URBAN_SHARDS][m['id']] = {'outline': m['outline']}
+        shards[int(m['id'][1:]) % URBAN_SHARDS][m['id']] = {'outline': m['outline'], 'fine': m['fine']}
         metros.append({'center': [float(lng), float(lat)], 'rings': rings})  # GHSL leaves these alone
         added += 1
     print(f'{country}: {added} metro areas drawn from official definitions')

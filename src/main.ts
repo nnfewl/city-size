@@ -34,7 +34,7 @@ import { SceneLayer } from './ui/scene-layer';
 import { SearchBox } from './ui/search-box';
 import { StyleSwitcher } from './ui/style-switcher';
 import { toast } from './ui/toast';
-import { isUrbanId, urbanArea } from './urban';
+import { isUrbanId, urbanArea, urbanFine } from './urban';
 
 // A like-for-like pair: both are metropolitan areas. (Nominatim's plain "Vancouver" is the
 // 115 km² city proper, which would make Sydney look ~100× bigger.)
@@ -198,6 +198,28 @@ async function loadPlaces(): Promise<void> {
     }
   }
   renderPlaces();
+  void sharpen(req);
+}
+
+/** Past this, a place is a country or a big region: its ~10 m outline would run to megabytes. */
+const SHARPEN_MAX_M2 = 150_000e6;
+
+/**
+ * Swap each light outline (drawn at once) for its sharp one: ~30 m for the official metros, ~10 m
+ * from OpenStreetMap for cities and regions. The area is measured again on the sharp line.
+ */
+async function sharpen(req: number): Promise<void> {
+  await Promise.all(
+    places.map(async (p, i) => {
+      if (!p) return;
+      const id = p.boundary.osm;
+      const load = isUrbanId(id) ? urbanFine(id) : p.area <= SHARPEN_MAX_M2 ? nominatim.lookupFine(id) : null;
+      const fine = load && (await load.catch(() => null));
+      if (!fine || req !== placeRequest || places[i] !== p) return;
+      places[i] = { ...p, boundary: { ...p.boundary, outline: fine }, area: outlineArea(fine) };
+      renderPlaces();
+    }),
+  );
 }
 
 /** The two places on screen, either way round (a swap keeps the drag, inverted). */

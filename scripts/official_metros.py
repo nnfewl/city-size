@@ -23,7 +23,8 @@ from shapely.geometry import MultiPolygon, Polygon, shape
 from shapely.ops import unary_union
 
 NS = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
-SIMPLIFY_DEG = 0.004  # ~400 m: county lines stay recognisable, files stay small
+SIMPLIFY_DEG = 0.004  # ~400 m: the light outline, drawn at once (county lines stay recognisable)
+FINE_DEG = 0.0003  # ~30 m: the sharp outline, loaded next; about as fine as the sources are drawn
 
 
 def _xlsx_rows(path):
@@ -68,7 +69,7 @@ def census_counties(shp_zip):
     return {sr.record[geoid]: shape(sr.shape.__geo_interface__) for sr in reader.iterShapeRecords()}
 
 
-def _rings(geom):
+def _rings(geom, decimals=3):
     polys = [geom] if isinstance(geom, Polygon) else list(geom.geoms) if isinstance(geom, MultiPolygon) else []
     polys.sort(key=lambda p: -p.area)
     out = []
@@ -76,8 +77,16 @@ def _rings(geom):
         if p.area < polys[0].area * 0.01:  # islets and slivers
             continue
         rings = [p.exterior, *[h for h in p.interiors if Polygon(h).area > 1e-4]]
-        out.append([[(round(x, 3), round(y, 3)) for x, y in r.coords] for r in rings])
+        out.append([[(round(x, decimals), round(y, decimals)) for x, y in r.coords] for r in rings])
     return out
+
+
+def _draw(geom):
+    """A shape drawn twice: light (~400 m, 3 decimals) for the first view, sharp (~30 m, 4 decimals ~10 m) next."""
+    return {
+        'outline': _rings(geom.simplify(SIMPLIFY_DEG, preserve_topology=True)),
+        'fine': _rings(geom.simplify(FINE_DEG, preserve_topology=True), 4),
+    }
 
 
 def build_us(xlsx, shp_zip, pop_csvs, min_pop=300_000):
@@ -93,10 +102,10 @@ def build_us(xlsx, shp_zip, pop_csvs, min_pop=300_000):
         if not all(parts):  # a county we can't draw: drawing the rest would be a wrong outline
             skipped.append(m['title'])
             continue
-        union = unary_union([g.buffer(0) for g in parts]).simplify(SIMPLIFY_DEG, preserve_topology=True)
+        union = unary_union([g.buffer(0) for g in parts])
         city = re.split(r'[-,]', m['title'])[0].strip()
         state = m['title'].rsplit(',', 1)[1].strip().split('-')[0]
-        out.append({'id': f'M{code}', 'title': m['title'], 'city': city, 'state': state, 'pop': pop[code], 'outline': _rings(union)})
+        out.append({'id': f'M{code}', 'title': m['title'], 'city': city, 'state': state, 'pop': pop[code], **_draw(union)})
     print(f'US: {len(out)} metro areas drawn from Census county outlines; skipped (county outline missing): {skipped}; no population: {missing}')
     return out
 
@@ -129,9 +138,9 @@ def build_au(shp_zip, erp_csv):
         code = rec['GCC_CODE21']
         if not re.fullmatch(r'\dG[A-Z]{3}', code):  # the capitals, not "rest of the state"
             continue
-        geom = shape(sr.shape.__geo_interface__).buffer(0).simplify(SIMPLIFY_DEG, preserve_topology=True)
+        geom = shape(sr.shape.__geo_interface__).buffer(0)
         name = rec['GCC_NAME21']
-        out.append({'id': f'M9000{rec["STE_CODE21"]}', 'name': name, 'city': name.removeprefix('Greater '), 'pop': pop[code], 'outline': _rings(geom)})
+        out.append({'id': f'M9000{rec["STE_CODE21"]}', 'name': name, 'city': name.removeprefix('Greater '), 'pop': pop[code], **_draw(geom)})
     print(f'Australia: {len(out)} Greater Capital City areas')
     return out
 
@@ -195,9 +204,9 @@ def build_ca(shp_zip, table_zip, min_pop=300_000):
             parts.setdefault(rec['CMAUID'], []).append((rec['CMANAME'], geom.buffer(0)))
     out = []
     for code, pieces in parts.items():
-        geom = unary_union([g for _, g in pieces]).simplify(SIMPLIFY_DEG, preserve_topology=True)
+        geom = unary_union([g for _, g in pieces])
         city = CA_CITY.get(code) or pieces[0][0].split(' / ')[0]
-        out.append({'id': f'M8{code}', 'city': city, 'pop': pop[code], 'outline': _rings(geom)})
+        out.append({'id': f'M8{code}', 'city': city, 'pop': pop[code], **_draw(geom)})
     print(f'Canada: {len(out)} census metropolitan areas')
     return out
 
@@ -287,11 +296,11 @@ def build_eu(fua_geojson, cities_geojson, pop_json, city_pop_json, lau_gpkg=None
             continue
         cc = (ord(code[0]) - 65) * 26 + ord(code[1]) - 65
         names = [n.strip() for n in pr['URAU_NAME'].split('/') if n.strip()]
-        geom = geoms[code].simplify(SIMPLIFY_DEG, preserve_topology=True)
+        geom = geoms[code]
         core = cores.get(code[:5] + 'C')
         out.append({
             'id': f'M7{cc:03}{code[2:5]}', 'city': EU_NAME.get(code, names[0]), 'names': names, 'country': EU_COUNTRY[pr['CNTR_CODE']],
-            'pop': pop[code], 'outline': _rings(geom),
+            'pop': pop[code], **_draw(geom),
             'core': [r[0] for r in _rings(core)] if core else None, 'core_pop': None if code in EU_NAME else city_pop.get(code[:5] + 'C'),
         })
     print(f'Europe: {len(out)} functional urban areas of {min_pop:,}+ people; no population: {unknown}')

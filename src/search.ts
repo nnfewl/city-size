@@ -6,6 +6,8 @@ const ENDPOINT = 'https://nominatim.openstreetmap.org/search';
 const LOOKUP = 'https://nominatim.openstreetmap.org/lookup';
 /** Outline simplification, degrees (~100 m): Japan with all its islands stays under 90 KB. */
 const POLYGON_THRESHOLD = 0.001;
+/** The sharp outline fetched next for a city or region (~10 m). */
+const FINE_THRESHOLD = 0.0001;
 const MIN_INTERVAL_MS = 1000;
 
 export type SearchResult = {
@@ -75,6 +77,7 @@ export class NominatimClient {
   ) {}
 
   private boundaries = new Map<string, Boundary | null>();
+  private fine = new Map<string, Outline | null>();
 
   /** Wait for the next 1-second slot, so bursts queue rather than hammer the server. */
   private async slot(signal?: AbortSignal): Promise<void> {
@@ -125,5 +128,19 @@ export class NominatimClient {
       for (const id of missing) this.boundaries.set(id, found.get(id) ?? null);
     }
     return new Map(wanted.map((id) => [id, this.boundaries.get(id) ?? null]));
+  }
+
+  /** One place's outline at ~10 m (cached). Meant for cities and regions: a country's would run to megabytes. */
+  async lookupFine(id: string, signal?: AbortSignal): Promise<Outline | null> {
+    if (!/^[RW]\d{1,12}$/.test(id)) return null;
+    if (this.fine.has(id)) return this.fine.get(id)!;
+    await this.slot(signal);
+    const url = `${LOOKUP}?osm_ids=${id}&format=jsonv2&polygon_geojson=1&polygon_threshold=${FINE_THRESHOLD}`;
+    const res = await this.fetchFn(url, { signal, headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(`Lookup failed (${res.status})`);
+    const item = ((await res.json()) as NominatimItem[]).find((x) => osmKey(x) === id);
+    const outline = item ? fromGeoJson(item.geojson) : null;
+    this.fine.set(id, outline);
+    return outline;
   }
 }

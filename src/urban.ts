@@ -9,12 +9,20 @@ import type { Outline } from './boundary';
 type Shard = Record<string, { outline: Outline }>;
 
 const shards = import.meta.glob<Shard>('./data/urban/*.json', { import: 'default' });
+/** Sharp outlines (~30 m) of the official metros ("M…"), a file each, loaded after the light one is drawn. */
+const fine = import.meta.glob<Outline>('./data/urban-fine/*.json', { import: 'default' });
 export const SHARDS = 32;
 
 export const isUrbanId = (id: string | undefined): id is string => !!id && /^[UM]\d+$/.test(id);
 
 export function shardOf(id: string): string {
   return `./data/urban/${String(Number(id.slice(1)) % SHARDS).padStart(2, '0')}.json`;
+}
+
+/** The sharp outline of an official metro, or null (GHSL areas "U…" have only the one: a 1 km grid). */
+export async function urbanFine(id: string): Promise<Outline | null> {
+  const load = fine[`./data/urban-fine/${id}.json`];
+  return load ? load() : null;
 }
 
 /** The metro area's outline, or null if unknown. */
