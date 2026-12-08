@@ -5,7 +5,7 @@ Build src/data/places.tsv: the in-browser search index (see src/place-index.ts).
 Every Wikidata item with 200,000+ people, an OpenStreetMap relation (P402) and a location,
 plus every sovereign state. Wikidata is CC0. Run from the repo root:
 
-    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip --us-pop cbsa-est2024-alldata.csv,prc-cbsa-est2024.csv] [--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip --au-pop abs-erp-gccsa.csv] [--ca-cma lcma000b21a_e.zip --ca-pop 98100005-eng.zip] [--eu-fua URAU_RG_100K_2024_4326_FUA.geojson --eu-cities URAU_RG_100K_2024_4326_CITIES.geojson --eu-pop urb_lpop1.json --eu-city-pop urb_cpop1.json --eu-lau LAU_RG_01M_2024_4326.gpkg] [--br-rm Composicao_RM_2025.xlsx,cache-dir] [--mx-zm MM2020.txt,cache-dir] [--osm-regions cache-dir]
+    .venv/bin/python scripts/build-places.py [workdir] [--us-metros list1_2023.xlsx --us-counties cb_2023_us_county_500k.zip --us-pop cbsa-est2024-alldata.csv,prc-cbsa-est2024.csv] [--au-gccsa GCCSA_2021_AUST_SHP_GDA2020.zip --au-pop abs-erp-gccsa.csv] [--ca-cma lcma000b21a_e.zip --ca-pop 98100005-eng.zip] [--eu-fua URAU_RG_100K_2024_4326_FUA.geojson --eu-cities URAU_RG_100K_2024_4326_CITIES.geojson --eu-pop urb_lpop1.json --eu-city-pop urb_cpop1.json --eu-lau LAU_RG_01M_2024_4326.gpkg] [--br-rm Composicao_RM_2025.xlsx,cache-dir] [--mx-zm MM2020.txt,cache-dir] [--co-au PPED.xlsx,cache-dir] [--osm-regions cache-dir]
 
 Downloads go to workdir (default: a temp dir) and are reused if present. Five SPARQL queries, about a minute.
 
@@ -118,6 +118,7 @@ def main():
     us_xlsx, us_shp, au_shp, ca_shp = option('--us-metros'), option('--us-counties'), option('--au-gccsa'), option('--ca-cma')
     us_pop, au_pop, ca_pop = option('--us-pop'), option('--au-pop'), option('--ca-pop')
     eu_fua, eu_cities, eu_pop, eu_city_pop, eu_lau = option('--eu-fua'), option('--eu-cities'), option('--eu-pop'), option('--eu-city-pop'), option('--eu-lau')
+    co_au = option('--co-au')  # DANE PPED-AreaMun-2018-2042_VP.xlsx,cache-dir (IGAC outlines)
     mx_zm = option('--mx-zm')  # Metrópolis de México 2020 as `pdftotext -raw` text,cache-dir (INEGI outlines, populations)
     br_rm = option('--br-rm')  # Composicao_RM_2025.xlsx,cache-dir (IBGE outlines and populations, fetched once)
     osm_regions = option('--osm-regions')  # a cache dir: the regions' OSM outlines and the sea, fetched once
@@ -195,7 +196,7 @@ def main():
         seen[('metro', m['osm'])] = (pop, '\t'.join([m['name'], ';'.join(aliases), m['osm'], f"{m['center'][0]:.2f}", f"{m['center'][1]:.2f}", str(country_index[m['country']]), str(pop // 1000), 'm']))
 
     shards = [{} for _ in range(URBAN_SHARDS)]
-    if us_xlsx or au_shp or ca_shp or eu_fua or osm_regions or br_rm or mx_zm:
+    if us_xlsx or au_shp or ca_shp or eu_fua or osm_regions or br_rm or mx_zm or co_au:
         import official_metros
     if us_xlsx:
         drawn = official_metros.build_us(us_xlsx, us_shp, us_pop.split(','))
@@ -206,6 +207,8 @@ def main():
         add_drawn_metros(official_metros.build_ca(ca_shp, ca_pop), 'Canada', seen, metros, shards, country_index, country_names)
     if eu_fua:
         add_drawn_metros(official_metros.build_eu(eu_fua, eu_cities, eu_pop, eu_city_pop, eu_lau), 'Europe', seen, metros, shards, country_index, country_names)
+    if co_au:
+        add_drawn_metros(official_metros.build_co(*co_au.split(',')), 'Colombia', seen, metros, shards, country_index, country_names)
     if mx_zm:
         add_drawn_metros(official_metros.build_mx(*mx_zm.split(',')), 'Mexico', seen, metros, shards, country_index, country_names)
     if br_rm:
@@ -213,7 +216,7 @@ def main():
     if osm_regions:
         for country, drawn in official_metros.build_osm_regions(osm_regions).items():
             add_drawn_metros(drawn, country, seen, metros, shards, country_index, country_names)
-    if us_xlsx or au_shp or ca_shp or eu_fua or osm_regions or br_rm or mx_zm:
+    if us_xlsx or au_shp or ca_shp or eu_fua or osm_regions or br_rm or mx_zm or co_au:
         # Light outlines (drawn at once), in shards; the official metros' sharp ones (loaded next), a file each.
         os.makedirs(URBAN_DIR, exist_ok=True)
         for i, shard in enumerate(shards):

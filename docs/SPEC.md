@@ -212,10 +212,19 @@ the count read must match the report's own, 48 and 345, or the build stops). Out
 population (Census 2020): INEGI's geographic catalogue service, per municipality; every zone's
 summed population matches the report. Built with `--mx-zm MM2020.txt,<cache dir>`.
 
+**Colombia**: DANE's urban agglomerations (aglomeraciones urbanas) of its four main cities, with
+the members DANE lists ("Principales ciudades y sus conurbaciones en Colombia", 2022). Medellín's
+and Barranquilla's are their legally constituted áreas metropolitanas (Ley 1625 of 2013) and are
+named so; Bogotá (left out of that law) and Cali have none, so theirs keep DANE's name ("Bogotá
+urban agglomeration"). Ids "M6170" + 001–004. Population: DANE's municipal projections for 2025,
+summed. Outlines: IGAC's municipal limits by DANE code, served by the ANH geoviewer. Colombia's
+other legal áreas metropolitanas (Bucaramanga, Cúcuta, Centro Occidente, Valledupar) are not drawn
+yet. Built with `--co-au PPED-AreaMun-2018-2042_VP.xlsx,<cache dir>`.
+
 **Countries researched, to do** (their own whole-city definitions): Indonesia's metropolitan areas
 (national spatial plan; Jabodetabek next), Japan's census major metropolitan areas, India's
 census urban agglomerations, the UK's built-up areas and combined-authority city regions, South
-Africa's metropolitan municipalities, Colombia's áreas metropolitanas. No such concept, so the
+Africa's metropolitan municipalities. No such concept, so the
 city stays as drawn: China (the administrative city, 市), Nigeria, Russia (urban okrugs),
 Bangladesh (city corporations); Turkey's metropolitan municipality is the province.
 

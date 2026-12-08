@@ -278,6 +278,7 @@ Lima		R1944670	-76.91	-12.04	44	10100
 Hainan		R2128285	110.32	20.03	6	10100	
 Qingdao		R3469133	120.40	36.12	6	10100	
 Uttarakhand	UK	R9987086	78.95	30.51	29	10100	
+Bogotá urban agglomeration	Bogotá;Aglomeración urbana de Bogotá	M6170001	-74.08	4.61	1	10100	m
 Los Angeles County		R396479	-118.25	34.05	4	10000	
 Changsha		R3202711	112.97	28.20	6	10000	
 North 24 Parganas district		R9513028	88.48	22.72	29	10000	
@@ -360,7 +361,7 @@ North Kivu		R5642698	28.80	-0.55	32	8150
 Baghdad		R5638803	44.37	33.32	102	8130	
 Veracruz		R2415761	-96.06	19.84	43	8110	
 Southeastern Anatolia Region		R2094155	40.00	37.00	7	8100	
-Bogotá		R1387968	-74.08	4.61	1	8030	
+Bogotá		R1387968	-74.08	4.61	1	8030	p
 Catalonia		R349053	1.57	41.85	8	8030	
 Khartoum		R3774673	32.35	15.64	128	7990	
 Lower Saxony	NI	R62771	9.39	52.76	3	7940	
@@ -755,6 +756,7 @@ Sverdlovsk Oblast		R79379	61.33	58.70	0	4220
 Donetsk Oblast		R71973	37.74	48.14	28	4200	
 Plateau State		R3720611	9.75	9.17	26	4200	
 Norte Region		R5396677	-7.50	41.47	74	4200	
+Medellín metropolitan area	Medellín;Área Metropolitana del Valle de Aburrá	M6170002	-75.57	6.25	1	4190	m
 Chittoor district		R2022304	79.10	13.22	29	4170	
 Anqing		R3220387	117.03	30.50	6	4170	
 Vadodara district		R1950889	73.12	22.18	29	4170	
@@ -1082,6 +1084,7 @@ Quezon City	QC	R106569	121.05	14.65	23	3080
 Hidalgo		R1376490	-98.86	20.48	43	3080	
 Tirunelveli district		R1818783	77.38	8.65	29	3080	
 Jashore District		R9521180	89.20	23.17	38	3080	
+Cali urban agglomeration	Cali;Aglomeración urbana de Cali	M6170003	-76.52	3.44	1	3080	m
 South Hamgyong Province		R356386	127.53	40.24	57	3070	
 Taraba State		R3720850	10.50	8.00	26	3070	
 Katihar district		R1791527	87.57	25.55	29	3070	
@@ -1331,7 +1334,7 @@ Portland metro area	Portland	M38900	-122.68	45.52	4	2540	m
 Kemerovo Oblast		R144763	86.09	55.35	0	2530	
 Namibia		R195266	17.00	-23.00		2530	c
 Brandenburg		R62504	13.06	52.39	3	2530	
-Medellín		R1343264	-75.57	6.25	1	2530	
+Medellín		R1343264	-75.57	6.25	1	2530	p
 Gilan Province		R241472	49.59	37.28	83	2530	
 West Jakarta		R7626001	106.73	-6.18	56	2530	
 Longhua District		R5664193	114.02	22.66	6	2530	
@@ -1368,7 +1371,7 @@ Huangshi		R3086592	115.03	30.20	6	2470
 Kigoma Region		R1600842	30.00	-5.00	42	2470	
 Xining		R2707990	101.78	36.62	6	2470	
 Gandaki Province		R10489605	83.99	28.21	107	2470	
-Cali		R1320707	-76.52	3.44	1	2470	
+Cali		R1320707	-76.52	3.44	1	2470	p
 Thiès Region		R2906477	-16.94	14.79	108	2470	
 Upper Silesian metropolitan area		R17640244	19.00	50.25	15	2470	
 Ayodhya district		R1959788	82.20	26.80	29	2470	
@@ -1474,6 +1477,7 @@ Littoral		R2750851	9.70	4.05	90	2290
 Oriental		R1719443	-1.90	34.68	46	2290	
 Miyagi Prefecture		R3790801	140.87	38.27	18	2290	
 South West Delhi district		R21181216	77.08	28.60	29	2290	
+Barranquilla metropolitan area	Barranquilla;Área Metropolitana de Barranquilla	M6170004	-74.80	10.98	1	2290	m
 Quzhou		R3278467	118.88	28.95	6	2280	
 Santander Department		R1372374	-73.45	6.67	1	2280	
 Bayelsa State		R3715844	6.08	4.75	26	2280	
@@ -2390,7 +2394,7 @@ Central Denmark		R1319935	9.50	56.17	59	1330
 Tbilisi		R1996871	44.79	41.72	72	1330	
 Saitama		R1767047	139.65	35.86	18	1330	
 Capricorn District Municipality		R611509	29.43	-23.88	11	1330	
-Barranquilla		R1335179	-74.80	10.98	1	1330	
+Barranquilla		R1335179	-74.80	10.98	1	1330	p
 Sơn La		R1903291	104.00	21.17	73	1330	
 Chancheng District		R3464714	113.12	23.01	6	1330	
 Jind district		R1942917	76.32	29.31	29	1330	

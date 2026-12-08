@@ -14,7 +14,7 @@ Populations: Census Bureau metro-area estimates, vintage 2024 (July 1, 2024), st
 Also Australia (ABS), Canada (Statistics Canada) and Europe (Eurostat), below. Needs shapely, pyshp
 and pyogrio (scripts/requirements.txt).
 """
-import csv, io, json, os, re, zipfile
+import csv, io, json, os, re, unicodedata, zipfile
 import xml.etree.ElementTree as ET
 
 import shapefile
@@ -27,11 +27,11 @@ SIMPLIFY_DEG = 0.004  # ~400 m: the light outline, drawn at once (county lines s
 FINE_DEG = 0.0003  # ~30 m: the sharp outline, loaded next; about as fine as the sources are drawn
 
 
-def _xlsx_rows(path):
-    """Rows of the first sheet as {column letter: text}: the standard library reads xlsx fine."""
+def _xlsx_rows(path, sheet=1):
+    """Rows of a sheet (the first by default) as {column letter: text}: the standard library reads xlsx fine."""
     z = zipfile.ZipFile(path)
     strings = [''.join(t.text or '' for t in si.iter(f'{{{NS["m"]}}}t')) for si in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('m:si', NS)]
-    for row in ET.fromstring(z.read('xl/worksheets/sheet1.xml')).iter(f'{{{NS["m"]}}}row'):
+    for row in ET.fromstring(z.read(f'xl/worksheets/sheet{sheet}.xml')).iter(f'{{{NS["m"]}}}row'):
         vals = {}
         for c in row.findall('m:c', NS):
             v = c.find('m:v', NS)
@@ -568,4 +568,52 @@ def build_mx(raw_txt, cache):
         out.append({'id': 'M6484' + key.replace('.1.', ''), 'city': city, 'name': name, 'names': [title], 'local': title,
                     'pop': pop, 'members': len(ms), **_draw(geom)})
     print(f'Mexico: {len(out)} zonas metropolitanas')
+    return out
+
+
+# Colombia: DANE's urban agglomerations (aglomeraciones urbanas, "A.U.") of its four main cities,
+# with the members DANE lists ("Principales ciudades y sus conurbaciones en Colombia", 2022):
+#     https://www.dane.gov.co/files/investigaciones/poblacion/informes-estadisticas-sociodemograficas/2022-06-13-principales_ciudades_y_sus_conurbaciones_en_colombia.pdf
+# Medellín's and Barranquilla's are their legally constituted áreas metropolitanas (Ley 1625 of
+# 2013), and named so; Bogotá (excluded from that law) and Cali have none, so theirs keep DANE's
+# name. Population: DANE's municipal projections, 2025 (PPED-AreaMun-2018-2042_VP.xlsx, sheet 3).
+# Outlines: IGAC's municipal limits (the ones DANE's geostatistical frame uses), as the ANH
+# geoviewer serves them by DANE code (DANE's own geoportal doesn't answer from here):
+#     https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_ENTIDADES_TERRIT/MapServer/1
+CO_AU = [
+    ('001', 'Bogotá', 'Bogotá urban agglomeration', 'Aglomeración urbana de Bogotá',
+     {'11': ['Bogotá, D.C.'], '25': ['Soacha', 'Mosquera', 'Funza', 'Madrid', 'Chía', 'Cajicá', 'Cota', 'La Calera',
+                                     'Tenjo', 'Tabio', 'Sibaté', 'Zipaquirá', 'Facatativá']}),
+    ('002', 'Medellín', 'Medellín metropolitan area', 'Área Metropolitana del Valle de Aburrá',
+     {'05': ['Medellín', 'Bello', 'Barbosa', 'Copacabana', 'La Estrella', 'Girardota', 'Itagüí', 'Envigado', 'Caldas', 'Sabaneta']}),
+    ('003', 'Cali', 'Cali urban agglomeration', 'Aglomeración urbana de Cali',
+     {'76': ['Cali', 'Palmira', 'Yumbo', 'Jamundí', 'Candelaria']}),
+    ('004', 'Barranquilla', 'Barranquilla metropolitan area', 'Área Metropolitana de Barranquilla',
+     {'08': ['Barranquilla', 'Puerto Colombia', 'Soledad', 'Malambo', 'Galapa']}),
+]
+CO_ANH = 'https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_ENTIDADES_TERRIT/MapServer/1/query'
+
+
+def build_co(xlsx, cache, year='2025'):
+    os.makedirs(cache, exist_ok=True)
+    fold = lambda s: unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower().replace('santiago de ', '')
+    code, pop = {}, {}
+    for r in _xlsx_rows(xlsx, 3):
+        if r.get('E') == year and r.get('F') == 'Total':
+            code[(r['A'], fold(r['D']))] = r['C']
+            pop[r['C']] = int(r['G'])
+    out = []
+    for n, city, name, local, members in CO_AU:
+        codes = [code[(dep, fold(m))] for dep, ms in members.items() for m in ms]
+        parts = []
+        for c in codes:
+            url = f"{CO_ANH}?where=CODIGO%3D%27{c}%27&outFields=CODIGO&outSR=4326&f=geojson"
+            fc = _get_json(url, os.path.join(cache, f'igac-{c}.json'))
+            if len(fc['features']) != 1:
+                raise SystemExit(f'Colombia: {c}: {len(fc["features"])} outlines')
+            parts.append(shape(fc['features'][0]['geometry']).buffer(0))
+        geom = unary_union(parts).buffer(0.0003).buffer(-0.0003)
+        out.append({'id': f'M6170{n}', 'city': city, 'name': name, 'names': [local], 'local': local,
+                    'pop': sum(pop[c] for c in codes), 'members': len(codes), **_draw(geom)})
+    print(f'Colombia: {len(out)} urban agglomerations')
     return out

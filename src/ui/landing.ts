@@ -86,7 +86,7 @@ export class Landing {
         'footer.landing-bottom.mono',
         {},
         h('span', {}, 'Free · no sign-up'),
-        h('span', {}, 'OpenStreetMap · Wikidata · Eurostat · US Census · ABS · Statistics Canada · INEGI · IBGE · Copernicus Sentinel-2'),
+        h('span', {}, 'OpenStreetMap · Wikidata · Eurostat · US Census · ABS · Statistics Canada · INEGI · IBGE · DANE · Copernicus Sentinel-2'),
       ),
     );
   }
