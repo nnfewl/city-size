@@ -343,6 +343,13 @@ def build_eu(fua_geojson, cities_geojson, pop_json, city_pop_json, lau_gpkg=None
 #   of the Interior, open data ODRP013 summed over villages (2,439,507 + 4,044,831 + 359,836):
 #     https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP013/11412
 #   Keelung's islets far out to sea (Pengjia, Mianhua, Huaping) are left out.
+# - England's metropolitan counties, the conurbations around its big regional cities (West
+#   Midlands, West Yorkshire, Merseyside, South Yorkshire, Tyne and Wear; Greater Manchester is in
+#   metros.json), from their ceremonial-county boundaries in OSM, which are the metropolitan
+#   counties. Population: ONS mid-2025 estimates, table MYE2 (Persons):
+#     https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/estimatesofthepopulationforenglandandwales
+#   Merseyside and Tyne and Wear trimmed to the coast (their boundaries take in the Mersey and Dee
+#   estuaries and the sea).
 OSM_REGIONS = [
     {
         'id': 'M6764001', 'city': 'Bangkok', 'name': 'Bangkok Metropolitan Region', 'country': 'Thailand', 'pop': 10_906_861,
@@ -397,6 +404,26 @@ OSM_REGIONS = [
         'sea': (121.2, 24.85, 122.1, 25.4),
         'keep': (121.2, 24.6, 122.0, 25.35),
     },
+    {
+        'id': 'M6826001', 'city': 'Birmingham', 'name': 'West Midlands county', 'country': 'United Kingdom', 'pop': 3_027_190,
+        'names': ['West Midlands (Met County)'], 'osm': ['R57517'],
+    },
+    {
+        'id': 'M6826002', 'city': 'Leeds', 'name': 'West Yorkshire', 'country': 'United Kingdom', 'pop': 2_424_324,
+        'osm': ['R88079'],
+    },
+    {
+        'id': 'M6826003', 'city': 'Liverpool', 'name': 'Merseyside', 'country': 'United Kingdom', 'pop': 1_479_007,
+        'osm': ['R147564'], 'sea': (-3.25, 53.28, -2.7, 53.72), 'water': ('ocean', 'river'),
+    },
+    {
+        'id': 'M6826004', 'city': 'Sheffield', 'name': 'South Yorkshire', 'country': 'United Kingdom', 'pop': 1_434_478,
+        'osm': ['R88078'],
+    },
+    {
+        'id': 'M6826005', 'city': 'Newcastle upon Tyne', 'name': 'Tyne and Wear', 'country': 'United Kingdom', 'pop': 1_177_073,
+        'names': ['Newcastle'], 'osm': ['R154376'], 'sea': (-1.6, 54.78, -1.3, 55.1),
+    },
 ]
 
 
@@ -438,6 +465,8 @@ def osm_region(region, cache):
     geom = unary_union([osm_boundary(i, cache) for i in region['osm']]).buffer(0.0003).buffer(-0.0003)
     if 'keep' in region:
         geom = geom.intersection(box(*region['keep']))
+    if 'sea' not in region:  # inland
+        return geom
     return land_only(geom, region['sea'], cache, region['id'], region.get('water', ('ocean',)))
 
 

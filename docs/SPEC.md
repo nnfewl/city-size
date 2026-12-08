@@ -227,9 +227,17 @@ Stats SA's Census 2022 counts (Municipal fact sheet), under the names the munici
 ("City of Tshwane", "eThekwini") and searchable by the city they're known by (Pretoria, Durban,
 Gqeberha, East London, Bloemfontein).
 
+**United Kingdom**: Greater London and England's metropolitan counties, the conurbations
+around its regional cities: Greater Manchester (metros.json, both hand-checked), and West
+Midlands, West Yorkshire, Merseyside, South Yorkshire, Tyne and Wear (drawn from their OSM
+ceremonial-county boundaries, which are the metropolitan counties; M6826001–005; Merseyside and
+Tyne and Wear trimmed to the coast). Each is found by its city (Birmingham, Leeds, Liverpool,
+Sheffield, Newcastle). Population: ONS mid-2025 estimates (MYE2). Scotland's city regions and
+the shire cities are not drawn yet: the city is shown as its council area or district.
+
 **Countries researched, to do** (their own whole-city definitions): Indonesia's metropolitan areas
 (national spatial plan; Jabodetabek next), India's
-census urban agglomerations, the UK's built-up areas and combined-authority city regions. No such concept, so the
+census urban agglomerations. No such concept, so the
 city stays as drawn: China (the administrative city, 市), Nigeria, Russia (urban okrugs),
 Bangladesh (city corporations); Turkey's metropolitan municipality is the province.
 

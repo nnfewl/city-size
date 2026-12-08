@@ -75,7 +75,7 @@
    -2.34,
    53.51
   ],
-  "population": 2867800,
+  "population": 3017590,
   "wikidata": "Q23099",
   "cityWikidata": "Q18125"
  },
@@ -376,5 +376,19 @@
   "population": 811431,
   "wikidata": "Q1159185",
   "cityWikidata": "Q37701"
+ },
+ {
+  "city": "London",
+  "name": "Greater London",
+  "osm": "R175342",
+  "aliases": [],
+  "country": "United Kingdom",
+  "center": [
+   -0.13,
+   51.51
+  ],
+  "population": 9122909,
+  "wikidata": "Q23306",
+  "cityWikidata": "Q84"
  }
 ]

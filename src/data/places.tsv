@@ -319,6 +319,7 @@ Hainan Island		R4094778	109.67	19.25	6	9200
 Jinan		R3486449	116.98	36.67	6	9200	
 Hyderabad		R7868535	78.47	17.36	29	9190	
 Chattogram District		R3824577	91.84	22.34	38	9170	
+Greater London	London	R175342	-0.13	51.51	21	9120	m
 Switzerland		R51701	8.23	46.80		9100	c
 Xuzhou		R3218572	117.19	34.26	6	9080	
 Changchun		R2763992	125.32	43.88	6	9070	
@@ -330,7 +331,6 @@ Kuala Lumpur	KL	R2939672	101.70	3.15	120	9000
 Orientale Province		R3652285	26.85	2.33	32	9000	
 Austria		R16239	14.00	48.00		8980	c
 Ganzhou		R3180745	114.93	25.83	6	8970	
-Greater London		R175342	-0.08	51.48	21	8960	
 Papua New Guinea		R307866	147.00	-6.30		8940	c
 Osaka Prefecture		R341906	135.52	34.69	18	8830	
 Luanda Province		R1802546	13.23	-8.82	36	8820	
@@ -1107,9 +1107,11 @@ La Paz Department		R400473	-68.35	-15.00	105	3030
 Kadiogo Province		R2828095	-1.50	12.33	20	3030	
 Taichung		R2921154	120.68	24.14	53	3030	
 Liupanshui		R2780191	104.83	26.59	6	3030	
+West Midlands county	Birmingham;West Midlands (Met County)	M6826001	-1.90	52.48	21	3030	m
 Guatemala Department		R214704	-90.51	14.64	64	3020	
 Souss-Massa		R2424036	-8.48	30.08	46	3020	
 Qianxinan Buyei and Miao Autonomous Prefecture		R2781292	104.90	25.09	6	3020	
+Greater Manchester	Manchester	R88084	-2.34	53.51	21	3020	m
 Arkansas	AR	R161646	-92.20	34.80	4	3010	
 Uttar Dinajpur district		R1790781	88.12	25.62	29	3010	
 Surabaya		R8225862	112.74	-7.25	56	3010	
@@ -1176,7 +1178,6 @@ East Jakarta		R5802441	106.94	-6.21	56	2870
 Caraga		R3870502	125.50	8.92	23	2870	
 Chaoyang		R2769829	120.45	41.58	6	2870	
 Haikou		R2784613	110.32	20.02	6	2870	
-Greater Manchester	Manchester	R88084	-2.34	53.51	21	2870	m
 Lithuania		R72596	24.00	55.20		2860	c
 Ibaraki Prefecture		R2682940	140.45	36.34	18	2860	
 Pyongyang		R356443	125.75	39.02	57	2860	
@@ -1406,6 +1407,7 @@ Salvador		R362362	-38.49	-12.98	5	2420	p
 Kiambu County		R3495544	36.83	-1.17	113	2420	
 Beirut		R5466662	35.51	33.89	80	2420	
 Chuxiong Yi Autonomous Prefecture		R2727342	101.55	25.04	6	2420	
+West Yorkshire	Leeds	M6826002	-1.55	53.80	21	2420	m
 Moldova		R58974	28.52	47.25		2410	c
 Basra Governorate		R3244379	47.37	30.37	102	2410	
 Mount Simeon District		R11039278	37.17	36.22	68	2410	
@@ -1423,7 +1425,6 @@ Castile and León		R349041	-4.78	41.75	8	2390
 Ta'izz Governorate		R383895	44.00	13.50	41	2390	
 Leyte		R3321957	124.90	10.80	23	2390	
 Panchmahal district		R1950888	73.60	22.75	29	2390	
-West Yorkshire		R88079	-1.67	53.75	21	2380	
 Yunfu		R3032080	112.04	22.92	6	2380	
 Sagar district		R1976081	78.67	23.80	29	2380	
 Saratov Oblast		R72193	46.73	51.78	0	2370	
@@ -2172,6 +2173,7 @@ Afar Region		R1707249	41.42	11.82	88	1480
 Daejeon		R2349984	127.39	36.35	63	1480	
 Shapingba District		R4738519	106.45	29.54	6	1480	
 Calgary metro area	Calgary	M8825	-114.06	51.05	76	1480	m
+Merseyside	Liverpool	M6826003	-2.92	53.42	21	1480	m
 Seine-et-Marne		R7383	3.00	48.60	2	1470	
 County Durham		R8796242	-1.69	54.73	21	1470	
 Haute-Garonne		R7413	1.50	43.42	2	1470	
@@ -2237,13 +2239,13 @@ Markazi Province		R229958	49.94	34.62	83	1430
 Manisa Province		R223168	28.12	38.75	7	1430	
 Guyuan		R2793583	106.28	36.01	6	1430	
 Magdalena Department		R1319097	-74.23	10.18	1	1430	
-Merseyside		R147564	-3.00	53.42	21	1430	
 San Antonio		R253556	-98.49	29.43	4	1430	p
 Liuyang		R3200778	113.64	28.17	6	1430	
 Shewa		R3306208	38.67	9.50	88	1430	
 Zhangjiagang		R4591596	120.55	31.88	6	1430	
 Changji Hui Autonomous Prefecture		R2752412	87.32	44.02	6	1430	
 Lalmonirhat District		R9455570	89.25	26.00	38	1430	
+South Yorkshire	Sheffield	M6826004	-1.50	53.42	21	1430	m
 Southwest		R2750875	9.24	4.15	90	1420	
 Hinggan League		R2753442	122.07	46.07	6	1420	
 Yuzhen Tsentralen Planning Region		R1733106	25.00	42.00	124	1420	
@@ -2267,7 +2269,6 @@ Jhalawar district		R1950089	76.15	24.60	29	1410
 Medina		R3679869	39.61	24.47	112	1410	
 North		R2750662	13.40	9.32	90	1410	
 Southern and Eastern Serbia		R2959529	21.90	43.32	114	1410	
-South Yorkshire		R88078	-1.33	53.50	21	1400	
 Prague		R435514	14.42	50.09	75	1400	p
 Quảng Ninh		R1902947	107.33	21.25	73	1400	
 Timor-Leste		R305142	125.75	-8.97		1400	c
@@ -2710,6 +2711,7 @@ Panchagarh District		R7804420	88.50	26.25	38	1180
 Banan District		R2693394	106.51	29.39	6	1180	
 Liaoyuan		R2764045	125.14	42.90	6	1180	
 Grand Rapids metro area	Grand Rapids	M24340	-85.55	43.02	4	1180	m
+Tyne and Wear	Newcastle upon Tyne;Newcastle	M6826005	-1.66	55.01	21	1180	m
 Ulyanovsk Oblast		R72192	47.92	53.95	0	1170	
 Nottinghamshire		R77268	-1.00	53.17	21	1170	
 Xihu District		R4591410	120.13	30.26	6	1170	
@@ -2783,8 +2785,7 @@ Taikang County		R4568148	114.85	34.06	6	1150
 Rivne Oblast		R71236	26.35	50.74	28	1140	
 Overijssel		R47608	6.50	52.50	14	1140	
 Rostov-on-Don		R1285772	39.71	47.22	0	1140	
-Birmingham		R162378	-1.90	52.48	21	1140	
-Tyne and Wear		R154376	-1.61	54.97	21	1140	
+Birmingham		R162378	-1.90	52.48	21	1140	p
 Savanes Region		R402968	0.50	10.50	91	1140	
 Ufa Urban Okrug		R398551	55.97	54.73	0	1140	
 Luohu District		R5664194	114.13	22.55	6	1140	
@@ -3880,7 +3881,7 @@ Niigata		R4237973	139.04	37.92	18	791
 Jamtara district		R9526992	86.80	23.96	29	791	
 Nassriya District		R11044703	46.26	31.04	102	790	
 Changle District		R3263965	119.51	25.96	6	790	
-Leeds		R118362	-1.55	53.80	21	789	
+Leeds		R118362	-1.55	53.80	21	789	p
 Narail District		R9521327	89.50	23.13	38	789	
 Surajpur district		R9523796	82.85	23.22	29	789	
 Nabeul Governorate		R1435825	10.75	36.75	70	788	
@@ -5049,7 +5050,7 @@ Afder Zone		R13422222	43.00	5.25	88	571
 Kairouan Governorate		R1435832	10.10	35.67	70	571	
 Agar Malwa district		R9529684	76.01	23.71	29	571	
 Carinthia		R52345	13.86	46.75	45	570	
-Sheffield		R106956	-1.50	53.42	21	570	
+Sheffield		R106956	-1.50	53.42	21	570	p
 Harda district		R1976219	76.96	22.23	29	570	
 South Central Connecticut Planning Region		R11065394	-72.82	41.36	4	570	
 Gaoping District		R2787928	106.11	30.78	6	570	
@@ -5591,7 +5592,7 @@ Chengmai County		R2784609	109.99	19.69	6	498
 Baofeng County		R3259439	113.06	33.87	6	498	
 Hongjiang		R3074573	109.95	27.12	6	498	
 Matsudo		R2679924	139.90	35.79	18	498	
-Liverpool		R172987	-2.92	53.42	21	497	
+Liverpool		R172987	-2.92	53.42	21	497	p
 Pyrénées-Orientales		R7466	2.75	42.50	2	497	
 Galați County		R2260192	27.78	45.79	58	497	
 Bujumbura Mairie		R1694988	29.36	-3.38	95	497	
@@ -8064,7 +8065,7 @@ Akashi		R900530	134.94	34.68	18	300
 Mittelsachsen District		R62350	13.18	50.92	3	300	
 Province of Teramo		R42024	13.70	42.66	9	300	
 Södermanland County		R54386	16.87	58.77	35	300	
-Newcastle upon Tyne		R142282	-1.66	55.01	21	300	
+Newcastle upon Tyne		R142282	-1.66	55.01	21	300	p
 Biyem-Assi		R3092212	11.49	3.84	90	300	
 Barrancabermeja		R1315086	-73.85	7.07	1	300	
 arrondissement of Melun		R1642855	2.66	48.54	2	300	
