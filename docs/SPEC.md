@@ -217,9 +217,10 @@ the members DANE lists ("Principales ciudades y sus conurbaciones en Colombia", 
 and Barranquilla's are their legally constituted áreas metropolitanas (Ley 1625 of 2013) and are
 named so; Bogotá (left out of that law) and Cali have none, so theirs keep DANE's name ("Bogotá
 urban agglomeration"). Ids "M6170" + 001–004. Population: DANE's municipal projections for 2025,
-summed. Outlines: IGAC's municipal limits by DANE code, served by the ANH geoviewer. Colombia's
-other legal áreas metropolitanas (Bucaramanga, Cúcuta, Centro Occidente, Valledupar) are not drawn
-yet. Built with `--co-au PPED-AreaMun-2018-2042_VP.xlsx,<cache dir>`.
+summed. Outlines: IGAC's municipal limits by DANE code, served by the ANH geoviewer. Three
+more legal áreas metropolitanas are drawn with the members their own bodies list: Bucaramanga
+(AMB), Cúcuta (Decreto 508 of 1991) and Pereira (Centro Occidente, AMCO); M6170005–007.
+Valledupar's is not drawn yet. Built with `--co-au PPED-AreaMun-2018-2042_VP.xlsx,<cache dir>`.
 
 **South Africa**: its eight metropolitan municipalities are its whole cities, and their OSM
 boundaries already are those municipalities; they are hand-checked entries in metros.json with

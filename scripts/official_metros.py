@@ -635,6 +635,15 @@ CO_AU = [
      {'76': ['Cali', 'Palmira', 'Yumbo', 'Jamundí', 'Candelaria']}),
     ('004', 'Barranquilla', 'Barranquilla metropolitan area', 'Área Metropolitana de Barranquilla',
      {'08': ['Barranquilla', 'Puerto Colombia', 'Soledad', 'Malambo', 'Galapa']}),
+    # Legal áreas metropolitanas outside DANE's four, with the members their own bodies list:
+    # AMB (https://www.amb.gov.co/), Cúcuta's (Decreto 508 of 1991; Alcaldía de Cúcuta), AMCO
+    # (Pereira, Dosquebradas, La Virginia since 1991). Valledupar's is not drawn yet.
+    ('005', 'Bucaramanga', 'Bucaramanga metropolitan area', 'Área Metropolitana de Bucaramanga',
+     {'68': ['Bucaramanga', 'Floridablanca', 'Girón', 'Piedecuesta']}),
+    ('006', 'Cúcuta', 'Cúcuta metropolitan area', 'Área Metropolitana de Cúcuta',
+     {'54': ['San José de Cúcuta', 'Villa del Rosario', 'Los Patios', 'El Zulia', 'San Cayetano', 'Puerto Santander']}),
+    ('007', 'Pereira', 'Pereira metropolitan area', 'Área Metropolitana Centro Occidente',
+     {'66': ['Pereira', 'Dosquebradas', 'La Virginia']}),
 ]
 CO_ANH = 'https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_ENTIDADES_TERRIT/MapServer/1/query'
 
