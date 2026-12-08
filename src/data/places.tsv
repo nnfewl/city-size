@@ -635,7 +635,6 @@ Huaihua		R2773826	109.96	27.55	6	4980
 Sohag Governorate		R3726186	31.70	26.56	50	4970	
 Tigray Region		R1707148	39.09	13.57	88	4960	
 Koshi Province		R10489132	87.33	26.67	107	4960	
-City of Johannesburg	Johannesburg;Joburg	R594508	27.92	-26.21	11	4950	m
 Lancashire		R8766446	-2.66	53.78	21	4940	
 East Midlands		R151279	-0.75	52.98	21	4930	
 Milan metropolitan area		R17665342	9.19	45.47	9	4930	
@@ -657,9 +656,11 @@ Oman		R305138	57.00	21.00		4830	c
 Kaifeng		R3283913	114.34	34.80	6	4820	
 Jiangmen		R3463901	113.08	22.58	6	4800	
 Muzaffarpur district		R1960284	85.42	26.17	29	4800	
+City of Johannesburg	Johannesburg;Joburg;Jozi	R594508	27.92	-26.21	11	4800	m
 Götaland		R54368	14.68	57.65	35	4780	
 Belagavi district		R2020648	74.55	15.85	29	4780	
 Moradabad district		R1958197	78.76	28.84	29	4770	
+City of Cape Town	Cape Town	R79604	18.55	-33.91	11	4770	m
 Multan District		R16117648	71.67	30.08	86	4750	
 Mauritania		R192763	-11.00	21.00		4740	c
 Chenzhou		R3123920	113.03	25.80	6	4740	
@@ -750,6 +751,7 @@ Adamawa State		R3720358	12.50	9.33	26	4250
 Luzhou		R2789344	105.44	28.89	6	4250	
 Oregon	OR	R165476	-120.58	43.94	4	4240	
 Edo State		R3717119	6.00	6.50	26	4240	
+eThekwini	Durban;eThekwini Metropolitan Municipality	R610720	31.02	-29.86	11	4240	m
 Metropolitan City of Rome		R41313	12.48	41.89	9	4230	
 Jalgaon district		R1991609	75.10	18.65	29	4230	
 Sverdlovsk Oblast		R79379	61.33	58.70	0	4220	
@@ -779,6 +781,7 @@ Saxony	SN	R62467	13.46	50.93	3	4090
 Hardoi district		R1959017	80.13	27.40	29	4090	
 Anantapuramu district		R2022303	77.60	14.68	29	4080	
 Magway Region		R5996479	94.75	20.25	101	4080	
+City of Ekurhuleni	Ekurhuleni;East Rand	R594475	28.31	-26.20	11	4070	m
 Nord-Pas-de-Calais		R8648	2.72	50.47	2	4060	
 Amazonas		R332476	-64.63	-3.98	5	4060	
 Raipur district		R1972682	82.00	20.92	29	4060	
@@ -794,6 +797,7 @@ Svealand		R54219	14.73	60.87	35	4040
 Iejima		R5012697	127.79	26.72	18	4040	
 Tangail District		R9509440	89.92	24.30	38	4040	
 Laghman Province		R1674766	70.20	34.66	119	4040	
+City of Tshwane	Pretoria;Tshwane	R594484	28.19	-25.75	11	4040	m
 Paraíba		R301464	-36.82	-7.15	5	4030	
 Tangier-Tetouan-Al Hoceima		R1592819	-5.55	35.20	46	4030	
 Diocese of Malolos		R10791858	120.81	14.84	23	4020	
@@ -863,7 +867,6 @@ Yokohama		R2689482	139.63	35.45	18	3760
 Yogyakarta		R5616105	110.36	-7.80	56	3760	
 Minneapolis metro area	Minneapolis	M33460	-93.27	44.98	4	3760	m
 Baiyun District		R3987393	113.26	23.17	6	3740	
-City of Cape Town	Cape Town	R79604	18.55	-33.91	11	3740	m
 Greater Curitiba	Curitiba;Região Metropolitana de Curitiba	M6076055	-49.27	-25.43	5	3740	m
 Tuscany		R41977	11.20	43.45	9	3730	
 Abia State		R3713501	7.50	5.42	26	3730	
@@ -873,7 +876,6 @@ Lüliang		R3263826	111.14	37.52	6	3730
 Jambi		R2390838	103.58	-1.60	56	3720	
 Aurangabad district		R1991614	75.34	19.89	29	3700	
 Berlin		R62422	13.38	52.52	3	3700	p
-eThekwini Metropolitan Municipality		R610720	30.85	-29.81	11	3700	
 Mwanza Region		R5712706	32.75	-2.75	42	3700	
 Wallonia		R90348	5.27	50.35	47	3700	
 Zulia		R272632	-72.25	9.83	10	3700	
@@ -975,7 +977,6 @@ Chelyabinsk Oblast		R77687	61.40	55.16	0	3390
 Siping		R2763795	124.36	43.17	6	3390	
 Tabora Region		R1600809	32.83	-5.50	42	3390	
 Alagoas		R303781	-36.68	-9.65	5	3380	
-City of Ekurhuleni Metropolitan Municipality		R594475	28.31	-26.20	11	3380	
 Jinzhong		R3296587	112.74	37.69	6	3380	
 Vĩnh Long		R1875887	106.00	10.17	73	3370	
 Huzhou		R3149738	120.09	30.89	6	3370	
@@ -1015,7 +1016,6 @@ Puerto Rico		R4422604	-66.50	18.25	4	3290
 Hamburg metro area	Hamburg	M7082002	10.00	53.55	3	3290	m
 Mazandaran Province		R269900	53.06	36.57	83	3280	
 Indore district		R1976160	75.75	22.67	29	3280	
-City of Tshwane Metropolitan Municipality		R594484	28.33	-25.67	11	3280	
 Bazhong		R2787658	106.76	31.86	6	3280	
 Ernakulam district		R3740342	76.33	10.00	29	3280	
 Piauí		R302819	-42.90	-7.42	5	3270	
@@ -2533,7 +2533,6 @@ Seine-Maritime		R7426	0.83	49.67	2	1260
 Brussels-Capital Region		R54094	4.35	50.85	47	1260	
 Yuhua District		R3202710	113.02	28.14	6	1260	
 Fez Prefecture		R1708950	-4.98	34.05	46	1260	
-Nelson Mandela Bay Metropolitan Municipality		R86751	25.60	-33.95	11	1260	
 Hadhramaut Governorate		R383897	49.00	16.00	41	1260	
 Huangpu District		R3987437	113.45	23.10	6	1260	
 Krasnodar Municipality		R269701	38.98	45.03	0	1260	
@@ -2686,6 +2685,7 @@ Rajbari District		R4810111	89.50	23.70	38	1190
 Dhenkanal district		R1984463	85.60	20.65	29	1190	
 Zizhong County		R2789480	104.85	29.77	6	1190	
 Bishkek		R8493930	74.57	42.87	67	1190	
+Nelson Mandela Bay	Gqeberha;Port Elizabeth	R86751	25.60	-33.96	11	1190	m
 Birmingham metro area	Birmingham	M13820	-86.81	33.52	4	1190	m
 Fresno metro area	Fresno	M23420	-119.79	36.78	4	1190	m
 Antwerp metro area	Antwerp;Antwerpen	M7030002	4.42	51.22	47	1190	m
@@ -3211,6 +3211,7 @@ Capitol Planning Region	CRCOG	R11065880	-72.65	41.85	4	976
 Chiba		R2679956	140.11	35.61	18	975	
 Lingbi County		R3231854	117.55	33.54	6	975	
 Ruzhou		R3259442	112.84	34.17	6	975	
+Buffalo City	East London	R88195	27.91	-33.02	11	975	m
 Dresden metro area	Dresden	M7082009	13.74	51.05	3	975	m
 Zhongmu County		R4566253	114.01	34.73	6	974	
 Thessaloniki metro area	Thessaloniki	M7115002	22.95	40.63	27	974	m
@@ -3701,7 +3702,6 @@ Reynosa metropolitan area	Reynosa;Zona metropolitana de Reynosa	M64842801	-98.35
 Granma Province		R1854633	-76.65	20.38	97	836	
 Tianxin District		R3202707	112.98	28.12	6	836	
 Duisburg metro area	Duisburg	M7082080	6.76	51.43	3	836	m
-Buffalo City Metropolitan Municipality		R88195	27.61	-32.95	11	835	
 Capiz		R1550483	122.63	11.38	23	835	
 Aden Governorate		R383893	44.92	12.83	41	835	
 Beibei District		R2693395	106.43	29.83	6	835	
@@ -3797,6 +3797,7 @@ Jujuy Province		R153556	-65.50	-23.75	24	812
 Gaoyou		R5669508	119.44	32.78	6	812	
 Xinjian District		R3170064	115.70	28.55	6	811	
 São Bernardo do Campo		R297968	-46.56	-23.69	5	811	
+Mangaung	Bloemfontein	R593812	26.21	-29.12	11	811	m
 Prešov Region		R388271	21.24	49.00	52	810	
 Changning		R3156143	112.39	26.41	6	810	
 Saga Prefecture		R1842150	130.30	33.25	18	810	
@@ -3881,7 +3882,6 @@ Leeds		R118362	-1.55	53.80	21	789
 Narail District		R9521327	89.50	23.13	38	789	
 Surajpur district		R9523796	82.85	23.22	29	789	
 Nabeul Governorate		R1435825	10.75	36.75	70	788	
-Mangaung Metropolitan Municipality		R593812	26.22	-29.10	11	788	
 Hondlon District		R5660536	109.83	40.64	6	788	
 Sui County		R3216518	113.30	31.85	6	788	
 Lushan County		R3259441	112.90	33.75	6	788	

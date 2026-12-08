@@ -221,10 +221,15 @@ summed. Outlines: IGAC's municipal limits by DANE code, served by the ANH geovie
 other legal áreas metropolitanas (Bucaramanga, Cúcuta, Centro Occidente, Valledupar) are not drawn
 yet. Built with `--co-au PPED-AreaMun-2018-2042_VP.xlsx,<cache dir>`.
 
+**South Africa**: its eight metropolitan municipalities are its whole cities, and their OSM
+boundaries already are those municipalities; they are hand-checked entries in metros.json with
+Stats SA's Census 2022 counts (Municipal fact sheet), under the names the municipalities use
+("City of Tshwane", "eThekwini") and searchable by the city they're known by (Pretoria, Durban,
+Gqeberha, East London, Bloemfontein).
+
 **Countries researched, to do** (their own whole-city definitions): Indonesia's metropolitan areas
 (national spatial plan; Jabodetabek next), Japan's census major metropolitan areas, India's
-census urban agglomerations, the UK's built-up areas and combined-authority city regions, South
-Africa's metropolitan municipalities. No such concept, so the
+census urban agglomerations, the UK's built-up areas and combined-authority city regions. No such concept, so the
 city stays as drawn: China (the administrative city, 市), Nigeria, Russia (urban okrugs),
 Bangladesh (city corporations); Turkey's metropolitan municipality is the province.
 

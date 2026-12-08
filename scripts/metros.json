@@ -147,14 +147,15 @@
   "name": "City of Johannesburg",
   "osm": "R594508",
   "aliases": [
-   "Joburg"
+   "Joburg",
+   "Jozi"
   ],
   "country": "South Africa",
   "center": [
    27.92,
    -26.21
   ],
-  "population": 4949347,
+  "population": 4803262,
   "wikidata": "Q2346838",
   "cityWikidata": "Q34647"
  },
@@ -168,7 +169,7 @@
    18.55,
    -33.91
   ],
-  "population": 3740026,
+  "population": 4772846,
   "wikidata": "Q1185115",
   "cityWikidata": "Q5465"
  },
@@ -297,5 +298,97 @@
   "population": 2463431,
   "wikidata": "Q1061069",
   "cityWikidata": "Q24639"
+ },
+ {
+  "city": "Durban",
+  "name": "eThekwini",
+  "osm": "R610720",
+  "aliases": [
+   "eThekwini Metropolitan Municipality"
+  ],
+  "country": "South Africa",
+  "center": [
+   31.02,
+   -29.86
+  ],
+  "population": 4239901,
+  "wikidata": "Q311544",
+  "cityWikidata": "Q5468"
+ },
+ {
+  "city": "Ekurhuleni",
+  "name": "City of Ekurhuleni",
+  "osm": "R594475",
+  "aliases": [
+   "East Rand"
+  ],
+  "country": "South Africa",
+  "center": [
+   28.31,
+   -26.2
+  ],
+  "population": 4066691,
+  "wikidata": "Q326891",
+  "cityWikidata": "Q326891"
+ },
+ {
+  "city": "Pretoria",
+  "name": "City of Tshwane",
+  "osm": "R594484",
+  "aliases": [
+   "Tshwane"
+  ],
+  "country": "South Africa",
+  "center": [
+   28.19,
+   -25.75
+  ],
+  "population": 4040315,
+  "wikidata": "Q1094207",
+  "cityWikidata": "Q3926"
+ },
+ {
+  "city": "Gqeberha",
+  "name": "Nelson Mandela Bay",
+  "osm": "R86751",
+  "aliases": [
+   "Port Elizabeth"
+  ],
+  "country": "South Africa",
+  "center": [
+   25.6,
+   -33.96
+  ],
+  "population": 1190496,
+  "wikidata": "Q1856565",
+  "cityWikidata": "Q125916"
+ },
+ {
+  "city": "East London",
+  "name": "Buffalo City",
+  "osm": "R88195",
+  "aliases": [],
+  "country": "South Africa",
+  "center": [
+   27.91,
+   -33.02
+  ],
+  "population": 975255,
+  "wikidata": "Q1002006",
+  "cityWikidata": "Q215223"
+ },
+ {
+  "city": "Bloemfontein",
+  "name": "Mangaung",
+  "osm": "R593812",
+  "aliases": [],
+  "country": "South Africa",
+  "center": [
+   26.21,
+   -29.12
+  ],
+  "population": 811431,
+  "wikidata": "Q1159185",
+  "cityWikidata": "Q37701"
  }
 ]
