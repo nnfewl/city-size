@@ -236,8 +236,8 @@ Sheffield, Newcastle). Population: ONS mid-2025 estimates (MYE2). Scotland's cit
 the shire cities are not drawn yet: the city is shown as its council area or district.
 
 **Countries researched, to do** (their own whole-city definitions): Indonesia's metropolitan areas
-(national spatial plan; Jabodetabek next), India's
-census urban agglomerations. No such concept, so the
+(Perpres 60/2020 for Jabodetabek; paused: BPS's census tables and Dukcapil's GIS don't answer
+from here), India's census urban agglomerations and statutory metropolitan regions. No such concept, so the
 city stays as drawn: China (the administrative city, 市), Nigeria, Russia (urban okrugs),
 Bangladesh (city corporations); Turkey's metropolitan municipality is the province.
 
