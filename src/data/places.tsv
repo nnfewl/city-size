@@ -146,12 +146,12 @@ Mumbai Metropolitan Region	Mumbai;Bombay;MMR	R13312356	73.15	19.08	29	22900	m
 Mali		R192785	-4.00	17.00		22400	c
 Hispaniola		R3478916	-71.00	19.00	48	22300	
 Beijing	Peking;BJ	R912940	116.41	39.90	6	21900	
-Greater Mexico City	Mexico City;CDMX	R16948653	-99.07	19.50	43	21900	m
 Sri Lanka		R10946441	80.75	7.50	65	21700	
 Greater São Paulo	São Paulo;Região Metropolitana de São Paulo	M6076049	-46.54	-23.65	5	21600	m
 Niger		R192786	10.00	17.00		21500	c
 Florida		R162050	-81.63	28.13	4	21500	
 Sri Lanka	SRI	R536807	81.00	7.00		21400	c
+Greater Mexico City	Mexico City;Zona metropolitana de la Ciudad de México	M64840901	-99.14	19.35	43	21400	m
 Minas Gerais		R315173	-43.95	-19.78	5	21100	
 Visayas		R11144337	124.00	10.50	23	21000	
 Chengdu		R2110264	104.06	30.66	6	20900	
@@ -574,6 +574,7 @@ Melbourne		R4246124	144.96	-37.81	100	5350	p
 Ilocos Region		R1552186	120.32	16.62	23	5340	
 Ankara Province		R223422	32.86	39.93	7	5320	
 Valencian Community		R349043	-0.75	39.50	8	5320	
+Monterrey metropolitan area	Monterrey;Zona metropolitana de Monterrey	M64841901	-100.28	25.63	43	5320	m
 New Zealand	NZL;NZ	R556706	174.00	-41.20		5310	c
 Ranga Reddy district		R2022214	78.28	17.20	29	5300	
 Taiyuan		R3296588	112.54	37.87	6	5300	
@@ -611,6 +612,7 @@ Isfahan Province		R241475	51.67	32.66	83	5120
 Lumbini Province		R10493722	82.70	28.00	107	5120	
 Fukuoka Prefecture		R1553735	130.42	33.61	18	5110	
 Zambezia Province		R2997943	37.00	-17.00	62	5110	
+Guadalajara metropolitan area	Guadalajara;Zona metropolitana de Guadalajara	M64841401	-103.34	20.68	43	5110	m
 East Champaran District		R1775673	84.83	26.58	29	5100	
 Purba Medinipur district		R3390340	87.92	22.30	29	5100	
 Zhaotong		R2402650	103.71	27.33	6	5090	
@@ -691,7 +693,7 @@ Ahilyanagar district		R1986123	74.73	19.10	29	4540
 Papua		R4521144	140.71	-2.54	56	4540	
 Valle del Cauca Department		R1322825	-76.52	3.93	1	4530	
 Krishna district		R2022135	81.15	16.19	29	4520	
-Monterrey Municipality		R5606060	-100.28	25.63	43	4520	
+Monterrey Municipality		R5606060	-100.28	25.63	43	4520	p
 Kentucky	KY	R161655	-85.00	37.50	4	4510	
 Kashgar Prefecture		R2748436	75.99	39.47	6	4500	
 Kolkata	Calcutta	R9381363	88.37	22.57	29	4500	
@@ -1212,6 +1214,7 @@ Southeast Sulawesi		R2388668	122.50	-3.95	56	2790
 Hiroshima Prefecture		R3218753	132.46	34.40	18	2790	
 Sistan and Baluchestan Province		R537693	60.87	29.49	83	2780	
 Naogaon District		R9498745	88.75	24.90	38	2780	
+Puebla-Tlaxcala metropolitan area	Puebla-Tlaxcala;Zona metropolitana de Puebla-Tlaxcala	M64842101	-98.18	19.04	43	2780	m
 Greater Goiânia	Goiânia;Região Metropolitana de Goiânia	M6076077	-49.26	-16.68	5	2780	m
 Yavatmal district		R1991125	78.20	20.10	29	2770	
 Santo Domingo Province		R3422565	-69.85	18.50	48	2770	
@@ -1433,6 +1436,7 @@ Lorraine		R8645	6.49	48.60	2	2350
 Odesa Oblast		R72634	30.00	47.00	28	2350	
 Mosul District		R11073335	43.10	36.36	102	2350	
 Southwest Ethiopia Regional State		R13509372	36.00	6.83	88	2350	
+Toluca metropolitan area	Toluca;Zona metropolitana de Toluca	M64841501	-99.65	19.30	43	2350	m
 Mbeya Region		R1600771	33.00	-8.50	42	2340	
 Vizianagaram district		R2022097	83.42	18.12	29	2340	
 Rampur district		R1958198	79.02	28.80	29	2340	
@@ -1619,6 +1623,7 @@ Bokaro district		R1972059	86.11	23.69	29	2060
 Cirebon		R16999941	108.48	-6.76	56	2050	
 Amethi district		R9540099	81.80	26.17	29	2050	
 Dhule district		R1985898	74.77	20.90	29	2050	
+Tijuana metropolitan area	Tijuana;Zona metropolitana de Tijuana	M64840201	-116.83	32.38	43	2050	m
 Greater Vitória	Vitória;Região Metropolitana da Grande Vitória	M6076047	-40.30	-20.31	5	2050	m
 Pali district		R1798830	73.32	25.77	29	2040	
 Mendoza Province		R153540	-68.85	-32.90	24	2040	
@@ -1701,6 +1706,7 @@ Yanbian Korean Autonomous Prefecture		R2761941	129.50	42.89	6	1940
 Palamu district		R9510814	84.07	24.03	29	1940	
 Capital District		R2444378	-67.00	10.47	10	1940	
 Rotterdam metro area	Rotterdam	M7349037	4.48	51.92	14	1940	m
+León metropolitan area	León;Zona metropolitana de León	M64841102	-101.68	21.12	43	1940	m
 Picardy		R8651	2.83	49.50	2	1930	
 Tochigi Prefecture		R1800742	139.88	36.57	18	1930	
 Turkistan Region		R215739	68.50	43.00	30	1930	
@@ -1714,7 +1720,7 @@ Swabia		R17657	10.50	48.50	3	1920
 Sonitpur district		R2026041	92.80	26.63	29	1920	
 Montserrado County		R3320955	-10.50	6.50	146	1920	
 Sennar		R3774667	34.19	12.94	128	1920	
-Tijuana Municipality		R5606504	-116.83	32.38	43	1920	
+Tijuana Municipality		R5606504	-116.83	32.38	43	1920	p
 European Collectivity of Alsace		R12104207	7.50	48.50	2	1920	
 Songjiang		R3293722	121.23	31.01	6	1910	
 Manica Province		R2908440	33.25	-19.50	62	1910	
@@ -2092,6 +2098,7 @@ Jammu district		R1944884	74.83	32.75	29	1530
 Jiulongpo District		R4738524	106.51	29.50	6	1530	
 Sofia metro area	Sofia	M7032001	23.32	42.70	124	1530	m
 Nuremberg metro area	Nuremberg;Nürnberg	M7082014	11.08	49.45	3	1530	m
+Querétaro metropolitan area	Queretaro;Querétaro;Zona metropolitana de Querétaro	M64842201	-100.45	20.72	43	1530	m
 Greater Florianópolis	Florianópolis;Região Metropolitana de Florianópolis	M6076063	-48.55	-27.59	5	1530	m
 Kobe		R900329	135.20	34.69	18	1520	
 Marche	MAR	R53060	13.00	43.32	9	1520	
@@ -2208,7 +2215,7 @@ Gaza Province		R2908438	32.75	-23.75	62	1450
 Bordeaux metro area	Bordeaux	M7147005	-0.58	44.84	2	1450	m
 Skåne County		R54409	13.44	56.00	35	1440	
 Kendrapara district		R9588868	86.47	20.52	29	1440	
-León Municipality		R5605977	-101.68	21.12	43	1440	
+León Municipality		R5605977	-101.68	21.12	43	1440	p
 Western Administrative Okrug	ZAO	R226149	37.49	55.72	0	1440	
 Pahang		R4444595	102.50	3.75	120	1440	
 Salta Province		R2405230	-65.42	-24.78	24	1440	
@@ -2281,7 +2288,7 @@ Upper Nile		R2190518	32.67	9.53	117	1390
 Tegal		R9686817	109.15	-6.87	56	1390	
 Dungarpur district		R1950133	73.72	23.83	29	1390	
 Vhembe District Municipality		R611438	30.47	-22.93	11	1390	
-Guadalajara	GDL	R5605820	-103.34	20.68	43	1390	
+Guadalajara	GDL	R5605820	-103.34	20.68	43	1390	p
 Guadalajara Municipality		R5605820	-103.33	20.68	43	1390	
 Surin		R1908826	103.49	14.88	79	1390	
 Wuzhong District		R4591880	120.63	31.26	6	1390	
@@ -2309,6 +2316,7 @@ Södermanland		R3985130	17.00	59.00	35	1380
 Koraput district		R1984516	82.71	18.81	29	1380	
 Västergötland		R11881748	12.70	57.73	35	1380	
 Chenghua District		R4734807	104.10	30.66	6	1380	
+La Laguna metropolitan area	La Laguna;Zona metropolitana de La Laguna	M64840501	-103.43	25.46	43	1380	m
 Estonia		R79510	26.00	59.00		1370	c
 Hainaut		R157559	3.92	50.50	47	1370	
 Bas-Uele		R192820	24.74	2.81	32	1370	
@@ -2411,6 +2419,7 @@ Northern Province		R3230989	-11.75	9.25	99	1320
 Shunyi District		R2988901	116.65	40.13	6	1320	
 Yangquan		R3285005	113.58	37.86	6	1320	
 Multan Saddar Tehsil		R16117505	71.54	30.12	86	1320	
+Mérida metropolitan area	Mérida;Zona metropolitana de Mérida	M64843101	-89.62	20.95	43	1320	m
 Qingshanhu District		R3170024	115.96	28.69	6	1310	
 Vladimir Oblast		R72197	40.62	56.08	0	1310	
 Abruzzo		R53937	13.83	42.22	9	1310	
@@ -2571,6 +2580,7 @@ Liwan District		R3287617	113.24	23.13	6	1240
 Narmadapuram district		R1976220	77.83	22.67	29	1240	
 Guna district		R1973967	77.20	24.55	29	1240	
 Constitutional Province of Callao		R1944657	-77.13	-12.06	44	1240	
+San Luis Potosí metropolitan area	San Luis Potosí;Zona metropolitana de San Luis Potosí	M64842401	-100.91	22.31	43	1240	m
 Hérault		R7429	3.88	43.61	2	1230	
 Balıkesir Province		R223464	27.82	39.74	7	1230	
 Aomori Prefecture		R1834655	140.74	40.82	18	1230	
@@ -2788,6 +2798,7 @@ Chaiyaphum		R1908769	102.03	15.81	79	1140
 Anyue County		R2788720	105.33	30.10	6	1140	
 Jagatsinghpur district		R9511627	86.17	20.27	29	1140	
 Riga metro area	Riga;Rīga	M7307001	24.11	56.95	130	1140	m
+Aguascalientes metropolitan area	Aguascalientes;Zona metropolitana de Aguascalientes	M64840101	-102.32	21.88	43	1140	m
 Alpes-Maritimes		R7385	7.17	43.83	2	1130	
 Kirov Oblast		R115100	49.83	58.77	0	1130	
 Lipetsk Oblast		R72169	39.15	52.70	0	1130	
@@ -2836,6 +2847,7 @@ Mecklenburg County		R2528722	-80.83	35.25	4	1120
 Cyprus		R3263732	33.00	35.00	21	1120	
 Rupandehi District		R4586049	83.45	27.50	107	1120	
 Dortmund metro area	Dortmund	M7082010	7.47	51.51	3	1120	m
+Cuernavaca metropolitan area	Cuernavaca;Zona metropolitana de Cuernavaca	M64841702	-99.25	18.93	43	1120	m
 Idukki district		R1819274	76.94	9.85	29	1110	
 arrondissement of Marseille		R1686370	5.38	43.30	2	1110	
 Regional Municipality of York		R324214	-79.48	44.05	76	1110	
@@ -3053,6 +3065,7 @@ Ouaddaï Region		R3106500	20.83	13.83	123	1030
 Ashgabat		R7328329	58.38	37.95	66	1030	
 Langkat		R8483352	98.22	3.77	56	1030	
 Łódź metro area	Łódź	M7401002	19.47	51.75	15	1030	m
+Saltillo metropolitan area	Saltillo;Zona metropolitana de Saltillo	M64840504	-101.17	25.03	43	1030	m
 Ternopil Oblast		R72525	25.59	49.56	28	1020	
 Saarland		R62372	6.88	49.38	3	1020	
 Yuecheng District		R3316526	120.58	29.99	6	1020	
@@ -3158,6 +3171,7 @@ Jiangnan District		R2775763	108.30	22.80	6	990
 Arkhangelsk Oblast		R140337	43.00	63.50	0	989	
 Jagtial district		R7691427	78.92	18.79	29	989	
 Danyang		R5670793	119.58	31.99	6	989	
+Morelia metropolitan area	Morelia;Zona metropolitana de Morelia	M64841602	-101.26	19.64	43	989	m
 Minhou County		R3263972	119.14	26.15	6	988	
 Makueni County		R3492708	37.62	-1.80	113	988	
 Panlong District		R2723924	102.72	25.04	6	988	
@@ -3165,6 +3179,7 @@ Xiaonan District		R3216403	113.91	30.92	6	988
 Qixia District		R2140010	118.90	32.10	6	988	
 Jiaozhou City		R5655340	119.96	36.25	6	988	
 Tambacounda Region		R3405109	-13.67	13.77	108	988	
+Chihuahua metropolitan area	Chihuahua;Zona metropolitana de Chihuahua	M64840801	-106.25	28.97	43	988	m
 O'Higgins Region		R206487	-70.74	-34.17	60	987	
 Port-au-Prince		R387318	-72.34	18.55	131	987	
 Kara Region		R3338038	0.90	9.60	91	986	
@@ -3318,6 +3333,7 @@ Kitakyūshū		R4008600	130.85	33.85	18	935
 M'bour Department		R12982308	-16.86	14.41	108	935	
 North Port metro area	North Port	M35840	-82.54	27.41	4	935	m
 Piura Province		R1986161	-80.63	-5.19	44	934	
+Cancún metropolitan area	Cancún;Zona metropolitana de Cancún	M64842301	-86.91	21.37	43	934	m
 Finistère		R102430	-4.00	48.25	2	933	
 DuPage County		R1800060	-88.09	41.85	4	933	
 Estuaire Province		R1243584	9.43	-0.39	104	933	
@@ -3343,6 +3359,7 @@ Campeche		R2568834	-90.40	19.00	43	928
 Yanhu District		R3224226	110.99	35.02	6	928	
 Turkana County		R3495564	35.35	3.15	113	927	
 Sunsari District		R4589472	87.15	26.60	107	927	
+Tampico metropolitan area	Tampico;Zona metropolitana de Tampico	M64842802	-97.92	22.26	43	927	m
 Fiji		R571747	178.00	-18.00		926	c
 arrondissement of Nanterre		R1457525	2.20	48.89	2	926	
 Jiangbei District		R2693314	106.53	29.58	6	926	
@@ -3474,7 +3491,7 @@ Barguna District		R4666255	90.13	22.15	38	893
 Hà Giang		R1903478	105.00	22.75	73	893	
 Zululand District Municipality		R611105	31.42	-28.32	11	892	
 Pingyi County		R2813629	117.64	35.51	6	892	
-Mérida Municipality		R5961522	-89.62	20.95	43	892	
+Mérida Municipality		R5961522	-89.62	20.95	43	892	p
 Kanchanaburi		R1908777	99.02	14.69	79	892	
 Bataan		R1504680	120.45	14.68	23	891	
 Xiangcheng District		R4591881	120.64	31.37	6	891	
@@ -3510,6 +3527,7 @@ Baton Rouge metro area	Baton Rouge	M12940	-91.18	30.45	4	883	m
 Afikpo North		R3717073	7.95	5.89	26	882	
 Province of Varese		R45347	8.83	45.82	9	882	
 Acre		R326266	-70.52	-9.03	5	882	
+Veracruz metropolitan area	Veracruz;Zona metropolitana de Veracruz	M64843006	-96.22	19.07	43	882	m
 Macomb County		R359762	-82.91	42.67	4	881	
 Gong'an County		R2709805	112.22	30.06	6	881	
 Wuchang City		R2755763	127.50	44.83	6	881	
@@ -3541,7 +3559,7 @@ San Francisco	SF;SFO	R111968	-122.42	37.77	4	874	p
 Chenghai District		R3283305	116.76	23.47	6	874	
 Hai'an		R5670635	120.46	32.53	6	874	
 Fangcheng County		R3206842	113.00	33.26	6	874	
-Toluca Municipality		R5606541	-99.65	19.30	43	874	
+Toluca Municipality		R5606541	-99.65	19.30	43	874	p
 Xishui County		R3217293	115.26	30.46	6	873	
 Tyumen		R2049854	65.53	57.15	0	872	
 Naucalpan		R5606080	-99.29	19.47	43	872	
@@ -3638,6 +3656,7 @@ Changtu County		R2767508	124.10	42.78	6	848
 Moyen-Chari Region		R3218253	18.38	9.15	123	848	
 Zhangpu County		R3242120	117.61	24.12	6	848	
 Cheongju		R2541043	127.49	36.64	63	848	
+Tuxtla Gutiérrez metropolitan area	Tuxtla Gutiérrez;Zona metropolitana de Tuxtla Gutiérrez	M64840702	-93.13	16.73	43	848	m
 Tiaret Province		R1281404	1.32	35.38	16	847	
 Yên Bái		R1903199	104.67	21.50	73	847	
 Nansha District		R3287345	113.52	22.80	6	847	
@@ -3674,6 +3693,7 @@ Region Zealand		R1320370	11.83	55.17	59	837
 Enshi City		R2984068	109.47	30.29	6	837	
 Taishan District, Tai'an City		R5676299	117.13	36.19	6	837	
 Hanyang District		R3076295	114.27	30.55	6	837	
+Reynosa metropolitan area	Reynosa;Zona metropolitana de Reynosa	M64842801	-98.35	25.80	43	837	m
 Granma Province		R1854633	-76.65	20.38	97	836	
 Tianxin District		R3202707	112.98	28.12	6	836	
 Duisburg metro area	Duisburg	M7082080	6.76	51.43	3	836	m
@@ -3689,6 +3709,7 @@ João Pessoa		R301405	-34.88	-7.12	5	834
 Kostanay Region		R1288730	63.63	53.20	30	834	
 Shunqing District		R2787933	106.09	30.80	6	834	
 Matam		R3405492	-13.26	15.66	108	834	
+Villahermosa metropolitan area	Villahermosa;Zona metropolitana de Villahermosa	M64842701	-92.93	18.01	43	834	m
 Coquimbo Region		R231672	-71.25	-29.91	60	833	
 Chuanshan District		R2788706	105.58	30.50	6	833	
 Yandu District		R4740045	120.15	33.34	6	833	
@@ -3741,7 +3762,7 @@ Binhai County		R3473562	119.83	34.00	6	820
 Bazhou District		R2787654	106.76	31.85	6	820	
 You County		R2972718	113.34	27.01	6	820	
 Kunduz Province		R1674564	68.80	36.80	119	820	
-Chihuahua Municipality		R5605649	-106.25	28.97	43	820	
+Chihuahua Municipality		R5605649	-106.25	28.97	43	820	p
 Metropolitan City of Genoa		R49135	8.93	44.41	9	819	
 Wu'an		R4437716	114.18	36.69	6	819	
 Honghu		R2709806	113.47	29.82	6	819	
@@ -3803,7 +3824,7 @@ Haifeng County		R3282607	115.33	22.97	6	802
 Kudus		R9687057	110.87	-6.80	56	802	
 Oredo		R3717132	5.55	6.24	26	802	
 Binyang County		R2775761	108.32	22.54	6	802	
-Queretaro Municipality		R5606178	-100.45	20.72	43	802	
+Queretaro Municipality		R5606178	-100.45	20.72	43	802	p
 Greensboro metro area	Greensboro	M24660	-79.79	36.07	4	801	m
 Jintang County		R2791682	104.43	30.86	6	800	
 Palermo		R1342086	-75.43	2.89	1	800	
@@ -3814,6 +3835,7 @@ Quetzaltenango Department		R214710	-91.52	14.85	64	799
 Hanshou County		R3161352	111.96	28.91	6	799	
 Zhecheng County		R3218284	115.30	34.08	6	799	
 Hunnan District		R2769594	123.46	41.77	6	799	
+Xalapa metropolitan area	Xalapa;Zona metropolitana de Xalapa	M64843007	-96.84	19.48	43	799	m
 Shigatse		R2744623	88.88	29.25	6	798	
 Amapá		R331463	-51.80	1.38	5	798	
 Tinghu District		R4740168	120.13	33.39	6	798	
@@ -4037,6 +4059,7 @@ Haizhou District		R4574684	119.13	34.57	6	745
 Gao'an		R3182915	115.37	28.42	6	745	
 Fengjie County		R2692014	109.46	31.02	6	745	
 Thiruvananthapuram Municipal Corporation		R11323735	76.94	8.48	29	745	
+Oaxaca metropolitan area	Oaxaca;Zona metropolitana de Oaxaca	M64842001	-96.77	17.10	43	745	m
 Kurgan Oblast		R140290	64.75	55.57	0	744	
 Surulere		R3718200	3.35	6.49	26	744	
 Kryvyi Rih Raion		R1738028	33.60	47.89	28	744	
@@ -4096,7 +4119,7 @@ Xingyang		R4566390	113.38	34.79	6	730
 Kamphaeng Phet		R1908776	99.51	16.56	79	730	
 Balrampur–Ramanujganj district		R9523467	83.69	23.76	29	730	
 Oslo Municipality		R2775550	10.73	59.91	78	729	p
-Morelia Municipality		R5606061	-101.26	19.64	43	729	
+Morelia Municipality		R5606061	-101.26	19.64	43	729	p
 Langzhong		R2787930	105.97	31.58	6	729	
 Dengfeng		R3283763	113.03	34.46	6	729	
 Hậu Giang		R1874249	105.47	9.78	73	729	
@@ -4120,7 +4143,7 @@ Gitega Province		R1700324	29.96	-3.47	95	725
 Guanyun County		R4574301	119.25	34.30	6	725	
 Polk County		R1214525	-81.70	27.96	4	725	
 Hudson County		R957239	-74.08	40.73	4	725	
-Saltillo Municipality		R5606210	-101.17	25.03	43	725	
+Saltillo Municipality		R5606210	-101.17	25.03	43	725	p
 Sorocaba		R298424	-47.46	-23.50	5	724	
 Cenxi		R2044151	111.02	22.93	6	724	
 Bratislava metro area	Bratislava	M7478001	17.11	48.15	52	724	m
@@ -4311,6 +4334,7 @@ Shizuoka		R4674742	138.38	34.98	18	686
 Roman Catholic Diocese of Nitra		R14568920	18.09	48.32	52	685	
 Rupnagar district		R9513178	76.51	30.97	29	685	
 Sha Tin District	ST	R8477820	114.19	22.39	6	685	
+Celaya metropolitan area	Celaya;Zona metropolitana de Celaya	M64841101	-100.75	20.52	43	685	m
 Erzurum Province		R186432	41.57	40.06	7	684	
 Žilina region		R388269	18.74	49.22	52	684	
 Wuming District		R2775769	108.27	23.16	6	684	
@@ -4362,6 +4386,7 @@ Xiangcheng County		R3283883	113.49	33.85	6	675
 Fuyuan County		R2718624	104.25	25.67	6	675	
 Sousse Governorate		R3152094	10.63	35.83	70	675	
 Dang District		R4586360	82.27	28.00	107	675	
+Tlaxcala-Apizaco metropolitan area	Tlaxcala-Apizaco;Zona metropolitana de Tlaxcala-Apizaco	M64842901	-98.21	19.45	43	675	m
 Xinfeng County		R3180942	114.90	25.29	6	674	
 Atyrau Region		R214834	51.99	47.56	30	674	
 Contagem		R368786	-44.05	-19.93	5	674	
@@ -4735,6 +4760,7 @@ Garden Route District Municipality		R79797	22.00	-33.75	11	611
 Shaki-Zagatala Economic Region		R11819178	46.70	41.55	127	611	
 Solomon Islands	SOL	R1857436	159.82	-9.47		611	c
 Sumba Island		R7219484	120.00	-9.73	56	611	
+Pachuca metropolitan area	Pachuca;Zona metropolitana de Pachuca	M64841301	-98.71	20.00	43	611	m
 Fu'an		R3277228	119.63	27.10	6	610	
 Johnson County		R1070404	-94.87	38.87	4	610	
 Tororo District		R3501864	34.08	0.75	82	610	
@@ -4756,7 +4782,7 @@ Guangling District		R5669509	119.43	32.40	6	609
 Jianhu County		R4740012	119.79	33.47	6	609	
 Doumen District		R5405557	113.29	22.21	6	609	
 Canelones Department		R1625171	-56.28	-34.52	162	609	
-Reynosa Municipality		R5606187	-98.35	25.80	43	609	
+Reynosa Municipality		R5606187	-98.35	25.80	43	609	p
 Banská Bystrica Region		R388270	19.15	48.73	52	608	
 Gold Coast		R11675459	153.40	-28.02	100	608	
 Chuanhui District		R4568200	114.65	33.61	6	608	
@@ -4948,7 +4974,7 @@ Wanning		R2784620	110.40	18.80	6	579
 Zlín Region		R442449	17.70	49.20	75	579	
 Lin County		R3263818	110.99	37.95	6	579	
 Comas District		R1944720	-77.07	-11.93	44	579	
-Tuxtla Gutiérrez Municipality		R6000201	-93.13	16.73	43	579	
+Tuxtla Gutiérrez Municipality		R6000201	-93.13	16.73	43	579	p
 Bristol County		R1840537	-71.09	41.75	4	579	
 Fenghua District		R3316384	121.41	29.66	6	578	
 Kütahya Province		R223172	29.59	39.30	7	578	
@@ -5403,7 +5429,7 @@ Jianchang County		R2769896	119.80	40.81	6	521
 Olancho Department		R4627317	-86.22	14.67	92	521	
 Mariupol Raion		R11958110	37.37	47.17	28	521	
 Paju		R2409177	126.82	37.83	63	521	
-Celaya Municipality		R5605629	-100.75	20.52	43	521	
+Celaya Municipality		R5605629	-100.75	20.52	43	521	p
 Adams County		R1411346	-104.35	39.87	4	520	
 Buikwe District		R3498102	33.03	0.35	82	520	
 Ado-Ekiti		R3717155	5.27	7.61	26	520	
@@ -5613,6 +5639,7 @@ Higashiōsaka-shi		R358696	135.60	34.68	18	491
 Yuanping		R3008568	112.71	38.73	6	491	
 Lishui District		R2147643	119.02	31.65	6	491	
 Kota Bharu		R18811907	102.25	6.13	120	491	
+Tepic metropolitan area	Tepic;Zona metropolitana de Tepic	M64841801	-104.90	21.55	43	491	m
 Mettmann District		R62423	7.00	51.25	3	490	
 arrondissement of Sarcelles		R1634600	2.38	49.00	2	490	
 West Athens Regional Unit		R2612423	23.68	38.02	27	490	
@@ -5728,6 +5755,7 @@ Prachin Buri		R1908808	101.37	14.05	79	479
 Dâmbovița County		R2355471	25.47	44.89	58	479	
 Heredia Province		R3221947	-84.00	10.42	135	479	
 Ad Dakhiliyah Governorate		R3781241	57.00	22.00	156	479	
+Puerto Vallarta metropolitan area	Puerto Vallarta;Zona metropolitana de Puerto Vallarta	M64841402	-105.15	20.70	43	479	m
 Chibi City		R3084896	113.63	29.88	6	478	
 Hawd Zone		R3293962	43.75	8.25	88	478	
 Yangdong District		R3032035	112.00	21.87	6	478	
@@ -5812,6 +5840,7 @@ Shinyanga District		R5712718	33.10	-3.64	42	469
 Yanjin County		R3237009	114.20	35.15	6	469	
 Kabarole District		R3498021	30.25	0.58	82	469	
 Zongyang County		R3220386	117.21	30.70	6	469	
+Orizaba metropolitan area	Orizaba;Zona metropolitana de Orizaba	M64843004	-97.18	18.81	43	469	m
 Province of Frosinone		R41223	13.35	41.63	9	468	
 Karachay-Cherkessia		R109878	41.78	43.92	0	468	
 Şırnak Province		R223438	42.45	37.52	7	468	
@@ -6453,6 +6482,7 @@ Outaouais		R8100164	-75.08	45.78	76	405
 Logone-et-Chari		R2750412	14.83	12.08	90	405	
 Niwari district		R9531113	78.67	25.31	29	405	
 Debrecen metro area	Debrecen	M7202005	21.64	47.53	25	405	m
+Zacatecas-Guadalupe metropolitan area	Zacatecas-Guadalupe;Zona metropolitana de Zacatecas-Guadalupe	M64843201	-102.54	22.79	43	405	m
 Ijebu Ode		R3718474	3.92	6.82	26	404	
 Odunpazarı		R1238924	30.53	39.76	7	404	
 Maros		R12350745	119.57	-5.02	56	404	
@@ -6501,6 +6531,7 @@ Jendouba Governorate		R1435834	8.78	36.50	70	401
 Bogura		R14326796	89.37	24.85	38	401	
 Canton metro area	Canton	M15940	-81.21	40.66	4	401	m
 Cannes-Antibes metro area	Cannes-Antibes	M7147014	6.86	43.63	2	401	m
+Tapachula metropolitan area	Tapachula;Zona metropolitana de Tapachula	M64840701	-92.30	14.93	43	401	m
 Adrar Province		R1258650	-0.30	27.88	16	400	
 Flevoland		R47407	5.67	52.53	14	400	
 Shapotou District		R2793620	105.19	37.52	6	400	
@@ -6769,7 +6800,7 @@ Ichinomiya		R4548226	136.80	35.30	18	378
 Puding County		R2782275	105.74	26.31	6	378	
 Nawalpur District		R10489606	84.08	27.67	107	378	
 San Fernando		R13263379	120.68	15.03	23	378	
-Cuernavaca Municipality		R5605731	-99.25	18.93	43	378	
+Cuernavaca Municipality		R5605731	-99.25	18.93	43	378	p
 Shizong County		R2718630	104.00	24.83	6	377	
 Lianzhou		R3124218	112.37	24.79	6	377	
 Meitan County		R2778860	107.48	27.77	6	377	
@@ -6821,6 +6852,7 @@ Sector 3		R7960937	26.10	44.44	58	374
 Sorachi Subprefecture		R4088192	141.77	43.20	18	374	
 Ann Arbor metro area	Ann Arbor	M11460	-83.90	42.22	4	374	m
 Zwolle metro area	Zwolle	M7349047	6.20	52.52	14	374	m
+Monclova-Frontera metropolitan area	Monclova-Frontera;Zona metropolitana de Monclova-Frontera	M64840502	-101.71	27.37	43	374	m
 Haute-Vienne		R7418	1.26	45.83	2	373	
 Cleveland		R182130	-81.69	41.50	4	373	p
 Joe Gqabi District Municipality		R88480	27.60	-30.97	11	373	
@@ -7043,6 +7075,8 @@ Kaiyang County		R2783469	106.97	27.06	6	358
 Pangkajene and Islands		R13246111	119.50	-4.75	56	358	
 Batangas City		R6185647	121.05	13.75	23	358	
 Muhanga District		R1730903	29.75	-2.08	71	358	
+Cuautla metropolitan area	Cuautla;Zona metropolitana de Cuautla	M64841701	-98.96	18.76	43	358	m
+Tehuacán metropolitan area	Tehuacán;Zona metropolitana de Tehuacán	M64842103	-97.47	18.43	43	358	m
 Vosges		R7384	6.42	48.17	2	357	
 Wuppertal		R62478	7.18	51.27	3	357	p
 Osnabrück District		R62673	8.17	52.33	3	357	
@@ -7074,6 +7108,7 @@ Nenjiang		R2754976	125.22	49.17	6	356
 arrondissement of Metz		R5524891	6.20	49.10	2	356	
 Al-Khalis District		R11063406	44.60	34.00	102	356	
 Osnabrück metro area	Osnabrück	M7082095	8.03	52.28	3	356	m
+Coatzacoalcos metropolitan area	Coatzacoalcos;Zona metropolitana de Coatzacoalcos	M64843001	-94.39	18.13	43	356	m
 Corsica		R76910	9.08	42.15	2	355	
 Offenbach		R3146266	8.75	50.04	3	355	
 arrondissement of Saint-Nazaire		R1658280	-2.17	47.33	2	355	
@@ -7100,7 +7135,7 @@ Heping County		R3241965	114.94	24.45	6	354
 Nanxiong		R3203986	114.31	25.12	6	354	
 Xiji County		R2793581	105.73	35.97	6	354	
 Tianya District		R5401297	109.51	18.25	6	354	
-Tapachula Municipality		R6000168	-92.30	14.93	43	354	
+Tapachula Municipality		R6000168	-92.30	14.93	43	354	p
 Municipio Barinas		R3445109	-70.04	8.27	10	354	
 Rorya District		R13015758	34.07	-1.29	42	354	
 Charente		R7428	0.33	45.83	2	353	
@@ -7294,6 +7329,7 @@ Udayapur District		R4589462	86.67	26.92	107	341
 Shangdang District		R2963903	113.05	36.05	6	341	
 Pingle County		R2773820	110.64	24.64	6	341	
 Jianyang District		R3206293	118.12	27.33	6	341	
+Córdoba metropolitan area	Córdoba;Zona metropolitana de Córdoba	M64843002	-96.90	18.88	43	341	m
 Egor		R3717121	5.58	6.36	26	340	
 Serengeti District		R1243797	34.83	-2.00	42	340	
 Karşıyaka district		R1268483	27.10	38.48	7	340	
@@ -7350,6 +7386,7 @@ Zixing		R3123971	113.23	25.98	6	337
 Pind Dadan Khan Tehsil		R8180177	73.01	32.61	86	337	
 Rockford metro area	Rockford	M40420	-89.14	42.31	4	337	m
 Lucerne metro area	Lucerne	M7059006	8.28	47.05	85	337	m
+Poza Rica metropolitan area	Poza Rica;Zona metropolitana de Poza Rica	M64843005	-97.53	20.62	43	337	m
 Kirovsky District, Saint Petersburg		R1114809	30.23	59.87	0	336	
 Klaipėda County		R1189583	21.17	55.67	37	336	
 Illéla Department		R3219400	5.24	14.46	98	336	
@@ -7367,6 +7404,7 @@ Sikonge District		R13015729	32.77	-5.63	42	336
 Dhading District		R4583249	84.92	27.87	107	336	
 Nanxi District		R2791225	104.98	28.84	6	336	
 Songino Khairkhan		R14669147	106.64	48.12	175	336	
+Chilpancingo metropolitan area	Chilpancingo;Zona metropolitana de Chilpancingo	M64841201	-99.66	17.58	43	336	m
 Moskovsky District, Saint Petersburg		R338636	30.30	59.82	0	335	
 Veszprém County		R22278	17.75	47.17	25	335	
 Cumberland County		R2528692	-78.83	35.05	4	335	
@@ -7492,6 +7530,7 @@ Baarin Left Banner		R2753353	119.38	43.98	6	328
 Gouré Department		R3218897	10.27	13.98	98	328	
 Khowai district		R9519814	91.67	23.99	29	328	
 Göttingen district		R6679859	9.92	51.50	3	328	
+Colima-Villa de Álvarez metropolitan area	Colima-Villa de Álvarez;Zona metropolitana de Colima-Villa de Álvarez	M64840601	-103.71	19.23	43	328	m
 Retalhuleu Department		R214711	-91.68	14.54	64	327	
 Erzgebirgskreis		R62427	12.95	50.60	3	327	
 Sandwell		R162485	-2.02	52.51	21	327	
@@ -7628,6 +7667,7 @@ Al-Hawiga District		R11069463	43.77	35.32	102	321
 Sinjhoro Taluka		R16420778	68.80	26.02	86	321	
 Craiova metro area	Craiova	M7456004	23.68	44.35	58	321	m
 Radom metro area	Radom	M7401025	21.15	51.42	15	321	m
+Minatitlán metropolitan area	Minatitlán;Zona metropolitana de Minatitlán	M64843003	-94.43	17.76	43	321	m
 Mannheim		R62691	8.47	49.49	3	320	p
 Suzano		R298085	-46.31	-23.54	5	320	
 Winnie Madikizela-Mandela Local Municipality		R88487	29.40	-31.57	11	320	
@@ -7661,10 +7701,10 @@ Najafabad County		R6555232	51.25	32.75	83	319
 Huanren Manchu Autonomous County		R2766188	125.35	41.27	6	319	
 Maguan County		R2723222	104.40	23.01	6	319	
 Fumian District		R7617847	110.06	22.59	6	319	
-Coatzacoalcos Municipality		R6037644	-94.39	18.13	43	319	
+Coatzacoalcos Municipality		R6037644	-94.39	18.13	43	319	p
 Longmen County		R3209909	114.25	23.73	6	319	
 Mimika		R7754461	136.57	-4.54	56	319	
-Tehuacán Municipality		R6037804	-97.47	18.43	43	319	
+Tehuacán Municipality		R6037804	-97.47	18.43	43	319	p
 Deganga community development block		R10372247	88.48	22.72	29	319	
 Zangon Kataf		R3709375	8.28	9.78	26	319	
 Ningming County		R2773869	107.07	22.14	6	319	
@@ -7761,6 +7801,7 @@ South Labuhanbatu		R8484426	100.10	1.98	56	315
 San Miguelito District		R8389079	-79.50	9.05	103	315	
 Split metro area	Split	M7199005	16.61	43.60	93	315	m
 Pescara metro area	Pescara	M7227018	14.10	42.39	9	315	m
+San Martín Texmelucan metropolitan area	San Martín Texmelucan;Zona metropolitana de San Martín Texmelucan	M64842102	-98.48	19.21	43	315	m
 Kreis Pinneberg		R69951	9.75	53.75	3	314	
 Rockingham County		R70951	-71.08	42.96	4	314	
 Mahikeng Local Municipality		R611673	25.67	-25.92	11	314	
@@ -8084,7 +8125,7 @@ Abadan County		R6554852	48.57	30.27	83	298
 Pucheng County		R3206294	118.53	27.92	6	298	
 Xincheng County		R2775863	108.66	24.07	6	298	
 Gatineau		R5356213	-75.65	45.48	76	298	
-Tampico Municipality		R5606424	-97.92	22.26	43	298	
+Tampico Municipality		R5606424	-97.92	22.26	43	298	p
 Clayton County		R975369	-84.36	33.54	4	298	
 arrondissement of Reims		R2698467	4.08	49.17	2	298	
 Bonthe District		R2655937	-12.50	7.50	99	298	
@@ -8190,7 +8231,7 @@ Robat-Karim County		R6555039	51.05	35.50	83	292
 Harghita County		R2248660	25.80	46.36	58	292	
 City of Wyndham		R2432416	144.67	-37.90	100	292	
 Da'an District		R2869465	121.53	25.03	53	292	
-Puerto Vallarta Municipality		R18522440	-105.15	20.70	43	292	
+Puerto Vallarta Municipality		R18522440	-105.15	20.70	43	292	p
 arrondissement of Béthune		R1648454	2.67	50.50	2	292	
 Giwa		R3709356	7.42	11.28	26	292	
 Royal Borough of Greenwich		R51902	0.00	51.48	21	291	
@@ -8575,6 +8616,7 @@ Le Havre Seine Métropole		R9522962	0.34	46.58	2	274
 Yeosu		R7689289	127.66	34.76	63	274	
 New Providence		R7160727	-77.41	25.03	172	274	
 North Bengkulu		R16196030	102.05	-3.33	56	274	
+Zamora metropolitan area	Zamora;Zona metropolitana de Zamora	M64841603	-102.27	20.01	43	274	m
 Rendsburg-Eckernförde		R27017	9.75	54.25	3	273	
 Ghent		R897671	3.73	51.05	47	273	p
 Porto		R3372453	-8.61	41.15	74	273	p
@@ -8721,6 +8763,7 @@ Ichihara		R2679914	140.12	35.50	18	268
 Phang Nga		R1908799	98.52	8.44	79	268	
 Kohima district		R2027974	94.17	25.75	29	268	
 Coclé Province		R5748368	-80.50	8.50	103	268	
+Tulancingo metropolitan area	Tulancingo;Zona metropolitana de Tulancingo	M64841302	-98.32	20.04	43	268	m
 Province of Savona		R42760	8.50	44.31	9	267	
 Gombe		R3720428	11.17	10.28	26	267	
 Bruchsal – Schwetzingen		R3146840	8.58	49.23	3	267	
@@ -8907,6 +8950,7 @@ Southern District		R2558881	114.16	22.25	6	261
 Palpa District		R4589561	83.55	27.87	107	261	
 Khanaqin District		R11063394	45.29	34.36	102	261	
 arrondissement of Villefranche-sur-Saône		R4501835	4.50	46.00	2	261	
+La Piedad-Pénjamo metropolitan area	La Piedad-Pénjamo;Zona metropolitana de La Piedad-Pénjamo	M64841601	-101.87	20.36	43	261	m
 Suleja		R3718407	7.18	9.18	26	260	
 Reinickendorf		R16334	13.33	52.57	3	260	
 Champawat district		R374944	80.10	29.33	29	260	
@@ -10153,6 +10197,7 @@ Yonghe District		R2783511	121.52	25.01	53	212
 Bugweri District		R14685819	33.62	0.63		212	
 Makhmur District		R3829849	43.58	35.78	102	212	
 Huntingdonshire		R8484523	-0.22	52.38	21	212	
+Delicias metropolitan area	Delicias;Zona metropolitana de Delicias	M64840802	-105.68	28.25	43	212	m
 City of Westminster		R51781	-0.14	51.50	21	211	
 Rochester	ROC	R176069	-77.61	43.17	4	211	p
 Oberhavel District		R62488	13.25	52.88	3	211	
@@ -10235,6 +10280,7 @@ Harrison County		R1832969	-89.09	30.42	4	209
 Moreno Valley		R11112117	-117.23	33.94	4	209	
 Bila Tserkva		R2069683	30.12	49.80	28	209	
 Domel Tehsil		R16472956	70.77	33.02	86	209	
+Piedras Negras metropolitan area	Piedras Negras;Zona metropolitana de Piedras Negras	M64840503	-100.59	28.69	43	209	m
 Tolna County		R22239	18.58	46.50	25	208	
 George Local Municipality		R79793	22.83	-33.75	11	208	
 Plzeň-City District		R442399	13.38	49.75	75	208	
@@ -10259,6 +10305,7 @@ Guanyang County		R2098520	111.15	25.49	6	208
 Quetzaltenango		R4476252	-91.52	14.83	64	208	
 Berau		R14921090	117.30	2.00	56	208	
 Kokuraminami-ku		R4008543	130.88	33.85	18	208	
+Guaymas metropolitan area	Guaymas;Zona metropolitana de Guaymas	M64842601	-110.76	28.10	43	208	m
 Elkhart County		R1802080	-85.86	41.60	4	207	
 Tsentralny District		R2689194	87.13	53.77	0	207	
 Muscogee County		R1073925	-84.87	32.51	4	207	

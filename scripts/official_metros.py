@@ -498,3 +498,74 @@ def build_br(xlsx, cache):
                     'pop': sum(pop[m] for m in ms), 'members': len(ms), **_draw(geom)})
     print(f'Brazil: {len(out)} metropolitan regions')
     return out
+
+
+# Mexico: zonas metropolitanas, as SEDATU, CONAPO and INEGI delimit them ("Metrópolis de México
+# 2020": 48 zonas metropolitanas, 345 municipalities; not the single-municipality "metrópolis
+# municipales" or the "zonas conurbadas"):
+#     https://www.gob.mx/cms/uploads/sedatu/MM2020_06022024.pdf
+# Members: the report's annex tables B ("municipios centrales y criterios de incorporación"),
+# read from `pdftotext -raw`; their count matches the report's own table (5.2) for every zone.
+# Outlines and population: INEGI's geographic catalogue service (Marco Geoestadístico; Censo de
+# Población y Vivienda 2020), per municipality:
+#     https://gaia.inegi.org.mx/wscatgeo/v2/geo/mgem/<5-digit code>
+MX_TITLE = re.compile(r'^(Zona metropolitana|Metrópoli municipal|Zona conurbada)')
+
+
+def mx_zones(raw_txt):
+    """{'09.1.01': (title, {code: name})} from the report's text."""
+    lines = open(raw_txt, encoding='utf-8').read().split('\n')
+    title, members, key, on, pending = {}, {}, None, False, None
+    for i, line in enumerate(lines):
+        m = re.match(r'Cuadro B\.(\d\d)\.(\d)\.(\d\d)\.', line)
+        if m:
+            k, nxt = f'{m[1]}.{m[2]}.{m[3]}', lines[i + 1]
+            if MX_TITLE.match(nxt):  # a table's title: its members follow if it's a zone's membership table
+                on = 'criterios de incorporación' in ' '.join(lines[i + 1:i + 3]) and nxt.startswith('Zona metropolitana')
+                if on:
+                    title[k] = re.sub(r'\d$', '', nxt.split(':')[0]).strip()
+            else:
+                on = k in title  # the same table, continued on the next page
+            key = k if on else None
+            continue
+        if not on:
+            continue
+        if line.startswith('Fuente:'):
+            on = False
+            continue
+        r = re.match(r'(\d{5}) (.+?)(?: •)+\s*$', line)
+        if r:
+            members.setdefault(key, {})[r[1]] = r[2].strip()
+        elif re.fullmatch(r'\d{5}', line.strip()):
+            pending = [line.strip(), []]  # the name wraps onto the next lines
+        elif pending:
+            if '•' in line:
+                members.setdefault(key, {})[pending[0]] = ' '.join(pending[1]).strip()
+                pending = None
+            else:
+                pending[1].append(line.strip())
+    return {k: (title[k], v) for k, v in members.items() if k.split('.')[1] == '1'}
+
+
+def build_mx(raw_txt, cache):
+    os.makedirs(cache, exist_ok=True)
+    zones = mx_zones(raw_txt)
+    if len(zones) != 48 or sum(len(v) for _, v in zones.values()) != 345:
+        raise SystemExit(f'Mexico: read {len(zones)} zones, expected 48 with 345 municipalities')
+    out = []
+    for key, (title, ms) in zones.items():
+        parts, pop = [], 0
+        for code in ms:
+            fc = _get_json(f'https://gaia.inegi.org.mx/wscatgeo/v2/geo/mgem/{code}', os.path.join(cache, f'mgem-{code}.json'))
+            f = fc['features'][0]
+            parts.append(shape(f['geometry']).buffer(0))
+            pop += int(f['properties']['pob_total'])
+        city = title.split(' de ', 1)[1].removeprefix('la ').strip()
+        name = 'Greater Mexico City' if key == '09.1.01' else f'{city} metropolitan area'
+        if key == '09.1.01':
+            city = 'Mexico City'
+        geom = unary_union(parts).buffer(0.0003).buffer(-0.0003)
+        out.append({'id': 'M6484' + key.replace('.1.', ''), 'city': city, 'name': name, 'names': [title], 'local': title,
+                    'pop': pop, 'members': len(ms), **_draw(geom)})
+    print(f'Mexico: {len(out)} zonas metropolitanas')
+    return out

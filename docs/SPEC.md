@@ -204,7 +204,15 @@ code. Outlines: IBGE's municipal mesh (malhas API), unioned. Population: IBGE es
 spans three states), so it stays the Federal District. Greater Manaus is 127,876 km²: by law it
 takes in 13 municipalities, most of them rainforest. Built with `--br-rm Composicao_RM_2025.xlsx,<cache dir>`.
 
-**Countries researched, to do** (their own whole-city definitions): Mexico's zonas metropolitanas, Indonesia's metropolitan areas
+**Mexico**: the 48 zonas metropolitanas that SEDATU, CONAPO and INEGI delimit ("Metrópolis de
+México 2020", 345 municipalities; not the single-municipality metrópolis municipales or the zonas
+conurbadas), shown as "X metropolitan area" (Mexico City's as "Greater Mexico City"); ids "M6484"
++ the report's code. Members: the report's annex tables, read from its PDF text (`pdftotext -raw`;
+the count read must match the report's own, 48 and 345, or the build stops). Outlines and
+population (Census 2020): INEGI's geographic catalogue service, per municipality; every zone's
+summed population matches the report. Built with `--mx-zm MM2020.txt,<cache dir>`.
+
+**Countries researched, to do** (their own whole-city definitions): Indonesia's metropolitan areas
 (national spatial plan; Jabodetabek next), Japan's census major metropolitan areas, India's
 census urban agglomerations, the UK's built-up areas and combined-authority city regions, South
 Africa's metropolitan municipalities, Colombia's áreas metropolitanas. No such concept, so the

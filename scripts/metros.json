@@ -190,22 +190,6 @@
   "cityWikidata": "Q597"
  },
  {
-  "city": "Mexico City",
-  "name": "Greater Mexico City",
-  "osm": "R16948653",
-  "aliases": [
-   "CDMX"
-  ],
-  "country": "Mexico",
-  "center": [
-   -99.07,
-   19.5
-  ],
-  "population": 21905000,
-  "wikidata": "Q665894",
-  "cityWikidata": "Q1489"
- },
- {
   "city": "Mumbai",
   "name": "Mumbai Metropolitan Region",
   "osm": "R13312356",

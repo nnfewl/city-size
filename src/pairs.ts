@@ -17,7 +17,7 @@ const NYC = p('New York City', 'R175905', [-74.006, 40.7128], 'New York, United 
 const PARIS = p('Greater Paris', 'R5814660', [2.35, 48.86], 'France');
 const SYDNEY = p('Greater Sydney', 'M90001', [151.2093, -33.8688], 'New South Wales, Australia');
 const MELBOURNE = p('Greater Melbourne', 'M90002', [144.9631, -37.8136], 'Victoria, Australia');
-const MEXICO_CITY = p('Greater Mexico City', 'R16948653', [-99.1332, 19.4326], 'Mexico');
+const MEXICO_CITY = p('Greater Mexico City', 'M64840901', [-99.1332, 19.4326], 'Mexico');
 const BANGKOK = p('Bangkok Metropolitan Region', 'M6764001', [100.52, 13.75], 'Thailand');
 const MUMBAI = p('Mumbai Metropolitan Region', 'R13312356', [72.8777, 19.076], 'India');
 
