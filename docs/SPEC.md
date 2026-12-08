@@ -228,7 +228,7 @@ Stats SA's Census 2022 counts (Municipal fact sheet), under the names the munici
 Gqeberha, East London, Bloemfontein).
 
 **Countries researched, to do** (their own whole-city definitions): Indonesia's metropolitan areas
-(national spatial plan; Jabodetabek next), Japan's census major metropolitan areas, India's
+(national spatial plan; Jabodetabek next), India's
 census urban agglomerations, the UK's built-up areas and combined-authority city regions. No such concept, so the
 city stays as drawn: China (the administrative city, 市), Nigeria, Russia (urban okrugs),
 Bangladesh (city corporations); Turkey's metropolitan municipality is the province.
@@ -243,6 +243,9 @@ base map's tiles (`scripts/sea-from-tiles.mjs`); ids "M6" + ISO numeric country 
 - Greater Tokyo, the Tokyo area of Japan's statistics (Tokyo, Kanagawa, Saitama, Chiba),
   M6392001; Tokyo's outlying islands left out; ~13,150 km². 36,986,000, estimate, 1 Oct 2024
   (Statistics Bureau of Japan, Table 2).
+- Greater Osaka (大阪圏: Osaka, Hyogo, Kyoto, Nara) and Greater Nagoya (名古屋圏: Aichi, Gifu,
+  Mie), the Statistics Bureau's other two great metropolitan areas, M6392002 and M6392003;
+  ~18,500 and ~21,500 km². 17,899,000 and 11,087,000, estimates, 1 Oct 2024 (same table).
 - Greater Buenos Aires (INDEC's Gran Buenos Aires: the Autonomous City and its 24 partidos),
   M6032001; the Paraná Delta islands of San Fernando and Tigre kept, the rivers' wide water cut
   out like the sea; ~3,990 km². 13,971,105, census 2022 final results (INDEC, Cuadros 1.1, 1.2).

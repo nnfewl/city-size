@@ -322,6 +322,10 @@ def build_eu(fua_geojson, cities_geojson, pop_json, city_pop_json, lau_gpkg=None
 #     https://www.stat.go.jp/data/jinsui/2024np/zuhyou/05k2024-2.xlsx
 #   Tokyo's outlying islands (Izu, Ogasawara; under 3% of its people) are left out, so the shape
 #   is the contiguous city.
+# - Greater Osaka (大阪圏: Osaka, Hyogo, Kyoto, Nara) and Greater Nagoya (名古屋圏: Aichi, Gifu,
+#   Mie): the other two of the three metropolitan areas (三大都市圏) as the Statistics Bureau
+#   defines them (https://www.stat.go.jp/data/idou/qa-1.htm). Population: the same Table 2, in
+#   thousands (8,757 + 5,337 + 2,520 + 1,285; 7,460 + 1,916 + 1,711).
 # - Greater Buenos Aires (Gran Buenos Aires): the Autonomous City and the 24 partidos around it,
 #   as INDEC defines it. Census 2022, final results: Cuadro 1.1 (the City, 3,121,707) and
 #   Cuadro 1.2 ("24 Partidos del Gran Buenos Aires", 10,849,398):
@@ -351,6 +355,18 @@ OSM_REGIONS = [
         'osm': ['R1543125', 'R2689487', 'R1768185', 'R2679957'],  # Tokyo, Kanagawa, Saitama, Chiba
         'sea': (138.9, 34.85, 141.0, 35.95),
         'keep': (138.5, 34.85, 141.5, 36.5),  # the mainland: not Tokyo's islands far to the south
+    },
+    {
+        'id': 'M6392002', 'city': 'Osaka', 'name': 'Greater Osaka', 'country': 'Japan', 'pop': 17_899_000,
+        'names': ['大阪圏'], 'local': '大阪圏',
+        'osm': ['R341906', 'R356912', 'R2137477', 'R358631'],  # Osaka, Hyogo, Kyoto, Nara
+        'sea': (134.2, 34.1, 135.55, 35.85),  # Osaka Bay, the Harima Sea and the Sea of Japan coast
+    },
+    {
+        'id': 'M6392003', 'city': 'Nagoya', 'name': 'Greater Nagoya', 'country': 'Japan', 'pop': 11_087_000,
+        'names': ['名古屋圏', 'Chūkyō'], 'local': '名古屋圏',
+        'osm': ['R3560336', 'R760746', 'R812190'],  # Aichi, Gifu, Mie
+        'sea': (135.8, 33.7, 137.5, 35.2),  # Ise and Mikawa bays, Mie's Pacific coast
     },
     {
         'id': 'M6032001', 'city': 'Buenos Aires', 'name': 'Greater Buenos Aires', 'country': 'Argentina', 'pop': 3_121_707 + 10_849_398,
@@ -433,7 +449,7 @@ def build_osm_regions(cache):
     """{country: [metro]} for add_drawn_metros."""
     out = {}
     for r in OSM_REGIONS:
-        m = {k: r[k] for k in ('id', 'city', 'name', 'pop')}
+        m = {k: r[k] for k in ('id', 'city', 'name', 'pop', 'names', 'local') if k in r}
         out.setdefault(r['country'], []).append({**m, **_draw(osm_region(r, cache))})
         print(f"{r['country']}: {r['name']}")
     return out

@@ -129,20 +129,6 @@
   "cityWikidata": "Q23482"
  },
  {
-  "city": "Osaka",
-  "name": "Osaka Prefecture",
-  "osm": "R341906",
-  "aliases": [],
-  "country": "Japan",
-  "center": [
-   135.49,
-   34.62
-  ],
-  "population": 8826684,
-  "wikidata": "Q122723",
-  "cityWikidata": "Q35765"
- },
- {
   "city": "Johannesburg",
   "name": "City of Johannesburg",
   "osm": "R594508",
