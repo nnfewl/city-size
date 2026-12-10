@@ -244,7 +244,8 @@ and the Bengaluru Metropolitan Region (BMRDA: Bengaluru Urban, Bengaluru Rural a
 districts, 8,005 km²; their Census 2011 totals, 11,695,110) are those cities' whole cities
 (metros.json). Delhi's National Capital Region (NCR Planning Board Act, 1985; 55,083 km², 24
 districts of four states; 58,157,286 at Census 2011, per the Board's draft Regional Plan 2041) is
-a region, not Delhi's whole city: searchable as "Delhi NCR", never ranked above Delhi. scripts/cities.json sets each corporation's Census 2011 count (India's latest
+a region, not Delhi's whole city: searchable as "Delhi NCR", never ranked above Delhi.
+scripts/cities.json sets each corporation's Census 2011 count (India's latest
 census; table A-4 and the urban-agglomeration PCA), only where its OSM outline is the unit that
 census counted (areas within ~10%), adds those Wikidata lacks, and removes rows that put a city's
 name and population on its district's or taluka's outline (Jaipur, Varanasi, Pune; Agra's tehsil
