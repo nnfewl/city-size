@@ -15,5 +15,6 @@
   {"name": "Vijayawada", "osm": "R20784170", "center": [80.63, 16.53], "country": "India", "population": 1034358, "unit": "Vijayawada Municipal Corporation", "source": "census2011-a4"},
   {"name": "Mysuru", "aliases": ["Mysore"], "osm": "R19125269", "center": [76.65, 12.3], "country": "India", "population": 893062, "unit": "Mysuru City Corporation", "source": "census2011-a4"},
   {"name": "Bhubaneswar", "osm": "R7901215", "center": [85.81, 20.29], "country": "India", "population": 840834, "unit": "Bhubaneswar Municipal Corporation", "source": "census2011-a4"},
+  {"name": "National Capital Region", "aliases": ["Delhi NCR", "NCR"], "osm": "R15027187", "center": [77.3, 28.6], "country": "India", "population": 58157286, "unit": "National Capital Region (NCR Planning Board Act, 1985): NCT of Delhi and 24 districts of Haryana, Uttar Pradesh and Rajasthan", "source": "ncrpb-draft-rp2041"},
   {"remove": [["Jaipur", "R1950062"], ["Varanasi", "R1959916"], ["Pune", "R10351626"]], "country": "India", "why": "the city's name on its district's (Jaipur, Varanasi) or taluka's (Pune) outline, with the city's population: the district rows stay; no outline here matches the municipal corporation the census counts"}
 ]

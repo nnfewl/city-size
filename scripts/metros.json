@@ -194,6 +194,23 @@
   "cityWikidata": "Q1156"
  },
  {
+  "city": "Bengaluru",
+  "name": "Bengaluru Metropolitan Region",
+  "osm": "R15023469",
+  "aliases": [
+   "Bangalore",
+   "BMR"
+  ],
+  "country": "India",
+  "center": [
+   77.55,
+   12.95
+  ],
+  "population": 11695110,
+  "wikidata": "Q4855063",
+  "cityWikidata": "Q1355"
+ },
+ {
   "city": "Manila",
   "name": "Metro Manila",
   "osm": "R147488",

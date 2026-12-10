@@ -239,19 +239,24 @@ the shire cities are not drawn yet: the city is shown as its council area or dis
 **India**: the city is its municipal corporation (Greater Mumbai, BBMP, GHMC, Nagpur…), the unit
 India governs and counts; Delhi is the National Capital Territory, and Chandigarh its union
 territory. The census's own whole city, the urban agglomeration, has no published outline, so it
-isn't drawn; the Mumbai Metropolitan Region (statutory, MMRDA) is Mumbai's whole city
-(metros.json). scripts/cities.json sets each corporation's Census 2011 count (India's latest
+isn't drawn; India's statutory metropolitan regions are: the Mumbai Metropolitan Region (MMRDA)
+and the Bengaluru Metropolitan Region (BMRDA: Bengaluru Urban, Bengaluru Rural and Ramanagara
+districts, 8,005 km²; their Census 2011 totals, 11,695,110) are those cities' whole cities
+(metros.json). Delhi's National Capital Region (NCR Planning Board Act, 1985; 55,083 km², 24
+districts of four states; 58,157,286 at Census 2011, per the Board's draft Regional Plan 2041) is
+a region, not Delhi's whole city: searchable as "Delhi NCR", never ranked above Delhi. scripts/cities.json sets each corporation's Census 2011 count (India's latest
 census; table A-4 and the urban-agglomeration PCA), only where its OSM outline is the unit that
 census counted (areas within ~10%), adds those Wikidata lacks, and removes rows that put a city's
 name and population on its district's or taluka's outline (Jaipur, Varanasi, Pune; Agra's tehsil
 → Agra Nagar Nigam). Not yet: Chennai, Pune, Madurai, Visakhapatnam, Ahmedabad (their
 corporations grew after 2011 and no official count covers today's area), Jaipur (split in 2020),
-Delhi's NCR.
+Chennai's (5,904 km² since 2022) and Hyderabad's metropolitan regions (OSM has both; no primary
+population source yet), Pune's (OSM's outline is 10,352 km² against PMRDA's 6,914), Kolkata's
+(not in OSM).
 
 **Countries researched, to do** (their own whole-city definitions): Indonesia's metropolitan areas
 (Perpres 60/2020 for Jabodetabek; paused: BPS's census tables and Dukcapil's GIS don't answer
-from here); India's other statutory metropolitan regions (Kolkata, Chennai, Hyderabad, Bengaluru,
-Pune). No such concept, so the
+from here). No such concept, so the
 city stays as drawn: China (the administrative city, 市), Nigeria, Russia (urban okrugs),
 Bangladesh (city corporations); Turkey's metropolitan municipality is the province.
 
