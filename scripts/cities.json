@@ -1,0 +1,19 @@
+[
+  {"name": "Mumbai", "osm": "R7888990", "country": "India", "population": 12442373, "unit": "Municipal Corporation of Greater Mumbai", "source": "census2011-a4"},
+  {"name": "Delhi", "aliases": ["New Delhi", "NCT of Delhi"], "osm": "R1942586", "center": [77.22, 28.63], "country": "India", "population": 16787941, "unit": "National Capital Territory of Delhi", "source": "census2011-pca", "replaces": [["Delhi", "R21180767"]]},
+  {"name": "Kolkata", "osm": "R9381363", "country": "India", "population": 4496694, "unit": "Kolkata Municipal Corporation", "source": "census2011-a4"},
+  {"name": "Bengaluru", "osm": "R7902476", "country": "India", "population": 8443675, "unit": "Bruhat Bengaluru Mahanagara Palike", "source": "census2011-pca"},
+  {"name": "Hyderabad", "aliases": ["GHMC"], "osm": "R7868535", "country": "India", "population": 6731790, "unit": "Greater Hyderabad Municipal Corporation", "source": "census2011-pca"},
+  {"name": "Howrah", "aliases": ["Haora"], "osm": "R10371828", "country": "India", "population": 1077075, "unit": "Howrah Municipal Corporation", "source": "census2011-a4"},
+  {"name": "Chandigarh", "osm": "R12773165", "country": "India", "population": 1055450, "unit": "Union Territory of Chandigarh", "source": "census2011-pca"},
+  {"name": "Agra", "osm": "R12177245", "center": [78.0, 27.19], "country": "India", "population": 1585704, "unit": "Agra Municipal Corporation (Nagar Nigam)", "source": "census2011-a4", "replaces": [["Agra", "R10001144"]]},
+  {"name": "Nagpur", "osm": "R12969115", "center": [79.08, 21.15], "country": "India", "population": 2405665, "unit": "Nagpur Municipal Corporation", "source": "census2011-a4"},
+  {"name": "Bhopal", "osm": "R16645924", "center": [77.41, 23.24], "country": "India", "population": 1798218, "unit": "Bhopal Municipal Corporation", "source": "census2011-a4"},
+  {"name": "Thane", "osm": "R7120000", "center": [72.97, 19.19], "country": "India", "population": 1841488, "unit": "Thane Municipal Corporation", "source": "census2011-a4"},
+  {"name": "Vasai-Virar", "osm": "R13253971", "center": [72.82, 19.42], "country": "India", "population": 1222390, "unit": "Vasai-Virar City Municipal Corporation", "source": "census2011-a4"},
+  {"name": "Navi Mumbai", "osm": "R13180880", "center": [73.02, 19.03], "country": "India", "population": 1120547, "unit": "Navi Mumbai Municipal Corporation", "source": "census2011-a4"},
+  {"name": "Vijayawada", "osm": "R20784170", "center": [80.63, 16.53], "country": "India", "population": 1034358, "unit": "Vijayawada Municipal Corporation", "source": "census2011-a4"},
+  {"name": "Mysuru", "aliases": ["Mysore"], "osm": "R19125269", "center": [76.65, 12.3], "country": "India", "population": 893062, "unit": "Mysuru City Corporation", "source": "census2011-a4"},
+  {"name": "Bhubaneswar", "osm": "R7901215", "center": [85.81, 20.29], "country": "India", "population": 840834, "unit": "Bhubaneswar Municipal Corporation", "source": "census2011-a4"},
+  {"remove": [["Jaipur", "R1950062"], ["Varanasi", "R1959916"], ["Pune", "R10351626"]], "country": "India", "why": "the city's name on its district's (Jaipur, Varanasi) or taluka's (Pune) outline, with the city's population: the district rows stay; no outline here matches the municipal corporation the census counts"}
+]

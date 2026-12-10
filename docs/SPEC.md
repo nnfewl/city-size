@@ -236,9 +236,22 @@ Tyne and Wear trimmed to the coast). Each is found by its city (Birmingham, Leed
 Sheffield, Newcastle). Population: ONS mid-2025 estimates (MYE2). Scotland's city regions and
 the shire cities are not drawn yet: the city is shown as its council area or district.
 
+**India**: the city is its municipal corporation (Greater Mumbai, BBMP, GHMC, Nagpur…), the unit
+India governs and counts; Delhi is the National Capital Territory, and Chandigarh its union
+territory. The census's own whole city, the urban agglomeration, has no published outline, so it
+isn't drawn; the Mumbai Metropolitan Region (statutory, MMRDA) is Mumbai's whole city
+(metros.json). scripts/cities.json sets each corporation's Census 2011 count (India's latest
+census; table A-4 and the urban-agglomeration PCA), only where its OSM outline is the unit that
+census counted (areas within ~10%), adds those Wikidata lacks, and removes rows that put a city's
+name and population on its district's or taluka's outline (Jaipur, Varanasi, Pune; Agra's tehsil
+→ Agra Nagar Nigam). Not yet: Chennai, Pune, Madurai, Visakhapatnam, Ahmedabad (their
+corporations grew after 2011 and no official count covers today's area), Jaipur (split in 2020),
+Delhi's NCR.
+
 **Countries researched, to do** (their own whole-city definitions): Indonesia's metropolitan areas
 (Perpres 60/2020 for Jabodetabek; paused: BPS's census tables and Dukcapil's GIS don't answer
-from here), India's census urban agglomerations and statutory metropolitan regions. No such concept, so the
+from here); India's other statutory metropolitan regions (Kolkata, Chennai, Hyderabad, Bengaluru,
+Pune). No such concept, so the
 city stays as drawn: China (the administrative city, 市), Nigeria, Russia (urban okrugs),
 Bangladesh (city corporations); Turkey's metropolitan municipality is the province.
 

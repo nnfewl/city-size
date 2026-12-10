@@ -28,6 +28,7 @@ OUT = 'src/data/places.tsv'
 # Curated: where OSM's "city" is only the historic core (Paris, 105 km²), the whole city people
 # mean (Greater Paris, 814 km²). Hand-checked boundaries; populations from Wikidata.
 METROS = os.path.join(os.path.dirname(__file__), 'metros.json')
+CITIES = os.path.join(os.path.dirname(__file__), 'cities.json')  # official counts for cities (apply_official_cities)
 URBAN_DIR = 'src/data/urban'
 FINE_DIR = 'src/data/urban-fine'  # sharp outlines of the official metros, one file each
 URBAN_SHARDS = 32  # outlines load per shard: a few tens of KB for the one you pick
@@ -195,6 +196,8 @@ def main():
         pop = int(float(f"{(m['population'] or 0):.3g}"))
         seen[('metro', m['osm'])] = (pop, '\t'.join([m['name'], ';'.join(aliases), m['osm'], f"{m['center'][0]:.2f}", f"{m['center'][1]:.2f}", str(country_index[m['country']]), str(pop // 1000), 'm']))
 
+    apply_official_cities(seen, country_index, country_names)
+
     shards = [{} for _ in range(URBAN_SHARDS)]
     if us_xlsx or au_shp or ca_shp or eu_fua or osm_regions or br_rm or mx_zm or co_au:
         import official_metros
@@ -235,6 +238,38 @@ def main():
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write('\t'.join(country_names) + '\n' + '\n'.join(l for _, l in lines) + '\n')
     print(f'{OUT}: {len(lines)} places, {os.path.getsize(OUT) / 1024:.0f} KB (work dir {work})')
+
+
+def apply_official_cities(seen, country_index, country_names):
+    """cities.json: cities as their country counts them. Each sets the official count for the unit
+    its outline draws (Mumbai: Greater Mumbai's corporation, not Wikidata's urban estimate), adds
+    the city if Wikidata has no outline for it, or removes rows that put a city's name and
+    population on a district's outline. A row is (name, OSM id): districts share ids with them."""
+    for c in json.load(open(CITIES, encoding='utf-8')):
+        doomed = {tuple(x) for x in c.get('remove', []) + c.get('replaces', [])}
+        if 'osm' in c:
+            doomed |= {(row.split('\t')[0], c['osm']) for _, row in seen.values() if row.split('\t')[2] == c['osm']}
+        old = [row.split('\t') for _, row in seen.values() if (row.split('\t')[0], row.split('\t')[2]) in doomed]
+        for key, (_, row) in list(seen.items()):
+            if (row.split('\t')[0], row.split('\t')[2]) in doomed:
+                del seen[key]
+        for name, osm in c.get('remove', []) + c.get('replaces', []):
+            if not any(f[0] == name and f[2] == osm for f in old):
+                raise SystemExit(f'cities.json: no row {name} {osm} to remove')
+        if 'osm' not in c:
+            continue
+        same = [f for f in old if f[2] == c['osm']]
+        if not same and 'center' not in c:
+            raise SystemExit(f"cities.json: {c['name']} is new, so it needs a center")
+        lng, lat = c['center'] if 'center' in c else map(float, same[0][3:5])
+        aliases = c.get('aliases') or (same[0][1].split(';') if same and same[0][1] else [])
+        if c['country'] not in country_index:
+            country_index[c['country']] = len(country_names)
+            country_names.append(c['country'])
+        pop = int(float(f"{c['population']:.3g}"))
+        flag = same[0][7] if same else ''
+        seen[(c['name'].lower(), str(country_index[c['country']]))] = (pop, '\t'.join(
+            [c['name'], ';'.join(aliases[:MAX_ALIASES]), c['osm'], f'{lng:.2f}', f'{lat:.2f}', str(country_index[c['country']]), str(pop // 1000), flag]))
 
 
 def _fold(s):

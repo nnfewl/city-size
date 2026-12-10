@@ -127,7 +127,6 @@ Australia		R80500	133.00	-25.00		27600	c
 Jilin		R198590	125.31	43.88	6	27500	
 Mindanao		R11144440	125.00	7.50	23	27500	
 Khyber Pakhtunkhwa	KPK;KP	R3780131	72.18	34.34	86	26900	
-Delhi	New Delhi	R21180767	77.22	28.67	29	26500	
 North Korea	DPRK	R192734	127.00	40.00		26400	c
 Seoul Capital Area	Seoul	M6410001	126.99	37.56	63	26100	m
 Madagascar		R4097321	47.07	-19.33	144	26000	
@@ -181,6 +180,7 @@ Kingdom of the Netherlands		R2323309	4.88	52.37		17100	c
 Ecuador		R108089	-78.00	-1.00		16900	c
 Senegal		R192775	-14.28	14.37		16900	c
 Dhaka		R3921322	90.39	23.73	38	16800	
+Delhi	New Delhi;NCT of Delhi	R1942586	77.22	28.63	29	16800	
 Rio de Janeiro		R57963	-42.70	-22.03	5	16700	
 Southern Federal District		R1059500	42.00	47.00	0	16600	
 Siberian Federal District		R1221148	83.00	55.00	0	16500	
@@ -192,7 +192,6 @@ Rangpur Division		R3921211	89.00	25.83	38	15800
 Istanbul Province	Istanbul	R223474	28.98	41.01	7	15700	
 Khulna Division		R3825003	89.25	22.92	38	15700	
 North Sumatra		R2390843	99.00	2.00	56	15600	
-Mumbai	Bombay	R7888990	72.88	19.08	29	15400	p
 Bahia		R362413	-41.69	-12.52	5	15300	
 Zimbabwe		R195272	30.00	-19.00		15200	c
 Gauteng	PWV	R349344	28.00	-26.00	11	15100	
@@ -232,9 +231,9 @@ South Sudan		R1656678	30.00	7.00		12600	c
 Jammu and Kashmir	JK	R1943188	76.50	34.00	29	12500	
 Banten		R2388356	106.25	-6.50	56	12400	
 KwaZulu-Natal	KZN	R349390	31.00	-29.00	11	12400	
+Mumbai	Bombay	R7888990	72.88	19.08	29	12400	p
 Ural Federal District		R1113276	60.58	56.83	0	12300	
 Wuhan		R3076268	114.30	30.59	6	12300	
-Bengaluru		R7902476	77.59	12.98	29	12300	
 Central Anatolia Region		R2094194	33.00	39.00	7	12200	
 Bolivia		R252645	-64.99	-17.06		12200	c
 Hangzhou		R3221112	120.17	30.25	6	11900	
@@ -317,7 +316,6 @@ Kanagawa Prefecture		R2689487	139.64	35.45	18	9220
 Mexico City		R1376330	-99.14	19.35	43	9210	p
 Hainan Island		R4094778	109.67	19.25	6	9200	
 Jinan		R3486449	116.98	36.67	6	9200	
-Hyderabad		R7868535	78.47	17.36	29	9190	
 Chattogram District		R3824577	91.84	22.34	38	9170	
 Greater London	London	R175342	-0.13	51.51	21	9120	m
 Switzerland		R51701	8.23	46.80		9100	c
@@ -349,6 +347,7 @@ New South Wales	NSW	R2316593	147.00	-32.00	100	8550
 Quebec	PQ;QC	R61549	-72.00	52.00	76	8500	
 Kunming		R2723597	102.71	25.04	6	8460	
 Black Sea Region		R1726294	36.00	41.00	7	8440	
+Bengaluru		R7902476	77.59	12.98	29	8440	
 Pará		R185579	-52.40	-3.85	5	8370	
 Jining		R3286961	116.57	35.40	6	8360	
 Dallas metro area	Dallas	M19100	-96.81	32.78	4	8340	m
@@ -429,6 +428,7 @@ Paraguay		R287077	-58.00	-23.50		6810	c
 Indiana		R161816	-86.22	39.93	4	6790	
 Riyadh Province		R3678409	45.50	23.00	112	6780	
 Riau		R2390840	101.45	0.54	56	6730	
+Hyderabad	GHMC	R7868535	78.47	17.36	29	6730	
 Yancheng		R3473496	120.16	33.35	6	6710	
 Antioquia		R1315120	-75.57	6.68	1	6680	
 Kwilu		R5646653	18.83	-5.03	32	6680	
@@ -463,7 +463,6 @@ Xinxiang		R3237011	113.89	35.30	6	6250
 Xinyang		R3218104	114.07	32.13	6	6230	
 Hesse		R62650	9.03	50.61	3	6210	
 Cumilla District		R3824842	91.18	23.46	38	6210	
-Pune		R10351626	73.86	18.52	29	6200	
 Toronto metro area	Toronto	M8535	-79.39	43.67	76	6200	m
 Maryland		R162112	-76.70	39.00	4	6180	
 Qalyubia Governorate		R4103337	31.21	30.41	50	6180	
@@ -700,8 +699,8 @@ Krishna district		R2022135	81.15	16.19	29	4520
 Monterrey Municipality		R5606060	-100.28	25.63	43	4520	p
 Kentucky	KY	R161655	-85.00	37.50	4	4510	
 Kashgar Prefecture		R2748436	75.99	39.47	6	4500	
-Kolkata	Calcutta	R9381363	88.37	22.57	29	4500	
 Kolkata district		R10371838	88.36	22.57	29	4500	
+Kolkata	Calcutta	R9381363	88.37	22.57	29	4500	
 İzmir		R223167	27.14	38.41	7	4490	
 Madhubani district		R1568261	86.08	26.33	29	4490	
 Jaunpur district		R1959912	82.75	25.75	29	4490	
@@ -1091,7 +1090,6 @@ South Hamgyong Province		R356386	127.53	40.24	57	3070
 Taraba State		R3720850	10.50	8.00	26	3070	
 Katihar district		R1791527	87.57	25.55	29	3070	
 Udaipur district		R1950135	73.71	24.56	29	3070	
-Jaipur		R1950062	75.82	26.91	29	3070	
 Xinzhou		R3008569	112.72	38.42	6	3070	
 Wuzhou		R2044154	111.32	23.48	6	3060	
 Roman Catholic Diocese of Haarlem-Amsterdam		R19104079	4.62	52.38	14	3060	
@@ -1415,6 +1413,7 @@ Bhilwara district		R1950131	74.63	25.35	29	2410
 Longnan		R2697126	105.35	33.53	6	2410	
 Thanjavur district		R1819594	79.22	10.64	29	2410	
 Queens		R9691819	-73.83	40.71	4	2410	
+Nagpur		R12969115	79.08	21.15	29	2410	
 Nueva Ecija		R52306	121.00	15.58	23	2400	
 Ambedkar Nagar district		R1959867	82.64	26.43	29	2400	
 Tabasco		R2556680	-92.92	17.99	43	2400	
@@ -1801,6 +1800,7 @@ Tongzhou District		R2988902	116.65	39.91	6	1840
 Amroha district		R1958055	78.47	28.90	29	1840	
 Ubon Ratchathani		R1908830	104.85	15.23	79	1840	
 Chapai Nawabganj		R9503468	88.20	24.73	38	1840	
+Thane		R7120000	72.97	19.19	29	1840	
 Jalore district		R1798825	72.62	25.35	29	1830	
 Orenburg Oblast		R77669	55.60	52.13	0	1830	
 Southern Province		R3230990	-12.25	8.00	99	1830	
@@ -1842,6 +1842,7 @@ Kanpur Dehat district		R1959124	79.97	26.34	29	1800
 Pingxiang		R3189984	113.85	27.63	6	1800	
 West Kordofan		R7329336	28.15	12.00	128	1800	
 Nanshan District		R5664195	113.91	22.50	6	1800	
+Bhopal		R16645924	77.41	23.24	29	1800	
 Seville metro area	Seville;Sevilla	M7122004	-6.00	37.39	8	1800	m
 Wayne County		R359767	-83.26	42.28	4	1790	
 Poitou-Charentes		R8652	0.17	46.08	2	1790	
@@ -2031,11 +2032,11 @@ Eastern Slovakia		R946159	21.00	49.00	52	1590
 Manabí Province		R112910	-80.08	-0.75	13	1590	
 Region of Murcia	CARM	R349047	-1.83	38.00	8	1590	
 Kagoshima Prefecture		R1842186	130.56	31.56	18	1590	
-Agra		R10001144	78.02	27.18	29	1590	
 Sacramento County		R396460	-121.35	38.45	4	1590	
 Kosovo	RKS	R2088990	20.83	42.55		1590	c
 Yinzhou District		R4571847	121.54	29.82	6	1590	
 Hoshiarpur District		R1948566	75.98	31.58	29	1590	
+Agra		R12177245	78.00	27.19	29	1590	
 Lille metro area	Lille	M7147003	3.06	50.63	2	1590	m
 Rondônia		R325866	-62.82	-10.93	5	1580	
 Kalahandi district		R1984497	83.20	20.08	29	1580	
@@ -2622,6 +2623,7 @@ Baran district		R1950088	76.51	25.10	29	1220
 Okinawa		R4098955	127.95	26.48	18	1220	
 Nayarit		R18522414	-105.00	22.00	43	1220	
 Brussels-Capital Region	Brussels;Bruxelles;Brussel	R2404020	4.38	50.84	47	1220	m
+Vasai-Virar		R13253971	72.82	19.42	29	1220	
 Penza Oblast		R72182	44.57	53.17	0	1210	
 Devon		R57538	-3.80	50.70	21	1210	
 Korba district		R1972670	82.60	22.50	29	1210	
@@ -2661,7 +2663,6 @@ Dachuan District		R2787734	107.51	31.20	6	1200
 Nizhny Novgorod		R1752948	44.01	56.33	0	1200	
 Adhamiya district		R2964144	44.37	33.38	102	1200	
 Yingshang County		R3246002	116.26	32.64	6	1200	
-Varanasi		R1959916	83.01	25.32	29	1200	
 Sóc Trăng		R1873632	105.83	9.67	73	1200	
 Vĩnh Phúc		R1902889	105.60	21.30	73	1200	
 Washim district		R1991132	77.14	20.10	29	1200	
@@ -2854,6 +2855,7 @@ Tarn Taran district		R9513408	74.93	31.46	29	1120
 Mecklenburg County		R2528722	-80.83	35.25	4	1120	
 Cyprus		R3263732	33.00	35.00	21	1120	
 Rupandehi District		R4586049	83.45	27.50	107	1120	
+Navi Mumbai		R13180880	73.02	19.03	29	1120	
 Dortmund metro area	Dortmund	M7082010	7.47	51.51	3	1120	m
 Cuernavaca metropolitan area	Cuernavaca;Zona metropolitana de Cuernavaca	M64841702	-99.25	18.93	43	1120	m
 Idukki district		R1819274	76.94	9.85	29	1110	
@@ -2924,7 +2926,6 @@ Quiché Department		R214700	-91.15	15.03	64	1080
 Ezhou		R3086618	114.88	30.40	6	1080	
 Astana		R3087155	71.43	51.13	30	1080	
 Montana	MT	R162115	-110.00	47.00	4	1080	
-Howrah		R10371828	88.33	22.58	29	1080	
 Kermanshah County		R6555168	47.00	34.33	83	1080	
 Zhangqiu District		R3486472	117.49	36.76	6	1080	
 Zhucheng		R3468769	119.42	36.00	6	1080	
@@ -2935,6 +2936,7 @@ Yongin		R2409189	127.20	37.24	63	1080
 Al-Qādisiyyah Governorate		R3244377	45.05	31.85	102	1080	
 Haining		R4590545	120.68	30.53	6	1080	
 Bengaluru South District		R4458921	77.28	12.72	29	1080	
+Howrah	Haora	R10371828	88.33	22.58	29	1080	
 Tucson metro area	Tucson	M46060	-110.93	32.22	4	1080	m
 Bhadradri Kothagudem district		R7698599	80.63	17.55	29	1070	
 Leicestershire		R78309	-1.18	52.72	21	1070	
@@ -2991,11 +2993,11 @@ Erqi District		R4566386	113.63	34.73	6	1060
 Goyang		R2409166	126.83	37.66	63	1060	
 Sulaymaniyah District		R10829901	45.36	35.54	102	1060	
 Sendai		R4135014	140.87	38.27	18	1060	
-Chandigarh		R12773165	76.78	30.73	29	1060	
 Liling		R2972713	113.49	27.66	6	1060	
 Chandigarh district		R9552697	76.75	30.76	29	1060	
 Dancheng County		R4435234	115.18	33.64	6	1060	
 Galle District		R5337914	80.25	6.25	65	1060	
+Chandigarh		R12773165	76.78	30.73	29	1060	
 Rochester metro area	Rochester	M40380	-77.61	43.17	4	1060	m
 Tulsa metro area	Tulsa	M46140	-95.94	36.13	4	1060	m
 Kursk Oblast		R72223	36.02	51.75	0	1050	
@@ -3073,6 +3075,7 @@ Jhabua district		R1976161	74.60	22.77	29	1030
 Ouaddaï Region		R3106500	20.83	13.83	123	1030	
 Ashgabat		R7328329	58.38	37.95	66	1030	
 Langkat		R8483352	98.22	3.77	56	1030	
+Vijayawada		R20784170	80.63	16.53	29	1030	
 Łódź metro area	Łódź	M7401002	19.47	51.75	15	1030	m
 Saltillo metropolitan area	Saltillo;Zona metropolitana de Saltillo	M64840504	-101.17	25.03	43	1030	m
 Ternopil Oblast		R72525	25.59	49.56	28	1020	
@@ -3499,6 +3502,7 @@ Amathole District Municipality		R88267	27.50	-32.50	11	893
 Mjini Magharibi Region		R1614023	39.25	-6.17	42	893	
 Barguna District		R4666255	90.13	22.15	38	893	
 Hà Giang		R1903478	105.00	22.75	73	893	
+Mysuru	Mysore	R19125269	76.65	12.30	29	893	
 Zululand District Municipality		R611105	31.42	-28.32	11	892	
 Pingyi County		R2813629	117.64	35.51	6	892	
 Mérida Municipality		R5961522	-89.62	20.95	43	892	p
@@ -3688,6 +3692,7 @@ Zaporizhzhia Raion		R11857100	35.50	47.82	28	841
 Susong County		R3220379	116.12	30.16	6	841	
 Garissa County		R3495541	39.64	-0.46	113	841	
 Pasrur Tehsil		R16108434	74.67	32.25	86	841	
+Bhubaneswar		R7901215	85.81	20.29	29	841	
 Chris Hani District Municipality		R88468	26.87	-31.88	11	840	
 Shangyu District		R3316524	120.87	30.02	6	840	
 Lu County		R2789340	105.37	29.15	6	840	
